@@ -31,6 +31,24 @@ UPLOADS_DIR    = os.path.join(PROJECT_ROOT, "uploads") if os.path.exists(os.path
 os.makedirs(UPLOADS_DIR, exist_ok=True)
 
 import re
+from pymongo import MongoClient
+
+MONGODB_URI = os.getenv(
+    "MONGODB_URI",
+    "mongodb+srv://dkai1111zin_db_user:k8PIPAx1nx2zjRb4@cluster0.di8m008.mongodb.net/?retryWrites=true&w=majority"
+)
+
+mongo_client = None
+db = None
+
+try:
+    mongo_client = MongoClient(MONGODB_URI, serverSelectionTimeoutMS=4000)
+    mongo_client.admin.command('ping')
+    db = mongo_client["happy_birthday_db"]
+    print("[*] MongoDB Atlas Connected Successfully! 🍃")
+except Exception as e:
+    print(f"[!] MongoDB Atlas Connection Warning (using local JSON fallback): {e}")
+    db = None
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY", "bday-secret-xk9q-2024")
@@ -63,6 +81,86 @@ def load_json(path, default):
 def save_json(path, data):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+
+def load_stored_config():
+    if db is not None:
+        try:
+            doc = db.app_config.find_one({"_id": "main_config"})
+            if doc:
+                doc.pop("_id", None)
+                return doc
+            else:
+                local_cfg = load_json(CONFIG_FILE, DEFAULT_CONFIG)
+                db.app_config.replace_one({"_id": "main_config"}, local_cfg, upsert=True)
+                return local_cfg
+        except Exception as e:
+            print(f"[!] MongoDB config load error: {e}")
+    return load_json(CONFIG_FILE, DEFAULT_CONFIG)
+
+def persist_config(cfg_data):
+    save_json(CONFIG_FILE, cfg_data)
+    if db is not None:
+        try:
+            db.app_config.replace_one({"_id": "main_config"}, cfg_data, upsert=True)
+        except Exception as e:
+            print(f"[!] MongoDB config save error: {e}")
+
+def load_stored_wishes():
+    if db is not None:
+        try:
+            return list(db.wishes.find({}, {"_id": 0}))
+        except Exception as e:
+            print(f"[!] MongoDB wishes load error: {e}")
+    return load_json(WISHES_FILE, [])
+
+def persist_wish(wish_item):
+    wishes_list = load_json(WISHES_FILE, [])
+    wishes_list.append(wish_item)
+    save_json(WISHES_FILE, wishes_list)
+    if db is not None:
+        try:
+            db.wishes.insert_one(dict(wish_item))
+        except Exception as e:
+            print(f"[!] MongoDB wish insert error: {e}")
+
+def remove_stored_wish(wish_id):
+    wishes_list = load_json(WISHES_FILE, [])
+    before = len(wishes_list)
+    wishes_list = [w for w in wishes_list if w.get("id") != wish_id]
+    save_json(WISHES_FILE, wishes_list)
+    if db is not None:
+        try:
+            db.wishes.delete_one({"id": wish_id})
+        except Exception as e:
+            print(f"[!] MongoDB wish delete error: {e}")
+    return len(wishes_list) < before
+
+def reset_stored_wishes():
+    save_json(WISHES_FILE, [])
+    if db is not None:
+        try:
+            db.wishes.delete_many({})
+        except Exception as e:
+            print(f"[!] MongoDB clear wishes error: {e}")
+
+def load_stored_reactions():
+    if db is not None:
+        try:
+            doc = db.reactions.find_one({"_id": "main_reactions"})
+            if doc:
+                doc.pop("_id", None)
+                return doc
+        except Exception as e:
+            print(f"[!] MongoDB reactions load error: {e}")
+    return load_json(REACTIONS_FILE, {})
+
+def persist_reactions(reactions_data):
+    save_json(REACTIONS_FILE, reactions_data)
+    if db is not None:
+        try:
+            db.reactions.replace_one({"_id": "main_reactions"}, reactions_data, upsert=True)
+        except Exception as e:
+            print(f"[!] MongoDB reactions save error: {e}")
 
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXT
@@ -137,9 +235,9 @@ DEFAULT_CONFIG = {
     "scene_photos": {"s2": 3, "s3": 4, "s7": 8},
 }
 
-config    = load_json(CONFIG_FILE, DEFAULT_CONFIG)
-wishes    = load_json(WISHES_FILE, [])
-reactions = load_json(REACTIONS_FILE, {})
+config    = load_stored_config()
+wishes    = load_stored_wishes()
+reactions = load_stored_reactions()
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # PUBLIC ROUTES
@@ -169,6 +267,8 @@ def uploaded_file(filename):
 
 @app.route("/api/config")
 def get_config():
+    global config
+    config = load_stored_config()
     return jsonify({"status": "ok", "data": config})
 
 MONTH_MAP = {
@@ -193,7 +293,7 @@ def parse_birthday_date(date_str):
 
 @app.route("/api/countdown")
 def countdown():
-    cfg = load_json(CONFIG_FILE, DEFAULT_CONFIG)
+    cfg = load_stored_config()
     name = cfg.get("name", "Birthday Person")
     date_str = cfg.get("date", "30 April")
     month, day = parse_birthday_date(date_str)
@@ -226,7 +326,8 @@ def countdown():
 
 @app.route("/api/wishes")
 def get_wishes():
-    return jsonify({"status": "ok", "count": len(wishes), "wishes": wishes})
+    w_list = load_stored_wishes()
+    return jsonify({"status": "ok", "count": len(w_list), "wishes": w_list})
 
 @app.route("/api/wishlist", methods=["POST"])
 def post_wish():
@@ -238,8 +339,7 @@ def post_wish():
         return jsonify({"status": "error", "message": "Message is required"}), 400
     wish = {"id": str(uuid.uuid4())[:8], "name": name or "Anonymous",
             "message": message, "emoji": emoji, "timestamp": datetime.now().isoformat()}
-    wishes.append(wish)
-    save_json(WISHES_FILE, wishes)
+    persist_wish(wish)
     return jsonify({"status": "ok", "message": "Wish saved! 🌸", "wish": wish}), 201
 
 @app.route("/api/reaction", methods=["POST"])
@@ -248,17 +348,24 @@ def post_reaction():
     emoji = str(body.get("emoji", "💗")).strip()[:4]
     if not emoji:
         return jsonify({"status": "error", "message": "Emoji required"}), 400
-    reactions[emoji] = reactions.get(emoji, 0) + 1
-    save_json(REACTIONS_FILE, reactions)
-    return jsonify({"status": "ok", "emoji": emoji, "count": reactions[emoji], "all": reactions})
+    r_dict = load_stored_reactions()
+    r_dict[emoji] = r_dict.get(emoji, 0) + 1
+    persist_reactions(r_dict)
+    return jsonify({"status": "ok", "emoji": emoji, "count": r_dict[emoji], "all": r_dict})
 
 @app.route("/api/reactions")
 def get_reactions():
-    return jsonify({"status": "ok", "reactions": reactions})
+    r_dict = load_stored_reactions()
+    return jsonify({"status": "ok", "reactions": r_dict})
 
 @app.route("/api/health")
 def health():
-    return jsonify({"status": "ok", "server": "Birthday App v2.1", "time": datetime.now().isoformat()})
+    return jsonify({
+        "status": "ok",
+        "server": "Birthday App v2.1",
+        "database": "MongoDB Atlas 🍃" if db is not None else "Local JSON Fallback",
+        "time": datetime.now().isoformat()
+    })
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # ADMIN AUTH
@@ -285,14 +392,17 @@ def admin_check():
 @admin_required
 def admin_stats():
     now    = datetime.now()
+    cfg    = load_stored_config()
+    w_list = load_stored_wishes()
+    r_dict = load_stored_reactions()
     target = datetime(now.year, 4, 30)
     if now > target:
         target = datetime(now.year + 1, 4, 30)
     return jsonify({"status": "ok", "stats": {
-        "total_images":      len(config["images"]),
-        "total_wishes":      len(wishes),
-        "total_reactions":   sum(reactions.values()),
-        "reactions_detail":  reactions,
+        "total_images":      len(cfg.get("images", [])),
+        "total_wishes":      len(w_list),
+        "total_reactions":   sum(r_dict.values()),
+        "reactions_detail":  r_dict,
         "days_until":        (target - now).days,
         "is_birthday_today": (now.month == 4 and now.day == 30),
     }})
@@ -300,11 +410,15 @@ def admin_stats():
 @app.route("/api/admin/config")
 @admin_required
 def admin_get_config():
+    global config
+    config = load_stored_config()
     return jsonify({"status": "ok", "data": config})
 
 @app.route("/api/admin/config", methods=["PUT"])
 @admin_required
 def admin_update_config():
+    global config
+    config = load_stored_config()
     body = request.get_json(silent=True) or {}
     for key in ["name", "date", "year", "tagline", "title_photos", "scrapbook", "scene_photos"]:
         if key in body:
@@ -313,13 +427,15 @@ def admin_update_config():
         for k in ["english", "indonesian", "finale"]:
             if k in body["messages"]:
                 config["messages"][k] = body["messages"][k]
-    save_json(CONFIG_FILE, config)
+    persist_config(config)
     return jsonify({"status": "ok", "message": "Config saved ✓", "data": config})
 
 @app.route("/api/admin/images")
 @admin_required
 def admin_get_images():
-    imgs = [{"index": i, "url": url} for i, url in enumerate(config["images"])]
+    global config
+    config = load_stored_config()
+    imgs = [{"index": i, "url": url} for i, url in enumerate(config.get("images", []))]
     return jsonify({"status": "ok", "images": imgs})
 
 @app.route("/api/admin/images/upload", methods=["POST"])
@@ -339,94 +455,102 @@ def admin_upload_image():
 @app.route("/api/admin/images/add", methods=["POST"])
 @admin_required
 def admin_add_image():
+    global config
+    config = load_stored_config()
     body = request.get_json(silent=True) or {}
     url  = str(body.get("url", "")).strip()
     if not url:
         return jsonify({"status": "error", "message": "URL required"}), 400
     config["images"].append(url)
     idx = len(config["images"]) - 1
-    save_json(CONFIG_FILE, config)
+    persist_config(config)
     return jsonify({"status": "ok", "message": "Image added ✓", "index": idx, "url": url}), 201
 
 @app.route("/api/admin/images/<int:idx>", methods=["PUT"])
 @admin_required
 def admin_update_image(idx):
-    if idx < 0 or idx >= len(config["images"]):
+    global config
+    config = load_stored_config()
+    if idx < 0 or idx >= len(config.get("images", [])):
         return jsonify({"status": "error", "message": "Index out of range"}), 404
     body = request.get_json(silent=True) or {}
     url  = str(body.get("url", "")).strip()
     if not url:
         return jsonify({"status": "error", "message": "URL required"}), 400
     config["images"][idx] = url
-    save_json(CONFIG_FILE, config)
+    persist_config(config)
     return jsonify({"status": "ok", "message": f"Image #{idx} updated ✓", "url": url})
 
 @app.route("/api/admin/images/<int:idx>", methods=["DELETE"])
 @admin_required
 def admin_delete_image(idx):
-    if idx < 0 or idx >= len(config["images"]):
+    global config
+    config = load_stored_config()
+    if idx < 0 or idx >= len(config.get("images", [])):
         return jsonify({"status": "error", "message": "Index out of range"}), 404
     removed = config["images"].pop(idx)
-    for lst in [config["gallery"], config["polaroids"]]:
+    for lst in [config.get("gallery", []), config.get("polaroids", [])]:
         for item in lst:
             if item["index"] == idx:
                 item["index"] = 0
             elif item["index"] > idx:
                 item["index"] -= 1
-    save_json(CONFIG_FILE, config)
+    persist_config(config)
     return jsonify({"status": "ok", "message": f"Image #{idx} deleted ✓", "removed": removed})
 
 @app.route("/api/admin/images/reorder", methods=["POST"])
 @admin_required
 def admin_reorder_images():
+    global config
+    config = load_stored_config()
     body  = request.get_json(silent=True) or {}
     order = body.get("order", [])
-    if len(order) != len(config["images"]):
+    if len(order) != len(config.get("images", [])):
         return jsonify({"status": "error", "message": "Order length mismatch"}), 400
     old = config["images"][:]
     config["images"] = [old[i] for i in order]
-    save_json(CONFIG_FILE, config)
+    persist_config(config)
     return jsonify({"status": "ok", "message": "Reordered ✓"})
 
 @app.route("/api/admin/gallery", methods=["PUT"])
 @admin_required
 def admin_update_gallery():
+    global config
+    config = load_stored_config()
     body = request.get_json(silent=True) or {}
     if isinstance(body.get("gallery"), list):
         config["gallery"] = body["gallery"]
-        save_json(CONFIG_FILE, config)
-    return jsonify({"status": "ok", "gallery": config["gallery"]})
+        persist_config(config)
+    return jsonify({"status": "ok", "gallery": config.get("gallery", [])})
 
 @app.route("/api/admin/polaroids", methods=["PUT"])
 @admin_required
 def admin_update_polaroids():
+    global config
+    config = load_stored_config()
     body = request.get_json(silent=True) or {}
     if isinstance(body.get("polaroids"), list):
         config["polaroids"] = body["polaroids"]
-        save_json(CONFIG_FILE, config)
-    return jsonify({"status": "ok", "polaroids": config["polaroids"]})
+        persist_config(config)
+    return jsonify({"status": "ok", "polaroids": config.get("polaroids", [])})
 
 @app.route("/api/admin/wishes")
 @admin_required
 def admin_get_wishes():
-    return jsonify({"status": "ok", "count": len(wishes), "wishes": wishes})
+    w_list = load_stored_wishes()
+    return jsonify({"status": "ok", "count": len(w_list), "wishes": w_list})
 
 @app.route("/api/admin/wishes/<wish_id>", methods=["DELETE"])
 @admin_required
 def admin_delete_wish(wish_id):
-    global wishes
-    before = len(wishes)
-    wishes = [w for w in wishes if w["id"] != wish_id]
-    save_json(WISHES_FILE, wishes)
-    return jsonify({"status": "ok" if len(wishes) < before else "error",
-                    "message": "Deleted ✓" if len(wishes) < before else "Not found"})
+    success = remove_stored_wish(wish_id)
+    return jsonify({"status": "ok" if success else "error",
+                    "message": "Deleted ✓" if success else "Not found"})
 
 @app.route("/api/admin/wishes", methods=["DELETE"])
 @admin_required
 def admin_clear_wishes():
-    global wishes
-    wishes = []
-    save_json(WISHES_FILE, wishes)
+    reset_stored_wishes()
     return jsonify({"status": "ok", "message": "All wishes cleared ✓"})
 
 @app.route("/api/admin/password", methods=["PUT"])
