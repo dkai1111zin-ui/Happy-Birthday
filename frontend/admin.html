@@ -1,0 +1,1357 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin — Birthday App 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+  :root{
+    --rose: hsl(343, 80%, 58%);
+    --rose2: hsl(343, 80%, 46%);
+    --rose-light: hsl(343, 80%, 90%);
+    --rose-mid: hsl(343, 80%, 75%);
+    --gold: hsl(39, 57%, 51%);
+    --gold-light: hsl(39, 57%, 85%);
+    --bg: hsl(343, 30%, 6%);
+    --bg2: hsl(343, 25%, 10%);
+    --bg3: hsl(343, 20%, 14%);
+    --card: hsl(343, 20%, 12%);
+    --card2: hsl(343, 18%, 15%);
+    --card3: hsl(343, 15%, 18%);
+    --border: rgba(232, 64, 106, 0.22);
+    --border2: rgba(232, 64, 106, 0.1);
+    --text: hsl(343, 40%, 95%);
+    --text2: hsl(343, 20%, 78%);
+    --text3: hsl(343, 12%, 55%);
+    --green: hsl(120, 50%, 55%);
+    --red: hsl(0, 75%, 58%);
+    --blue: hsl(207, 85%, 65%);
+    --orange: hsl(36, 95%, 55%);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  ::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--bg2);}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+  /* Hide only top logo header if requested */
+  .sidebar-logo {
+    display: none !important;
+  }
+
+  /* ── LOGIN SCREEN ── */
+  #loginScreen{
+    position:fixed;inset:0;z-index:999;
+    background:radial-gradient(ellipse at 50% 50%, hsl(343, 35%, 12%) 0%, var(--bg) 80%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .login-box{
+    background:var(--card);border:1px solid var(--border);border-radius:24px;
+    padding:48px 40px;width:min(380px,90vw);text-align:center;
+    box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 40px rgba(232,64,106,.06);
+  }
+  .login-ico{font-size:52px;margin-bottom:16px;display:block;animation:floatAnim 3s ease-in-out infinite;}
+  @keyframes floatAnim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .login-title{font-family:'Dancing Script',cursive;font-size:36px;color:var(--rose-mid);margin-bottom:6px;font-weight:700;}
+  .login-sub{font-size:13px;color:var(--text3);margin-bottom:28px;font-weight:500;letter-spacing:.02em;}
+  .login-input{
+    width:100%;padding:13px 16px;border-radius:12px;
+    background:var(--bg2);border:1px solid var(--border);
+    color:var(--text);font-size:15px;font-family:'Inter',sans-serif;
+    outline:none;transition:var(--transition);margin-bottom:14px;letter-spacing:.08em;
+  }
+  .login-input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(232,64,106,.15);background:var(--card2);}
+  .login-btn{
+    width:100%;padding:13px;border-radius:12px;border:none;
+    background:linear-gradient(135deg,var(--rose),var(--rose2));
+    color:#fff;font-size:15px;font-weight:600;font-family:'Inter',sans-serif;
+    cursor:pointer;box-shadow:0 6px 20px rgba(232,64,106,.35);
+    transition:var(--transition);
+  }
+  .login-btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(232,64,106,.5);}
+  .login-err{color:var(--red);font-size:12px;margin-top:10px;min-height:16px;font-weight:500;}
+
+  /* ── LAYOUT ── */
+  #app{display:none;height:100vh;}
+  #app.show{display:flex;}
+  .sidebar{
+    width:240px;flex-shrink:0;background:var(--bg2);
+    border-right:1px solid var(--border2);
+    display:flex;flex-direction:column;padding:28px 0;
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+  }
+  .sidebar-logo{padding:0 24px 28px;border-bottom:1px solid var(--border2);}
+  .sidebar-logo span{font-family:'Dancing Script',cursive;font-size:24px;color:var(--rose-mid);font-weight:700;}
+  .sidebar-logo small{display:block;font-size:10px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-top:4px;font-weight:600;}
+  .nav{flex:1;padding:20px 14px;}
+  .nav-item{
+    display:flex;align-items:center;gap:12px;padding:12px 14px;
+    border-radius:var(--radius-sm);cursor:pointer;margin-bottom:4px;
+    font-size:13px;font-weight:600;color:var(--text2);
+    transition:var(--transition);border:1px solid transparent;
+  }
+  .nav-item:hover{background:rgba(255,255,255,.03);color:var(--text);}
+  .nav-item.active{background:rgba(232,64,106,.1);color:var(--rose-mid);border-color:rgba(232,64,106,.2);}
+  .nav-item .ni{font-size:16px;width:20px;text-align:center;}
+  .nav-sep{height:1px;background:var(--border2);margin:14px 0;}
+  .sidebar-footer{padding:16px 20px;}
+  .logout-btn{
+    width:100%;padding:10px;border-radius:var(--radius-sm);border:1px solid var(--border);
+    background:transparent;color:var(--text3);font-size:12px;cursor:pointer;
+    transition:var(--transition);font-family:'Inter',sans-serif;font-weight:600;
+  }
+  .logout-btn:hover{background:rgba(244,67,54,.08);border-color:var(--red);color:var(--red);}
+
+  /* ── MAIN ── */
+  .main{flex:1;overflow-y:auto;padding:40px;}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+  .page-title{font-size:24px;font-weight:700;color:var(--text);margin-bottom:6px;}
+  .page-sub{font-size:13px;color:var(--text3);margin-bottom:32px;font-weight:500;}
+
+  /* ── CARDS ── */
+  .card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:28px;margin-bottom:24px;box-shadow: 0 8px 32px rgba(0,0,0,.15);}
+  .card-title{font-size:13px;font-weight:700;color:var(--text2);margin-bottom:20px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.1em;}
+  .card-title span{font-size:16px;}
+
+  /* ── STAT CARDS ── */
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px;}
+  .stat-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden;box-shadow: 0 6px 20px rgba(0,0,0,.15);transition:var(--transition);}
+  .stat-card:hover{transform:translateY(-2px);border-color:var(--border);}
+  .stat-card::before{content:'';position:absolute;inset:0;background:var(--sc-grad,linear-gradient(135deg,rgba(232,64,106,.06),transparent));pointer-events:none;}
+  .stat-val{font-size:36px;font-weight:700;color:var(--text);margin-bottom:4px;font-family:'Inter',sans-serif;}
+  .stat-lbl{font-size:12px;color:var(--text3);font-weight:600;letter-spacing:.02em;}
+  .stat-ico{position:absolute;top:20px;right:20px;font-size:24px;opacity:.3;}
+
+  /* ── FORM ELEMENTS ── */
+  .form-row{margin-bottom:20px;}
+  .form-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-soft);display:block;margin-bottom:8px;}
+  .form-input,.form-textarea,.form-select{
+    width:100%;padding:12px 16px;border-radius:var(--radius-sm);
+    background:var(--bg2);border:1px solid var(--border2);color:var(--text);
+    font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:var(--transition);
+  }
+  .form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(232,64,106,.1);background:var(--card2);}
+  .form-textarea{resize:vertical;min-height:100px;line-height:1.6;}
+  .form-select option{background:var(--bg2);color:var(--text);}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:600px){.form-grid{grid-template-columns:1fr;}}
+
+  /* ── BUTTONS ── */
+  .btn{padding:10px 20px;border-radius:var(--radius-sm);border:none;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:var(--transition);display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+  .btn-primary{background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;box-shadow:0 6px 18px rgba(232,64,106,.3);}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(232,64,106,.45);}
+  .btn-ghost{background:var(--bg2);border:1px solid var(--border);color:var(--text2);}
+  .btn-ghost:hover{border-color:var(--rose);color:var(--rose-mid);background:var(--card);}
+  .btn-danger{background:rgba(244,67,54,.1);border:1px solid rgba(244,67,54,.25);color:var(--red);}
+  .btn-danger:hover{background:rgba(244,67,54,.2);}
+  .btn-success{background:rgba(76,175,80,.1);border:1px solid rgba(76,175,80,.25);color:var(--green);}
+  .btn-success:hover{background:rgba(76,175,80,.2);}
+  .btn-sm{padding:8px 14px;font-size:12px;border-radius:8px;}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;}
+
+  /* ── IMAGE GRID ── */
+  .img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;}
+  .img-tile{
+    position:relative;border-radius:12px;overflow:hidden;
+    border:2px solid var(--border2);background:var(--bg2);
+    transition:var(--transition);cursor:pointer;
+    aspect-ratio:1;
+  }
+  .img-tile:hover{border-color:var(--rose);transform:scale(1.02);box-shadow:0 8px 24px rgba(0,0,0,.2);}
+  .img-tile img{width:100%;height:100%;object-fit:cover;display:block;}
+  .img-tile .img-idx{
+    position:absolute;top:8px;left:8px;
+    background:rgba(0,0,0,.75);color:#fff;font-size:10px;font-weight:700;
+    padding:3px 8px;border-radius:12px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .img-tile .img-actions{
+    position:absolute;inset:0;background:rgba(15,10,13,.8);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    opacity:0;transition:var(--transition);
+  }
+  .img-tile:hover .img-actions{opacity:1;}
+  .img-tile .img-actions button{
+    padding:8px 12px;border-radius:8px;border:none;font-size:11px;font-weight:700;
+    cursor:pointer;font-family:'Inter',sans-serif;width:82%;transition:var(--transition);
+  }
+  .img-tile .img-actions button:hover{transform:scale(1.04);}
+  .img-tile .img-actions .ia-edit{background:var(--rose);color:#fff;box-shadow:0 4px 12px rgba(232,64,106,.35);}
+  .img-tile .img-actions .ia-del{background:rgba(244,67,54,.9);color:#fff;}
+
+  /* Upload zone */
+  .upload-zone{
+    border:2px dashed var(--border);border-radius:var(--radius);padding:44px 32px;
+    text-align:center;cursor:pointer;transition:var(--transition);background:var(--bg2);
+    margin-bottom:20px;
+  }
+  .upload-zone:hover,.upload-zone.drag{border-color:var(--rose);background:rgba(232,64,106,.03);box-shadow:0 0 20px rgba(232,64,106,.05);}
+  .upload-zone .uz-ico{font-size:40px;margin-bottom:12px;display:block;transition:transform .2s;}
+  .upload-zone:hover .uz-ico{transform:translateY(-4px);}
+  .upload-zone p{font-size:13px;color:var(--text3);font-weight:500;}
+  .upload-zone strong{color:var(--rose-mid);font-weight:600;}
+  #fileInput{display:none;}
+
+  /* URL add bar */
+  .url-bar{display:flex;gap:10px;}
+  .url-bar input{flex:1;}
+
+  /* ── WISH LIST ── */
+  .wish-row{
+    display:flex;align-items:flex-start;gap:14px;
+    padding:18px;border-radius:var(--radius-sm);
+    border:1px solid var(--border2);background:var(--bg2);margin-bottom:12px;
+    transition:var(--transition);
+  }
+  .wish-row:hover{border-color:var(--border);background:var(--card2);}
+  .wr-emoji{font-size:24px;flex-shrink:0;}
+  .wr-body{flex:1;}
+  .wr-name{font-size:13px;font-weight:700;color:var(--rose-mid);margin-bottom:2px;}
+  .wr-time{font-size:11px;color:var(--text3);margin-bottom:6px;font-weight:500;}
+  .wr-msg{font-size:13px;color:var(--text2);line-height:1.6;font-weight:500;}
+  .wr-del{flex-shrink:0;padding:8px 12px;border-radius:8px;border:none;background:rgba(244,67,54,.08);color:var(--red);cursor:pointer;font-size:12px;transition:var(--transition);font-weight:700;}
+  .wr-del:hover{background:rgba(244,67,54,.2);color:#fff;}
+
+  /* ── TOAST ── */
+  #toast{
+    position:fixed;bottom:28px;right:28px;z-index:9999;
+    padding:14px 22px;border-radius:12px;font-size:13px;font-weight:600;
+    box-shadow:var(--shadow);transform:translateY(80px);opacity:0;
+    transition:all .4s cubic-bezier(.16,1,.3,1);pointer-events:none;
+    max-width:340px;display:flex;align-items:center;gap:10px;
+  }
+  #toast.show{transform:translateY(0);opacity:1;}
+  #toast.ok{background:hsl(120, 30%, 12%);border:1px solid rgba(76,175,80,.35);color:hsl(120, 50%, 75%);}
+  #toast.err{background:hsl(0, 30%, 12%);border:1px solid rgba(244,67,54,.35);color:hsl(0, 75%, 75%);}
+  #toast.info{background:var(--card2);border:1px solid var(--border);color:var(--text2);}
+
+  /* ── MODAL (edit image) ── */
+  #editModal{
+    position:fixed;inset:0;z-index:999;background:rgba(5,3,4,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    display:none;align-items:center;justify-content:center;
+  }
+  #editModal.open{display:flex;}
+  .modal-box{
+    background:var(--card);border:1px solid var(--border);border-radius:24px;
+    padding:32px;width:min(460px,90vw);box-shadow:var(--shadow);
+    animation:modalSlide .35s cubic-bezier(.16,1,.3,1);
+  }
+  @keyframes modalSlide{
+    from{opacity:0;transform:translateY(24px) scale(.95);}
+    to{opacity:1;transform:none;}
+  }
+  .modal-title{font-size:18px;font-weight:700;color:var(--text);margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;}
+  .modal-close{background:none;border:none;color:var(--text3);font-size:22px;cursor:pointer;padding:4px 8px;border-radius:8px;transition:var(--transition);}
+  .modal-close:hover{background:var(--bg2);color:var(--text);}
+  .modal-preview{width:100%;height:180px;border-radius:12px;overflow:hidden;background:var(--bg2);margin-bottom:20px;border:1px solid var(--border2);}
+  .modal-preview img{width:100%;height:100%;object-fit:cover;}
+
+  /* ── TABS ── */
+  .sub-tabs{display:flex;gap:4px;margin-bottom:24px;background:var(--bg2);padding:4px;border-radius:10px;width:fit-content;border:1px solid var(--border2);}
+  .sub-tab{padding:8px 18px;border-radius:7px;font-size:13px;font-weight:600;color:var(--text3);cursor:pointer;transition:var(--transition);}
+  .sub-tab:hover{color:var(--text2);}
+  .sub-tab.active{background:var(--card);color:var(--text);box-shadow:0 4px 12px rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.03);}
+
+  /* spinner */
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* badge */
+  .badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;}
+  .badge-rose{background:rgba(232,64,106,.15);color:var(--rose-mid);border:1px solid rgba(232,64,106,.2);}
+  .badge-green{background:rgba(76,175,80,.15);color:#a5d6a7;border:1px solid rgba(76,175,80,.25);}
+  .badge-gray{background:var(--bg2);color:var(--text3);border:1px solid var(--border2);}
+
+  /* ── PHONE MOBILE UI ── */
+  @media(max-width:768px){
+    #app{flex-direction:column-reverse;height:100vh;height:100dvh;}
+    .sidebar{
+      width:100%;height:64px;position:fixed;bottom:0;left:0;right:0;top:auto;
+      flex-direction:row;align-items:center;justify-content:space-around;
+      padding:0 6px;z-index:900;border-right:none;border-top:1px solid var(--border);
+      background:rgba(18, 10, 14, 0.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+      box-shadow:0 -4px 20px rgba(0,0,0,.5);
+    }
+    .sidebar-logo{display:none;}
+    .sidebar-footer{padding:0;}
+    .sidebar-footer .logout-btn{padding:8px 10px;font-size:11px;}
+    .sidebar-footer .logout-btn span{display:none;}
+    .nav{display:flex;flex:1;justify-content:space-around;padding:0;align-items:center;}
+    .nav-item{margin-bottom:0;padding:6px 8px;flex-direction:column;gap:2px;font-size:10px;border-radius:8px;}
+    .nav-item .ni{font-size:18px;width:auto;}
+    .nav-item span:last-child{display:block;font-size:10px;}
+    .nav-sep{display:none;}
+    .main{padding:20px 16px 84px 16px;}
+    .stats-grid{grid-template-columns:1fr 1fr;gap:12px;}
+    .stat-card{padding:16px;}
+    .stat-val{font-size:26px;}
+    .login-box{padding:36px 24px;width:min(340px,92vw);}
+    .btn-row{flex-direction:column;}
+  }
+
+  @media(max-width:480px){
+    .stats-grid{grid-template-columns:1fr;}
+    .page-title{font-size:20px;}
+    .page-sub{font-size:12px;margin-bottom:20px;}
+    .card{padding:18px;border-radius:14px;}
+    .nav-item span:last-child{font-size:9px;}
+  }
+  </style>
+  </head>
+  <body>
+
+  <!-- LOGIN -->
+  <div id="loginScreen">
+    <div class="login-box">
+      <span class="login-ico">🔐</span>
+      <div class="login-title">Admin Panel</div>
+      <div class="login-sub">Birthday Celebration Admin 🌸</div>
+      <input class="login-input" id="pwInput" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"/>
+      <button class="login-btn" onclick="doLogin()">Login →</button>
+      <div class="login-err" id="loginErr"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span>🌸 Admin</span>
+        <small>Birthday App v2.0</small>
+      </div>
+      <nav class="nav">
+        <div class="nav-item active" onclick="goTab('dashboard')" id="nav-dashboard">
+          <span class="ni">📊</span><span>Dashboard</span>
+        </div>
+        <div class="nav-item" onclick="goTab('images')" id="nav-images">
+          <span class="ni">🖼️</span><span>Images</span>
+        </div>
+        <div class="nav-item" onclick="goTab('content')" id="nav-content">
+          <span class="ni">✏️</span><span>Content</span>
+        </div>
+        <div class="nav-item" onclick="goTab('slots')" id="nav-slots">
+          <span class="ni">🎞️</span><span>Slots</span>
+        </div>
+        <div class="nav-sep"></div>
+        <div class="nav-item" onclick="goTab('wishes')" id="nav-wishes">
+          <span class="ni">💌</span><span>Wishes</span>
+        </div>
+        <div class="nav-item" onclick="goTab('settings')" id="nav-settings">
+          <span class="ni">⚙️</span><span>Settings</span>
+        </div>
+        <div class="nav-sep"></div>
+        <div class="nav-item" onclick="window.open('/')">
+          <span class="ni">👁️</span><span>View Page</span>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="logout-btn" onclick="doLogout()"><span>↩ Logout</span></button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="tab-panel active" id="tab-dashboard">
+        <div class="page-title">Dashboard</div>
+        <div class="page-sub">Overview of your birthday page</div>
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card" style="--sc-grad:linear-gradient(135deg,rgba(232,64,106,.1),transparent)">
+            <div class="stat-val" id="st-images">—</div>
+            <div class="stat-lbl">Total Images</div>
+            <div class="stat-ico">🖼️</div>
+          </div>
+          <div class="stat-card" style="--sc-grad:linear-gradient(135deg,rgba(201,150,58,.1),transparent)">
+            <div class="stat-val" id="st-wishes">—</div>
+            <div class="stat-lbl">Birthday Wishes</div>
+            <div class="stat-ico">💌</div>
+          </div>
+          <div class="stat-card" style="--sc-grad:linear-gradient(135deg,rgba(100,181,246,.1),transparent)">
+            <div class="stat-val" id="st-reactions">—</div>
+            <div class="stat-lbl">Total Reactions</div>
+            <div class="stat-ico">💗</div>
+          </div>
+          <div class="stat-card" style="--sc-grad:linear-gradient(135deg,rgba(76,175,80,.1),transparent)">
+            <div class="stat-val" id="st-days">—</div>
+            <div class="stat-lbl">Days Until Birthday</div>
+            <div class="stat-ico">🎂</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>💗</span> Reaction Breakdown</div>
+          <div id="reactionBreakdown" style="display:flex;gap:14px;flex-wrap:wrap;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>⚡</span> Quick Actions</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="goTab('images')">🖼️ Manage Images</button>
+            <button class="btn btn-ghost" onclick="goTab('wishes')">💌 View Wishes</button>
+            <button class="btn btn-ghost" onclick="goTab('settings')">📱 View QR Code</button>
+            <button class="btn btn-ghost" onclick="window.open('/')">👁️ Preview Page</button>
+            <button class="btn btn-ghost" onclick="loadStats()">🔄 Refresh Stats</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── IMAGES ── -->
+      <div class="tab-panel" id="tab-images">
+        <div class="page-title">Image Manager</div>
+        <div class="page-sub">Upload, replace, or remove images used in the birthday page</div>
+
+        <!-- Upload Zone -->
+        <div class="card">
+          <div class="card-title"><span>⬆️</span> Upload New Image</div>
+          <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()"
+              ondragover="event.preventDefault();this.classList.add('drag')"
+              ondragleave="this.classList.remove('drag')"
+              ondrop="handleDrop(event)">
+            <span class="uz-ico">📁</span>
+            <p><strong>Click to upload</strong> or drag &amp; drop here</p>
+            <p style="margin-top:4px;font-size:11px;">JPG, PNG, GIF, WEBP — max 10MB</p>
+          </div>
+          <input type="file" id="fileInput" accept="image/*" onchange="handleFileSelect(event)"/>
+          <div id="uploadPreview" style="display:none;margin-bottom:16px;">
+            <img id="uploadPreviewImg" style="height:120px;border-radius:8px;object-fit:cover;border:1px solid var(--border);"/>
+            <p id="uploadPreviewName" style="font-size:12px;color:var(--text3);margin-top:6px;"></p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <button class="btn btn-primary" id="uploadBtn" onclick="doUploadAndAdd()" disabled>⬆️ Upload & Add to Page</button>
+            <span id="uploadStatus" style="font-size:12px;color:var(--text3);"></span>
+          </div>
+        </div>
+
+        <!-- Add by URL -->
+        <div class="card">
+          <div class="card-title"><span>🔗</span> Add Image by URL</div>
+          <div class="url-bar">
+            <input class="form-input" id="urlInput" type="url" placeholder="https://example.com/photo.jpg" onkeydown="if(event.key==='Enter')addByUrl()"/>
+            <button class="btn btn-primary" onclick="addByUrl()">Add URL</button>
+          </div>
+        </div>
+
+        <!-- Image Grid -->
+        <div class="card">
+          <div class="card-title">
+            <span>🗂️</span> All Images
+            <span id="imgCount" class="badge badge-rose" style="margin-left:auto;">0 images</span>
+          </div>
+          <p style="font-size:12px;color:var(--text3);margin-bottom:16px;">Hover an image to edit or delete. The index number (top-left) maps to which scenes use that photo.</p>
+          <div class="img-grid" id="imageGrid"></div>
+        </div>
+      </div>
+
+      <!-- ── CONTENT ── -->
+      <div class="tab-panel" id="tab-content">
+        <div class="page-title">Content Editor</div>
+        <div class="page-sub">Update name, messages, and text on the birthday page</div>
+
+        <div class="card">
+          <div class="card-title"><span>👤</span> Basic Info</div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label class="form-label">Birthday Person's Name</label>
+              <input class="form-input" id="cf-name" type="text" placeholder="Birthday Person Name"/>
+            </div>
+            <div class="form-row">
+              <label class="form-label">Birthday Date</label>
+              <input class="form-input" id="cf-date" type="text" placeholder="30 April"/>
+            </div>
+            <div class="form-row">
+              <label class="form-label">Birth Year</label>
+              <input class="form-input" id="cf-year" type="number" placeholder="2003"/>
+            </div>
+            <div class="form-row">
+              <label class="form-label">Tagline</label>
+              <input class="form-input" id="cf-tagline" type="text" placeholder="Every moment…"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>💌</span> Birthday Messages</div>
+          <div class="form-row">
+            <label class="form-label">l-msg-txt — English Message (Screen 2 — Card)</label>
+            <textarea class="form-textarea" id="cf-msg-en" rows="4"></textarea>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Indonesian Message (Screen 3 — Letter)</label>
+            <textarea class="form-textarea" id="cf-msg-id" rows="4"></textarea>
+          </div>
+          <div class="form-row" style="margin-bottom:0">
+            <label class="form-label">fin-msg-txt — Finale Message (Screen 7 — End)</label>
+            <textarea class="form-textarea" id="cf-msg-fin" rows="3"></textarea>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="saveContent()">💾 Save All Changes</button>
+      </div>
+
+      <!-- ── SLOTS & SCENE IMAGES ── -->
+      <div class="tab-panel" id="tab-slots">
+        <div class="page-title">Scene Images & Slots</div>
+        <div class="page-sub">Configure images and text for polTrack, sb-scene, t-photol, t-photor, and gallery</div>
+
+        <div class="sub-tabs">
+          <div class="sub-tab active" onclick="switchSlotTab('polaroids',this)">polTrack (Polaroids S5)</div>
+          <div class="sub-tab" onclick="switchSlotTab('scrapbook',this)">sb-scene (Scrapbook S0)</div>
+          <div class="sub-tab" onclick="switchSlotTab('title',this)">t-photol / t-photor (Title S1)</div>
+          <div class="sub-tab" onclick="switchSlotTab('scene',this)">Indo Strip &amp; Finale (S2, S3, S7)</div>
+          <div class="sub-tab" onclick="switchSlotTab('gallery',this)">Gallery (S4)</div>
+        </div>
+
+        <!-- polTrack -->
+        <div id="slotTab-polaroids">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div class="card-title" style="margin-bottom:0;"><span>🎞️</span> polTrack — 8 Carousel Polaroid Cards</div>
+              <div>
+                <button class="btn btn-primary btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload New Image</button>
+                <input type="file" accept="image/*" style="display:none" onchange="uploadNewImageForSection(this, 'polaroids')"/>
+              </div>
+            </div>
+            <div id="polaroidSlots"></div>
+            <button class="btn btn-primary" onclick="savePolaroids()" style="margin-top:8px;">💾 Save polTrack Polaroids</button>
+          </div>
+        </div>
+
+        <!-- sb-scene -->
+        <div id="slotTab-scrapbook" style="display:none;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div class="card-title" style="margin-bottom:0;"><span>🖼️</span> sb-scene — Scrapbook Photos & Paper Strip Text</div>
+              <div>
+                <button class="btn btn-primary btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload New Image</button>
+                <input type="file" accept="image/*" style="display:none" onchange="uploadNewImageForSection(this, 'scrapbook')"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="form-label">sb-paper-strip-text (Paper Strip Text)</label>
+              <input type="text" class="form-input" id="sb-strip-text" placeholder="Happy Birthday"/>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:16px;">
+              <div style="padding:10px;background:var(--bg2);border-radius:8px;border:1px solid var(--border2);display:flex;align-items:center;gap:10px;">
+                <img src="" style="width:50px;height:50px;object-fit:cover;border-radius:6px;" id="sbslot-prev-0"/>
+                <div>
+                  <div style="font-size:11px;color:var(--text3);">Polaroid 1 (Name ♡)</div>
+                  <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+                    <input type="number" min="0" value="0" class="form-input" style="width:65px;padding:4px 8px;" id="sb-p0" oninput="previewSlot('sb',0,this.value)"/>
+                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'sb-p0', 'sbslot-prev-0')"/>
+                  </div>
+                </div>
+              </div>
+              <div style="padding:10px;background:var(--bg2);border-radius:8px;border:1px solid var(--border2);display:flex;align-items:center;gap:10px;">
+                <img src="" style="width:50px;height:50px;object-fit:cover;border-radius:6px;" id="sbslot-prev-1"/>
+                <div>
+                  <div style="font-size:11px;color:var(--text3);">Polaroid 2 (Happy Birthday 🎂)</div>
+                  <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+                    <input type="number" min="0" value="1" class="form-input" style="width:65px;padding:4px 8px;" id="sb-p1" oninput="previewSlot('sb',1,this.value)"/>
+                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'sb-p1', 'sbslot-prev-1')"/>
+                  </div>
+                </div>
+              </div>
+              <div style="padding:10px;background:var(--bg2);border-radius:8px;border:1px solid var(--border2);display:flex;align-items:center;gap:10px;">
+                <img src="" style="width:50px;height:50px;object-fit:cover;border-radius:6px;" id="sbslot-prev-2"/>
+                <div>
+                  <div style="font-size:11px;color:var(--text3);">Polaroid 3 (Date ✨)</div>
+                  <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+                    <input type="number" min="0" value="2" class="form-input" style="width:65px;padding:4px 8px;" id="sb-p2" oninput="previewSlot('sb',2,this.value)"/>
+                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'sb-p2', 'sbslot-prev-2')"/>
+                  </div>
+                </div>
+              </div>
+              <div style="padding:10px;background:var(--bg2);border-radius:8px;border:1px solid var(--border2);display:flex;align-items:center;gap:10px;">
+                <img src="" style="width:50px;height:50px;object-fit:cover;border-radius:6px;" id="sbslot-prev-3"/>
+                <div>
+                  <div style="font-size:11px;color:var(--text3);">Polaroid 4 (Forever ♡)</div>
+                  <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+                    <input type="number" min="0" value="3" class="form-input" style="width:65px;padding:4px 8px;" id="sb-p3" oninput="previewSlot('sb',3,this.value)"/>
+                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'sb-p3', 'sbslot-prev-3')"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="saveScrapbook()">💾 Save sb-scene Config</button>
+          </div>
+        </div>
+
+        <!-- t-photol / t-photor -->
+        <div id="slotTab-title" style="display:none;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div class="card-title" style="margin-bottom:0;"><span>✨</span> Title Screen Background Photos (t-photol & t-photor)</div>
+              <div>
+                <button class="btn btn-primary btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload New Image</button>
+                <input type="file" accept="image/*" style="display:none" onchange="uploadNewImageForSection(this, 'title')"/>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+              <div style="padding:12px;background:var(--bg2);border-radius:10px;border:1px solid var(--border2);display:flex;align-items:center;gap:12px;">
+                <img src="" style="width:60px;height:70px;object-fit:cover;border-radius:6px;" id="tlslot-prev-0"/>
+                <div>
+                  <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;">t-photol (Left Photo)</div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <label style="font-size:11px;color:var(--text3);">Image #</label>
+                    <input type="number" min="0" value="0" class="form-input" style="width:65px;padding:4px 8px;" id="t-photo-l" oninput="previewSlot('tl',0,this.value)"/>
+                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 't-photo-l', 'tlslot-prev-0')"/>
+                  </div>
+                </div>
+              </div>
+              <div style="padding:12px;background:var(--bg2);border-radius:10px;border:1px solid var(--border2);display:flex;align-items:center;gap:12px;">
+                <img src="" style="width:60px;height:70px;object-fit:cover;border-radius:6px;" id="trslot-prev-0"/>
+                <div>
+                  <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;">t-photor (Right Photo)</div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <label style="font-size:11px;color:var(--text3);">Image #</label>
+                    <input type="number" min="0" value="2" class="form-input" style="width:65px;padding:4px 8px;" id="t-photo-r" oninput="previewSlot('tr',0,this.value)"/>
+                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 't-photo-r', 'trslot-prev-0')"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="saveTitlePhotos()">💾 Save Title Photos</button>
+          </div>
+        </div>
+
+        <!-- indo-strip & fin-photo-bg & letter -->
+        <div id="slotTab-scene" style="display:none;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div class="card-title" style="margin-bottom:0;"><span>💌</span> Scene Letter &amp; Finale Photos (indo-strip, fin-photo-bg, img-s2)</div>
+              <div>
+                <button class="btn btn-primary btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload New Image</button>
+                <input type="file" accept="image/*" style="display:none" onchange="uploadNewImageForSection(this, 'scene')"/>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:16px;">
+              <div style="padding:12px;background:var(--bg2);border-radius:10px;border:1px solid var(--border2);display:flex;align-items:center;gap:12px;">
+                <img src="" style="width:60px;height:70px;object-fit:cover;border-radius:6px;" id="s2slot-prev-0"/>
+                <div>
+                  <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;">img-s2 (English Letter S2)</div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <label style="font-size:11px;color:var(--text3);">Image #</label>
+                    <input type="number" min="0" value="3" class="form-input" style="width:65px;padding:4px 8px;" id="scene-photo-s2" oninput="previewSlot('s2',0,this.value)"/>
+                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'scene-photo-s2', 's2slot-prev-0')"/>
+                  </div>
+                </div>
+              </div>
+              <div style="padding:12px;background:var(--bg2);border-radius:10px;border:1px solid var(--border2);display:flex;align-items:center;gap:12px;">
+                <img src="" style="width:60px;height:70px;object-fit:cover;border-radius:6px;" id="s3slot-prev-0"/>
+                <div>
+                  <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;">indo-strip / img-s3 (Indo Letter S3)</div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <label style="font-size:11px;color:var(--text3);">Image #</label>
+                    <input type="number" min="0" value="4" class="form-input" style="width:65px;padding:4px 8px;" id="scene-photo-s3" oninput="previewSlot('s3',0,this.value)"/>
+                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'scene-photo-s3', 's3slot-prev-0')"/>
+                  </div>
+                </div>
+              </div>
+              <div style="padding:12px;background:var(--bg2);border-radius:10px;border:1px solid var(--border2);display:flex;align-items:center;gap:12px;">
+                <img src="" style="width:60px;height:70px;object-fit:cover;border-radius:6px;" id="s7slot-prev-0"/>
+                <div>
+                  <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;">fin-photo-bg / img-s7 (Finale S7)</div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <label style="font-size:11px;color:var(--text3);">Image #</label>
+                    <input type="number" min="0" value="8" class="form-input" style="width:65px;padding:4px 8px;" id="scene-photo-s7" oninput="previewSlot('s7',0,this.value)"/>
+                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'scene-photo-s7', 's7slot-prev-0')"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="saveScenePhotos()">💾 Save Indo Strip &amp; Finale Photos</button>
+          </div>
+        </div>
+
+        <!-- Gallery -->
+        <div id="slotTab-gallery" style="display:none;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div class="card-title" style="margin-bottom:0;"><span>🖼️</span> Gallery Slots — 5 images shown in grid layout</div>
+              <div>
+                <button class="btn btn-primary btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload New Image</button>
+                <input type="file" accept="image/*" style="display:none" onchange="uploadNewImageForSection(this, 'gallery')"/>
+              </div>
+            </div>
+            <div id="gallerySlots"></div>
+            <button class="btn btn-primary" onclick="saveGallery()" style="margin-top:8px;">💾 Save Gallery</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── WISHES ── -->
+      <div class="tab-panel" id="tab-wishes">
+        <div class="page-title">Birthday Wishes</div>
+        <div class="page-sub">Manage submitted birthday messages</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <span id="wishCount" class="badge badge-rose">0 wishes</span>
+          <button class="btn btn-danger btn-sm" onclick="clearAllWishes()">🗑️ Clear All</button>
+        </div>
+        <div id="wishesList"><p style="color:var(--text3);font-size:13px;">Loading…</p></div>
+      </div>
+
+      <!-- ── SETTINGS ── -->
+      <div class="tab-panel" id="tab-settings">
+        <div class="page-title">Settings</div>
+        <div class="page-sub">Admin password and preferences</div>
+        <div class="card">
+          <div class="card-title"><span>🔑</span> Change Password</div>
+          <div class="form-row">
+            <label class="form-label">Current Password</label>
+            <input class="form-input" id="pw-old" type="password"/>
+          </div>
+          <div class="form-row">
+            <label class="form-label">New Password (min 6 chars)</label>
+            <input class="form-input" id="pw-new" type="password"/>
+          </div>
+          <div class="form-row" style="margin-bottom:0">
+            <label class="form-label">Confirm New Password</label>
+            <input class="form-input" id="pw-con" type="password"/>
+          </div>
+          <button class="btn btn-primary" onclick="changePassword()" style="margin-top:16px;">🔒 Update Password</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>ℹ️</span> System Info</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;flex-direction:column;gap:8px;">
+            <div>🌸 <strong>Birthday App</strong> v2.0</div>
+            <div>📡 Backend: Flask (Python)</div>
+            <div>🔗 Birthday page: <a href="/" style="color:var(--rose-mid);">http://localhost:5000</a></div>
+            <div>🔐 Admin panel: <a href="/admin" style="color:var(--rose-mid);">http://localhost:5000/admin</a></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>📱</span> Celebration QR Code</div>
+          <p style="font-size:12px;color:var(--text3);margin-bottom:14px;">Scan with mobile phone camera to open the celebration page:</p>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <div style="background:#fff;padding:8px;border-radius:12px;display:inline-block;">
+              <img id="adminQrImg" src="" width="140" height="140" style="display:block;border-radius:6px;" alt="QR Code"/>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button class="btn btn-primary btn-sm" onclick="window.open(document.getElementById('adminQrImg').src,'_blank')">📥 View / Download QR</button>
+              <button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText(location.origin);toast('Page URL copied!','ok')">📋 Copy URL</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- EDIT IMAGE MODAL -->
+  <div id="editModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        Edit Image <span id="editModalIdx" class="badge badge-gray">#0</span>
+        <button class="modal-close" onclick="closeEditModal()">✕</button>
+      </div>
+      <div class="modal-preview"><img id="editModalPreview" src="" alt=""/></div>
+      <div class="form-row" style="margin-bottom:12px">
+        <label class="form-label">Replace with URL</label>
+        <div class="url-bar">
+          <input class="form-input" id="editModalUrl" type="url" placeholder="https://..." oninput="updateModalPreview()"/>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:12px;color:var(--text3);margin-bottom:14px;">— or —</p>
+      <label class="btn btn-ghost" style="width:100%;justify-content:center;cursor:pointer;">
+        📁 Upload New File
+        <input type="file" accept="image/*" style="display:none" onchange="handleModalUpload(event)"/>
+      </label>
+      <div class="btn-row" style="margin-top:16px;justify-content:flex-end;">
+        <button class="btn btn-ghost" onclick="closeEditModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveEditModal()">💾 Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast"></div>
+
+  <script>
+  const RENDER_BACKEND_URL = 'https://YOUR-RENDER-APP.onrender.com'; // Replace with your Render Backend URL
+  const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : RENDER_BACKEND_URL;
+  let currentConfig = null;
+  let editingIdx = null;
+  let pendingFile = null;
+  let toastTimer = null;
+
+  // ─── TOAST ──────────────────────────────────────────────────────────────────
+  function toast(msg, type='ok'){
+    const el = document.getElementById('toast');
+    el.className = `show ${type}`;
+    el.innerHTML = (type==='ok'?'✓':type==='err'?'✕':'ℹ') + ' ' + msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>el.className='',3000);
+  }
+
+  // ─── AUTH ────────────────────────────────────────────────────────────────────
+  async function doLogin(){
+    const pw = document.getElementById('pwInput').value;
+    const err = document.getElementById('loginErr');
+    err.textContent = '';
+    try {
+      const r = await fetch(API+'/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({password:pw})});
+      const j = await r.json();
+      if(j.status==='ok'){
+        document.getElementById('loginScreen').style.display='none';
+        document.getElementById('app').classList.add('show');
+        initAdmin();
+      } else {
+        err.textContent = j.message || 'Wrong password';
+      }
+    } catch(e){ err.textContent = 'Server unreachable'; }
+  }
+  document.getElementById('pwInput').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
+
+  async function doLogout(){
+    await fetch(API+'/api/admin/logout',{method:'POST',credentials:'include'});
+    location.reload();
+  }
+
+  // Check if already logged in
+  (async()=>{
+    try {
+      const r = await fetch(API+'/api/admin/check',{credentials:'include'});
+      const j = await r.json();
+      if(j.logged_in){
+        document.getElementById('loginScreen').style.display='none';
+        document.getElementById('app').classList.add('show');
+        initAdmin();
+      }
+    } catch(e){}
+  })();
+
+  // ─── NAVIGATION ──────────────────────────────────────────────────────────────
+  function goTab(name){
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    document.getElementById('tab-'+name).classList.add('active');
+    document.getElementById('nav-'+name).classList.add('active');
+    if(name==='dashboard') loadStats();
+    if(name==='images')    loadImages();
+    if(name==='content')   loadContent();
+    if(name==='slots')     loadSlots();
+    if(name==='wishes')    loadWishes();
+  }
+
+  // ─── INIT ────────────────────────────────────────────────────────────────────
+  function initAdmin(){
+    loadStats();
+    loadImages();
+    const qrImg = document.getElementById('adminQrImg');
+    if(qrImg) qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=e8406a&data=' + encodeURIComponent(window.location.origin);
+  }
+
+  // ─── STATS ───────────────────────────────────────────────────────────────────
+  async function loadStats(){
+    try {
+      const r = await fetch(API+'/api/admin/stats',{credentials:'include'});
+      const j = await r.json();
+      const s = j.stats;
+      document.getElementById('st-images').textContent    = s.total_images;
+      document.getElementById('st-wishes').textContent    = s.total_wishes;
+      document.getElementById('st-reactions').textContent = s.total_reactions;
+      document.getElementById('st-days').textContent      = s.is_birthday_today ? '🎉 Today!' : s.days_until;
+      // Reaction breakdown
+      const rb = document.getElementById('reactionBreakdown');
+      rb.innerHTML = Object.entries(s.reactions_detail||{}).map(([e,c])=>
+        `<div style="background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:10px 16px;text-align:center;">
+          <div style="font-size:24px;">${e}</div>
+          <div style="font-size:16px;font-weight:700;color:var(--text);">${c}</div>
+        </div>`
+      ).join('') || '<p style="color:var(--text3);font-size:13px;">No reactions yet</p>';
+    } catch(e){}
+  }
+
+  // ─── IMAGES ──────────────────────────────────────────────────────────────────
+  async function loadImages(){
+    try {
+      const r = await fetch(API+'/api/admin/images',{credentials:'include'});
+      const j = await r.json();
+      const grid = document.getElementById('imageGrid');
+      document.getElementById('imgCount').textContent = j.images.length + ' images';
+      grid.innerHTML = j.images.map(img=>`
+        <div class="img-tile" id="itile-${img.index}">
+          <img src="${img.url}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%231a1118\\'/><text y=\\'55\\' x=\\'50\\' text-anchor=\\'middle\\' fill=\\'%23666\\'>✕</text></svg>'"/>
+          <div class="img-idx">#${img.index}</div>
+          <div class="img-actions">
+            <button class="ia-edit" onclick="openEditModal(${img.index},'${img.url.replace(/'/g,"\\'")}')" >✏️ Replace</button>
+            <button class="ia-del"  onclick="deleteImage(${img.index})">🗑️ Delete</button>
+          </div>
+        </div>
+      `).join('');
+    } catch(e){ toast('Failed to load images','err'); }
+  }
+
+  // File select
+  function handleFileSelect(e){ const f=e.target.files[0]; if(f) previewUpload(f); }
+  function handleDrop(e){
+    e.preventDefault(); document.getElementById('uploadZone').classList.remove('drag');
+    const f=e.dataTransfer.files[0]; if(f&&f.type.startsWith('image/')) previewUpload(f);
+  }
+  function previewUpload(file){
+    pendingFile = file;
+    const prev  = document.getElementById('uploadPreview');
+    const img   = document.getElementById('uploadPreviewImg');
+    const name  = document.getElementById('uploadPreviewName');
+    const btn   = document.getElementById('uploadBtn');
+    img.src     = URL.createObjectURL(file);
+    name.textContent = file.name + ' — ' + (file.size/1024).toFixed(1) + ' KB';
+    prev.style.display = 'block';
+    btn.disabled = false;
+  }
+
+  async function doUploadAndAdd(){
+    if(!pendingFile){ toast('No file selected','err'); return; }
+    const btn  = document.getElementById('uploadBtn');
+    const stat = document.getElementById('uploadStatus');
+    btn.innerHTML = '<span class="spin"></span> Uploading…'; btn.disabled = true;
+    const fd = new FormData(); fd.append('file', pendingFile);
+    try {
+      const r  = await fetch(API+'/api/admin/images/upload',{method:'POST',credentials:'include',body:fd});
+      const j  = await r.json();
+      if(j.status==='ok'){
+        // auto-add the URL to images list
+        const r2 = await fetch(API+'/api/admin/images/add',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:j.url})});
+        const j2 = await r2.json();
+        toast(`Image uploaded & added as #${j2.index} ✓`,'ok');
+        stat.textContent = '';
+        pendingFile = null;
+        document.getElementById('uploadPreview').style.display='none';
+        document.getElementById('fileInput').value='';
+        loadImages();
+      } else { toast(j.message,'err'); }
+    } catch(e){ toast('Upload failed','err'); }
+    btn.innerHTML='⬆️ Upload & Add to Page'; btn.disabled=false;
+  }
+
+  async function addByUrl(){
+    const url = document.getElementById('urlInput').value.trim();
+    if(!url){ toast('Enter a URL first','err'); return; }
+    const r = await fetch(API+'/api/admin/images/add',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
+    const j = await r.json();
+    if(j.status==='ok'){ toast(`Image added as #${j.index} ✓`,'ok'); document.getElementById('urlInput').value=''; loadImages(); }
+    else toast(j.message,'err');
+  }
+
+  async function deleteImage(idx){
+    if(!confirm(`Delete image #${idx}? All gallery/polaroid slots using it will reset to #0.`)) return;
+    const r = await fetch(API+'/api/admin/images/'+idx,{method:'DELETE',credentials:'include'});
+    const j = await r.json();
+    if(j.status==='ok'){ toast(`Image #${idx} deleted ✓`,'ok'); loadImages(); }
+    else toast(j.message,'err');
+  }
+
+  // Edit modal
+  function openEditModal(idx, currentUrl){
+    editingIdx = idx;
+    document.getElementById('editModalIdx').textContent = '#'+idx;
+    document.getElementById('editModalUrl').value = currentUrl;
+    document.getElementById('editModalPreview').src = currentUrl;
+    document.getElementById('editModal').classList.add('open');
+  }
+  function closeEditModal(){ document.getElementById('editModal').classList.remove('open'); editingIdx=null; }
+  function updateModalPreview(){
+    const url = document.getElementById('editModalUrl').value;
+    if(url) document.getElementById('editModalPreview').src = url;
+  }
+  async function handleModalUpload(e){
+    const file = e.target.files[0]; if(!file) return;
+    const fd = new FormData(); fd.append('file',file);
+    const r  = await fetch(API+'/api/admin/images/upload',{method:'POST',credentials:'include',body:fd});
+    const j  = await r.json();
+    if(j.status==='ok'){
+      document.getElementById('editModalUrl').value  = j.url;
+      document.getElementById('editModalPreview').src = j.url;
+      toast('File uploaded — click Save to apply','info');
+    } else toast(j.message,'err');
+  }
+  async function saveEditModal(){
+    const url = document.getElementById('editModalUrl').value.trim();
+    if(!url||editingIdx===null){ toast('No URL set','err'); return; }
+    const r = await fetch(API+'/api/admin/images/'+editingIdx,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
+    const j = await r.json();
+    if(j.status==='ok'){ toast(`Image #${editingIdx} updated ✓`,'ok'); closeEditModal(); loadImages(); }
+    else toast(j.message,'err');
+  }
+  document.getElementById('editModal').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeEditModal(); });
+
+  // ─── CONTENT ─────────────────────────────────────────────────────────────────
+  async function loadContent(){
+    try {
+      const r = await fetch(API+'/api/admin/config',{credentials:'include'});
+      const j = await r.json();
+      currentConfig = j.data;
+      document.getElementById('cf-name').value    = j.data.name    || '';
+      document.getElementById('cf-date').value    = j.data.date    || '';
+      document.getElementById('cf-year').value    = j.data.year    || '';
+      document.getElementById('cf-tagline').value = j.data.tagline || '';
+      document.getElementById('cf-msg-en').value  = j.data.messages?.english    || '';
+      document.getElementById('cf-msg-id').value  = j.data.messages?.indonesian || '';
+      document.getElementById('cf-msg-fin').value = j.data.messages?.finale     || '';
+    } catch(e){ toast('Failed to load config','err'); }
+  }
+  async function saveContent(){
+    const body = {
+      name:    document.getElementById('cf-name').value.trim(),
+      date:    document.getElementById('cf-date').value.trim(),
+      year:    parseInt(document.getElementById('cf-year').value)||2003,
+      tagline: document.getElementById('cf-tagline').value.trim(),
+      messages: {
+        english:    document.getElementById('cf-msg-en').value.trim(),
+        indonesian: document.getElementById('cf-msg-id').value.trim(),
+        finale:     document.getElementById('cf-msg-fin').value.trim(),
+      }
+    };
+    try {
+      const r = await fetch(API+'/api/admin/config',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      const j = await r.json();
+      if(r.status === 401) {
+        toast('Session expired — please login again','err');
+        document.getElementById('loginScreen').style.display='flex';
+        document.getElementById('app').classList.remove('show');
+        return;
+      }
+      if(j.status==='ok') toast('Content saved ✓','ok');
+      else toast(j.message || 'Failed to save','err');
+    } catch(e) {
+      toast('Network error when saving content','err');
+    }
+  }
+
+  // ─── SLOTS ───────────────────────────────────────────────────────────────────
+  let currentSlotTab = 'polaroids';
+  function switchSlotTab(name, el){
+    currentSlotTab = name;
+    document.querySelectorAll('.sub-tab').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('slotTab-polaroids').style.display = name==='polaroids'?'block':'none';
+    document.getElementById('slotTab-scrapbook').style.display = name==='scrapbook'?'block':'none';
+    document.getElementById('slotTab-title').style.display     = name==='title'?'block':'none';
+    document.getElementById('slotTab-scene').style.display     = name==='scene'?'block':'none';
+    document.getElementById('slotTab-gallery').style.display   = name==='gallery'?'block':'none';
+  }
+
+  async function uploadNewImageForSection(fileInput, sectionName){
+    const file = fileInput.files[0];
+    if(!file) return;
+    const fd = new FormData();
+    fd.append('file', file);
+    try {
+      toast(`Uploading new image for ${sectionName||'section'}…`, 'info');
+      const r = await fetch(API + '/api/admin/images/upload', {method: 'POST', credentials: 'include', body: fd});
+      const j = await r.json();
+      if(j.status === 'ok'){
+        const r2 = await fetch(API + '/api/admin/images/add', {method: 'POST', credentials: 'include', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({url: j.url})});
+        const j2 = await r2.json();
+        if(j2.status === 'ok'){
+          const newIdx = j2.index;
+
+          if(sectionName === 'scrapbook'){
+            document.getElementById('sb-p0').value = newIdx;
+            previewSlot('sb', 0, newIdx);
+            await saveScrapbook();
+            toast(`Image uploaded & displayed on Scrapbook (sb-scene) ✓`, 'ok');
+          } else if(sectionName === 'title'){
+            document.getElementById('t-photo-l').value = newIdx;
+            previewSlot('tl', 0, newIdx);
+            await saveTitlePhotos();
+            toast(`Image uploaded & displayed on Title screen (t-photol) ✓`, 'ok');
+          } else if(sectionName === 'scene'){
+            document.getElementById('scene-photo-s3').value = newIdx;
+            previewSlot('s3', 0, newIdx);
+            await saveScenePhotos();
+            toast(`Image uploaded & displayed on Indo Strip (indo-strip) ✓`, 'ok');
+          } else if(sectionName === 'polaroids'){
+            const input0 = document.getElementById('pslot-idx-0');
+            if(input0) input0.value = newIdx;
+            previewSlot('p', 0, newIdx);
+            await savePolaroids();
+            toast(`Image uploaded & displayed on polTrack Carousel ✓`, 'ok');
+          } else if(sectionName === 'gallery'){
+            const input0 = document.getElementById('gslot-idx-0');
+            if(input0) input0.value = newIdx;
+            previewSlot('g', 0, newIdx);
+            await saveGallery();
+            toast(`Image uploaded & displayed on Gallery grid ✓`, 'ok');
+          } else {
+            toast(`Image uploaded as #${newIdx} ✓`, 'ok');
+          }
+          loadImages();
+        } else toast(j2.message, 'err');
+      } else toast(j.message, 'err');
+    } catch(e) {
+      toast('Upload failed', 'err');
+    }
+  }
+
+  async function uploadAndAssignSlot(fileInput, targetInputId, previewImgId){
+    const file = fileInput.files[0];
+    if(!file) return;
+    const fd = new FormData();
+    fd.append('file', file);
+    try {
+      toast('Uploading image…', 'info');
+      const r = await fetch(API + '/api/admin/images/upload', {method: 'POST', credentials: 'include', body: fd});
+      const j = await r.json();
+      if(j.status === 'ok'){
+        const r2 = await fetch(API + '/api/admin/images/add', {method: 'POST', credentials: 'include', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({url: j.url})});
+        const j2 = await r2.json();
+        if(j2.status === 'ok'){
+          const targetInput = document.getElementById(targetInputId);
+          if(targetInput){
+            targetInput.value = j2.index;
+          }
+          const prevImg = document.getElementById(previewImgId);
+          if(prevImg){
+            prevImg.src = j2.url;
+          }
+          toast(`Image uploaded & set as #${j2.index} ✓`, 'ok');
+          loadImages();
+        } else {
+          toast(j2.message, 'err');
+        }
+      } else {
+        toast(j.message, 'err');
+      }
+    } catch(e) {
+      toast('Upload failed', 'err');
+    }
+  }
+
+  async function loadSlots(){
+    try {
+      const r = await fetch(API+'/api/admin/config',{credentials:'include'});
+      const j = await r.json();
+      currentConfig = j.data;
+      const imgMax = j.data.images.length - 1;
+      const imgs   = j.data.images || [];
+
+      // polTrack (Polaroid Carousel S5)
+      const ps = document.getElementById('polaroidSlots');
+      ps.innerHTML = j.data.polaroids.map((p,i)=>`
+        <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg2);border-radius:8px;margin-bottom:8px;border:1px solid var(--border2);">
+          <img src="${imgs[p.index]||''}" style="width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--border2);" id="pslot-prev-${i}"/>
+          <div style="flex:1;">
+            <div style="font-size:12px;color:var(--text3);margin-bottom:4px;">polTrack Card ${i+1}</div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <label style="font-size:12px;color:var(--text2);">Image #</label>
+              <input type="number" min="0" max="${imgMax}" value="${p.index}" class="form-input" style="width:65px;padding:6px 10px;" id="pslot-idx-${i}" oninput="previewSlot('p',${i},this.value)"/>
+              <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+              <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'pslot-idx-${i}', 'pslot-prev-${i}')"/>
+              <label style="font-size:12px;color:var(--text2);margin-left:4px;">Caption</label>
+              <input type="text" value="${p.caption}" class="form-input" style="flex:1;padding:6px 10px;" id="pslot-cap-${i}"/>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // sb-scene (Scrapbook S0)
+      const sb = j.data.scrapbook || { photos:[0,1,2,3], stripText:'Happy Birthday' };
+      document.getElementById('sb-p0').value = sb.photos[0] ?? 0;
+      document.getElementById('sb-p1').value = sb.photos[1] ?? 1;
+      document.getElementById('sb-p2').value = sb.photos[2] ?? 2;
+      document.getElementById('sb-p3').value = sb.photos[3] ?? 3;
+      document.getElementById('sb-strip-text').value = sb.stripText || 'Happy Birthday';
+      previewSlot('sb', 0, sb.photos[0] ?? 0);
+      previewSlot('sb', 1, sb.photos[1] ?? 1);
+      previewSlot('sb', 2, sb.photos[2] ?? 2);
+      previewSlot('sb', 3, sb.photos[3] ?? 3);
+
+      // t-photol & t-photor (Title S1)
+      const tp = j.data.title_photos || [0, 2];
+      document.getElementById('t-photo-l').value = tp[0] ?? 0;
+      document.getElementById('t-photo-r').value = tp[1] ?? 2;
+      previewSlot('tl', 0, tp[0] ?? 0);
+      previewSlot('tr', 0, tp[1] ?? 2);
+
+      // Indo Strip, Finale & Letter (S2, S3, S7)
+      const sc = j.data.scene_photos || { s2: 3, s3: 4, s7: 8 };
+      document.getElementById('scene-photo-s2').value = sc.s2 ?? 3;
+      document.getElementById('scene-photo-s3').value = sc.s3 ?? 4;
+      document.getElementById('scene-photo-s7').value = sc.s7 ?? 8;
+      previewSlot('s2', 0, sc.s2 ?? 3);
+      previewSlot('s3', 0, sc.s3 ?? 4);
+      previewSlot('s7', 0, sc.s7 ?? 8);
+
+      // Gallery S4
+      const gs = document.getElementById('gallerySlots');
+      gs.innerHTML = j.data.gallery.map((g,i)=>`
+        <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg2);border-radius:8px;margin-bottom:8px;border:1px solid var(--border2);">
+          <img src="${imgs[g.index]||''}" style="width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--border2);" id="gslot-prev-${i}"/>
+          <div style="flex:1;">
+            <div style="font-size:12px;color:var(--text3);margin-bottom:4px;">Slot ${i+1} ${i===0?'<span class="badge badge-rose">Big</span>':''}</div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <label style="font-size:12px;color:var(--text2);">Image #</label>
+              <input type="number" min="0" max="${imgMax}" value="${g.index}" class="form-input" style="width:65px;padding:6px 10px;" id="gslot-idx-${i}" oninput="previewSlot('g',${i},this.value)"/>
+              <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+              <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'gslot-idx-${i}', 'gslot-prev-${i}')"/>
+              <label style="font-size:12px;color:var(--text2);margin-left:4px;">Caption</label>
+              <input type="text" value="${g.caption}" class="form-input" style="flex:1;padding:6px 10px;" id="gslot-cap-${i}"/>
+              <input type="text" value="${g.icon}" class="form-input" style="width:48px;padding:6px 6px;text-align:center;" id="gslot-ico-${i}" title="Icon emoji"/>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    } catch(e){ toast('Failed to load slots','err'); }
+  }
+
+  function previewSlot(type, i, idx){
+    const imgs = currentConfig?.images || [];
+    const img  = imgs[parseInt(idx)];
+    let prefix = 'pslot';
+    if(type==='g') prefix = 'gslot';
+    if(type==='sb') prefix = 'sbslot';
+    if(type==='tl') prefix = 'tlslot';
+    if(type==='tr') prefix = 'trslot';
+    if(type==='s2') prefix = 's2slot';
+    if(type==='s3') prefix = 's3slot';
+    if(type==='s7') prefix = 's7slot';
+    const el = document.getElementById(prefix+'-prev-'+i);
+    if(el && img) el.src = img;
+  }
+
+  async function saveScrapbook(){
+    const scrapbook = {
+      photos: [
+        parseInt(document.getElementById('sb-p0').value)||0,
+        parseInt(document.getElementById('sb-p1').value)||1,
+        parseInt(document.getElementById('sb-p2').value)||2,
+        parseInt(document.getElementById('sb-p3').value)||3,
+      ],
+      stripText: document.getElementById('sb-strip-text').value.trim() || 'Happy Birthday'
+    };
+    const r = await fetch(API+'/api/admin/config',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({scrapbook})});
+    const j = await r.json();
+    if(j.status==='ok') toast('sb-scene Scrapbook saved ✓','ok');
+    else toast(j.message,'err');
+  }
+
+  async function saveTitlePhotos(){
+    const title_photos = [
+      parseInt(document.getElementById('t-photo-l').value)||0,
+      parseInt(document.getElementById('t-photo-r').value)||2,
+    ];
+    const r = await fetch(API+'/api/admin/config',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({title_photos})});
+    const j = await r.json();
+    if(j.status==='ok') toast('Title photos (t-photol / t-photor) saved ✓','ok');
+    else toast(j.message,'err');
+  }
+
+  async function saveScenePhotos(){
+    const scene_photos = {
+      s2: parseInt(document.getElementById('scene-photo-s2').value)||3,
+      s3: parseInt(document.getElementById('scene-photo-s3').value)||4,
+      s7: parseInt(document.getElementById('scene-photo-s7').value)||8,
+    };
+    const r = await fetch(API+'/api/admin/config',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({scene_photos})});
+    const j = await r.json();
+    if(j.status==='ok') toast('Indo Strip & Finale photos saved ✓','ok');
+    else toast(j.message,'err');
+  }
+
+  async function saveGallery(){
+    const cfg = currentConfig; if(!cfg) return;
+    const gallery = cfg.gallery.map((_,i)=>({
+      index:   parseInt(document.getElementById('gslot-idx-'+i).value)||0,
+      caption: document.getElementById('gslot-cap-'+i).value,
+      icon:    document.getElementById('gslot-ico-'+i).value,
+      big:     i===0,
+    }));
+    const r = await fetch(API+'/api/admin/gallery',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({gallery})});
+    const j = await r.json();
+    if(j.status==='ok') toast('Gallery saved ✓','ok');
+    else toast(j.message,'err');
+  }
+
+  async function savePolaroids(){
+    const cfg = currentConfig; if(!cfg) return;
+    const polaroids = cfg.polaroids.map((_,i)=>({
+      index:   parseInt(document.getElementById('pslot-idx-'+i).value)||0,
+      caption: document.getElementById('pslot-cap-'+i).value,
+    }));
+    const r = await fetch(API+'/api/admin/polaroids',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({polaroids})});
+    const j = await r.json();
+    if(j.status==='ok') toast('polTrack Polaroids saved ✓','ok');
+    else toast(j.message,'err');
+  }
+
+  // ─── WISHES ──────────────────────────────────────────────────────────────────
+  async function loadWishes(){
+    try {
+      const r = await fetch(API+'/api/admin/wishes',{credentials:'include'});
+      const j = await r.json();
+      document.getElementById('wishCount').textContent = j.count + ' wishes';
+      const el = document.getElementById('wishesList');
+      if(!j.wishes.length){
+        el.innerHTML='<p style="color:var(--text3);font-size:13px;">No wishes yet 🌸</p>'; return;
+      }
+      el.innerHTML = [...j.wishes].reverse().map(w=>`
+        <div class="wish-row">
+          <div class="wr-emoji">${w.emoji||'💗'}</div>
+          <div class="wr-body">
+            <div class="wr-name">${esc(w.name)}</div>
+            <div class="wr-time">${w.timestamp?.substring(0,16).replace('T',' ')||''}</div>
+            <div class="wr-msg">${esc(w.message)}</div>
+          </div>
+          <button class="wr-del" onclick="deleteWish('${w.id}')">🗑️</button>
+        </div>
+      `).join('');
+    } catch(e){ toast('Failed to load wishes','err'); }
+  }
+
+  async function deleteWish(id){
+    const r = await fetch(API+'/api/admin/wishes/'+id,{method:'DELETE',credentials:'include'});
+    const j = await r.json();
+    if(j.status==='ok'){ toast('Wish deleted','ok'); loadWishes(); }
+  }
+
+  async function clearAllWishes(){
+    if(!confirm('Delete ALL wishes? This cannot be undone.')) return;
+    const r = await fetch(API+'/api/admin/wishes',{method:'DELETE',credentials:'include'});
+    const j = await r.json();
+    if(j.status==='ok'){ toast('All wishes cleared','ok'); loadWishes(); }
+  }
+
+  // ─── PASSWORD ────────────────────────────────────────────────────────────────
+  async function changePassword(){
+    const oldP = document.getElementById('pw-old').value;
+    const newP = document.getElementById('pw-new').value;
+    const conP = document.getElementById('pw-con').value;
+    if(newP !== conP){ toast('Passwords do not match','err'); return; }
+    if(newP.length < 6){ toast('Minimum 6 characters','err'); return; }
+    const r = await fetch(API+'/api/admin/password',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({old_password:oldP,new_password:newP})});
+    const j = await r.json();
+    if(j.status==='ok'){
+      toast('Password updated ✓','ok');
+      document.getElementById('pw-old').value='';
+      document.getElementById('pw-new').value='';
+      document.getElementById('pw-con').value='';
+    } else toast(j.message,'err');
+  }
+
+  // ─── UTIL ────────────────────────────────────────────────────────────────────
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  </script>
+  </body>
+  </html>

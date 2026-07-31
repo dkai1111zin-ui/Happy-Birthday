@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile — Birthday App 🌸</title>
+
+  <!-- Open Graph / Social Share Meta Tags (dynamic via JS) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" id="og-title" content="Happy Birthday! 🎂" />
+  <meta property="og:description" id="og-desc" content="A special birthday celebration page made just for you 💗" />
+  <meta property="og:image" id="og-image" content="" />
+  <meta property="og:url" id="og-url" content="" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --rose: #e8406a;
+      --rose2: #c02050;
+      --rose-light: #fde8ef;
+      --rose-pale: #fff5f8;
+      --gold: #c9963a;
+      --gold-light: #fdf0d0;
+      --cream: #fdf8f0;
+      --wine: #8b1a3a;
+      --text: #2a1520;
+      --text-mid: #7a4a5a;
+      --text-soft: #b08898;
+      --white: #fffaf5;
+      --card-border: rgba(232, 64, 106, .14);
+      --shadow: 0 20px 60px rgba(139, 26, 58, .12);
+      --shadow-lg: 0 40px 100px rgba(139, 26, 58, .18);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      background-size: 220px;
+      opacity: .4;
+    }
+
+    /* ── HERO BACKGROUND ── */
+    .hero-bg {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(160deg, #fff0f4 0%, #fdf8f0 45%, #fff8e8 100%);
+      overflow: hidden;
+      padding-bottom: 0;
+    }
+
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 64, 106, .07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 150, 58, .06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ── NAV ── */
+    .topnav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 248, 240, .88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(232, 64, 106, .1);
+    }
+
+    .topnav-logo {
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px;
+      color: var(--wine);
+      text-decoration: none;
+      letter-spacing: .02em;
+    }
+
+    .topnav-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .topnav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-soft);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 20px;
+      transition: all .2s;
+    }
+
+    .topnav-links a:hover {
+      background: var(--rose-light);
+      color: var(--rose);
+    }
+
+    .topnav-links .btn-nav {
+      background: linear-gradient(135deg, var(--rose), var(--rose2));
+      color: #fff !important;
+      box-shadow: 0 4px 14px rgba(232, 64, 106, .3);
+    }
+
+    .topnav-links .btn-nav:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 20px rgba(232, 64, 106, .45);
+    }
+
+    /* ── PROFILE HERO ── */
+    .profile-hero {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px 48px;
+      text-align: center;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      margin-bottom: 24px;
+      animation: avatarIn .8s cubic-bezier(.34, 1.4, .64, 1) both;
+    }
+
+    @keyframes avatarIn {
+      from {
+        opacity: 0;
+        transform: scale(.5) translateY(30px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .avatar-ring {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--rose), var(--gold), var(--rose-light));
+      box-shadow: 0 8px 40px rgba(232, 64, 106, .3), 0 0 0 6px rgba(232, 64, 106, .07);
+      animation: ringPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes ringPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 8px 40px rgba(232, 64, 106, .3), 0 0 0 6px rgba(232, 64, 106, .07)
+      }
+
+      50% {
+        box-shadow: 0 12px 60px rgba(232, 64, 106, .45), 0 0 0 12px rgba(232, 64, 106, .1)
+      }
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      display: block;
+    }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--rose2));
+      border: 2.5px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(232, 64, 106, .4);
+    }
+
+    .profile-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 56px);
+      color: var(--wine);
+      letter-spacing: .01em;
+      animation: fadeUp .7s .15s both;
+      text-shadow: 1px 2px 0 rgba(232, 64, 106, .12);
+    }
+
+    .profile-handle {
+      font-size: 14px;
+      color: var(--text-soft);
+      font-weight: 400;
+      margin-top: 4px;
+      margin-bottom: 14px;
+      animation: fadeUp .7s .25s both;
+    }
+
+    .profile-bio {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(15px, 2vw, 19px);
+      color: var(--text-mid);
+      max-width: 440px;
+      line-height: 1.7;
+      animation: fadeUp .7s .35s both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .profile-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 18px;
+      animation: fadeUp .7s .45s both;
+    }
+
+    .ptag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 20px;
+      background: var(--rose-light);
+      color: var(--rose2);
+      border: 1px solid rgba(232, 64, 106, .2);
+      transition: transform .2s;
+    }
+
+    .ptag:hover {
+      transform: scale(1.06);
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 28px;
+      animation: fadeUp .7s .5s both;
+    }
+
+    .pstat {
+      text-align: center;
+    }
+
+    .pstat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--wine);
+    }
+
+    .pstat-lbl {
+      font-size: 11px;
+      color: var(--text-soft);
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .hero-divider {
+      width: clamp(180px, 40vw, 340px);
+      height: 1.5px;
+      margin: 32px auto 0;
+      background: linear-gradient(90deg, transparent, rgba(232, 64, 106, .25), rgba(201, 150, 58, .25), transparent);
+      animation: fadeUp .6s .55s both;
+    }
+
+    /* ── SHARE SECTION ── */
+    .share-section {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3.5vw, 30px);
+      color: var(--wine);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-soft);
+      text-align: center;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    /* ── LINK GENERATOR CARD ── */
+    .link-card {
+      background: var(--white);
+      border-radius: 24px;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      padding: 32px;
+      margin-bottom: 20px;
+      animation: cardIn .7s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .lc-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .lc-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .lc-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lc-desc {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    /* Link display box */
+    .link-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232, 64, 106, .04);
+      border: 1px dashed rgba(232, 64, 106, .25);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .link-box-url {
+      flex: 1;
+      font-size: 12px;
+      color: var(--text-mid);
+      font-family: 'DM Sans', monospace;
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    .link-copy {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--rose);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      font-family: 'DM Sans', sans-serif;
+      white-space: nowrap;
+    }
+
+    .link-copy:hover {
+      background: var(--rose2);
+      transform: scale(1.04);
+    }
+
+    .link-copy.copied {
+      background: #4caf50;
+    }
+
+    /* Share buttons */
+    .share-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .share-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .22s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .share-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .share-btn:active {
+      transform: scale(.97);
+    }
+
+    .sb-fb {
+      background: #1877f2;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(24, 119, 242, .3);
+    }
+
+    .sb-fb:hover {
+      background: #1468d4;
+      box-shadow: 0 6px 24px rgba(24, 119, 242, .45);
+    }
+
+    .sb-tg {
+      background: #229ed9;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(34, 158, 217, .3);
+    }
+
+    .sb-tg:hover {
+      background: #1b8bbf;
+      box-shadow: 0 6px 24px rgba(34, 158, 217, .45);
+    }
+
+    .sb-wa {
+      background: #25d366;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, .3);
+    }
+
+    .sb-wa:hover {
+      background: #1fb857;
+      box-shadow: 0 6px 24px rgba(37, 211, 102, .45);
+    }
+
+    .sb-copy {
+      background: var(--white);
+      color: var(--text);
+      border: 1.5px solid var(--card-border);
+      box-shadow: var(--shadow);
+    }
+
+    .sb-copy:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    /* ── CUSTOM LINK BUILDER ── */
+    .builder-card {
+      background: var(--white);
+      border-radius: 24px;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      padding: 32px;
+      margin-bottom: 20px;
+      animation: cardIn .7s .1s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .form-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(232, 64, 106, .15);
+      background: rgba(232, 64, 106, .02);
+      color: var(--text);
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border .2s, box-shadow .2s;
+      margin-bottom: 16px;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(232, 64, 106, .08);
+    }
+
+    .form-select option {
+      background: #fff;
+      color: var(--text);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media(max-width:480px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .generate-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--rose), var(--rose2));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(232, 64, 106, .35);
+      transition: all .2s;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .generate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(232, 64, 106, .5);
+    }
+
+    /* ── INVITE CARD ── */
+    .invite-card {
+      background: linear-gradient(135deg, #fff5f8 0%, #fff8e8 100%);
+      border: 1.5px solid rgba(232, 64, 106, .18);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      animation: cardIn .7s .2s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .ic-emoji {
+      font-size: 40px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .ic-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--wine);
+      margin-bottom: 6px;
+    }
+
+    .ic-sub {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .ic-link {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 14px;
+      border: 1.5px solid var(--card-border);
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .06);
+    }
+
+    .ic-link-text {
+      flex: 1;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-family: 'DM Sans', monospace;
+      color: var(--text-mid);
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    .ic-link-copy {
+      padding: 11px 16px;
+      background: var(--rose);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background .2s;
+      font-family: 'DM Sans', sans-serif;
+      white-space: nowrap;
+    }
+
+    .ic-link-copy:hover {
+      background: var(--rose2);
+    }
+
+    .ic-link-copy.copied {
+      background: #4caf50;
+    }
+
+    .ic-share-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .ic-share {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ic-share:hover {
+      transform: scale(1.05);
+    }
+
+    .ic-fb {
+      background: #1877f2;
+      color: #fff;
+    }
+
+    .ic-tg {
+      background: #229ed9;
+      color: #fff;
+    }
+
+    .ic-wa {
+      background: #25d366;
+      color: #fff;
+    }
+
+    .ic-em {
+      background: var(--white);
+      color: var(--text);
+      border: 1.5px solid var(--card-border);
+    }
+
+    /* ── PREVIEW ── */
+    .preview-card {
+      background: var(--white);
+      border-radius: 24px;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 20px;
+      animation: cardIn .7s .15s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .preview-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(232, 64, 106, .08);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-header-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .preview-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .preview-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .pd-r {
+      background: #ff5f57;
+    }
+
+    .pd-y {
+      background: #ffbd2e;
+    }
+
+    .pd-g {
+      background: #28c840;
+    }
+
+    .preview-body {
+      padding: 20px;
+    }
+
+    .og-preview {
+      border: 1.5px solid #e0e0e0;
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 400px;
+      margin: 0 auto;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+    }
+
+    .og-image-wrap {
+      width: 100%;
+      height: 160px;
+      background: #f5e8ef;
+      overflow: hidden;
+    }
+
+    .og-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .og-meta {
+      padding: 12px 14px;
+      background: #fff;
+    }
+
+    .og-domain {
+      font-size: 11px;
+      color: #888;
+      letter-spacing: .04em;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+
+    .og-title-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .og-desc-text {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* ── AUTO LINK BANNER ── */
+    .auto-link-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(232, 64, 106, .07), rgba(201, 150, 58, .05));
+      border: 1.5px solid rgba(232, 64, 106, .22);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      animation: cardIn .5s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .alb-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .alb-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+
+    .alb-url {
+      font-family: 'DM Sans', monospace;
+      font-size: 13px;
+      color: var(--text-mid);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+    }
+
+    .alb-copy {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--rose), var(--rose2));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      font-family: 'DM Sans', sans-serif;
+      box-shadow: 0 4px 14px rgba(232, 64, 106, .3);
+      white-space: nowrap;
+    }
+
+    .alb-copy:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(232, 64, 106, .45);
+    }
+
+    .alb-copy.copied {
+      background: linear-gradient(135deg, #4caf50, #388e3c);
+      box-shadow: 0 4px 14px rgba(76, 175, 80, .3);
+    }
+
+    /* ── LIVE MESSAGE PREVIEW ── */
+    .live-msg-wrap {
+      background: rgba(232, 64, 106, .03);
+      border: 1px solid rgba(232, 64, 106, .14);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .live-msg-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    .lml-edit {
+      background: none;
+      border: 1px solid rgba(232, 64, 106, .2);
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--rose);
+      cursor: pointer;
+      transition: all .15s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .lml-edit:hover {
+      background: var(--rose-light);
+    }
+
+    .live-msg-display {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    .live-msg-edit {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--rose);
+      background: var(--white);
+      color: var(--text);
+      font-size: 13px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      line-height: 1.75;
+      outline: none;
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* ── SEND GRID ── */
+    .send-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media(max-width:520px) {
+      .send-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .send-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .22s;
+      font-family: 'DM Sans', sans-serif;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .send-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: rgba(255, 255, 255, .15);
+      transition: opacity .2s;
+    }
+
+    .send-btn:hover::before {
+      opacity: 1;
+    }
+
+    .send-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .send-btn:active {
+      transform: scale(.97);
+    }
+
+    .send-btn span:nth-child(2) {
+      flex: 1;
+    }
+
+    .send-arrow {
+      margin-left: auto;
+      font-size: 16px;
+      opacity: .7;
+      transition: transform .2s;
+    }
+
+    .send-btn:hover .send-arrow {
+      transform: translateX(3px);
+      opacity: 1;
+    }
+
+    .send-fb {
+      background: #1877f2;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(24, 119, 242, .25);
+    }
+
+    .send-tg {
+      background: #229ed9;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(34, 158, 217, .25);
+    }
+
+    .send-wa {
+      background: #25d366;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, .25);
+    }
+
+    .send-em {
+      background: var(--wine);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(139, 26, 58, .2);
+    }
+
+    .send-copy {
+      background: var(--white);
+      color: var(--text);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .06);
+    }
+
+    .send-copy:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    .send-native {
+      background: linear-gradient(135deg, var(--rose), var(--gold));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(232, 64, 106, .25);
+    }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #1a2e1a;
+      border: 1px solid rgba(76, 175, 80, .4);
+      color: #a5d6a7;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .2);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all .3s cubic-bezier(.16, 1, .3, 1);
+      pointer-events: none;
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    #toast.err {
+      background: #2e1a1a;
+      border-color: rgba(244, 67, 54, .4);
+      color: #ef9a9a;
+    }
+
+    /* ── FLOATING PETALS ── */
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      font-size: var(--ps, 12px);
+      left: var(--px, 50%);
+      top: -30px;
+      opacity: 0;
+      animation: petalFall var(--pd, 14s) linear infinite var(--pdd, 0s);
+    }
+
+    @keyframes petalFall {
+      0% {
+        top: -30px;
+        opacity: 0;
+        transform: rotate(0) translateX(0)
+      }
+
+      8% {
+        opacity: .4
+      }
+
+      85% {
+        opacity: .2
+      }
+
+      100% {
+        top: 110vh;
+        opacity: 0;
+        transform: rotate(var(--pr, 400deg)) translateX(var(--pdx, 30px))
+      }
+    }
+
+    /* ── FOOTER ── */
+    .page-footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid rgba(232, 64, 106, .1);
+      font-size: 12px;
+      color: var(--text-soft);
+      background: rgba(253, 248, 240, .6);
+      position: relative;
+      z-index: 2;
+    }
+
+    .page-footer a {
+      color: var(--rose);
+      text-decoration: none;
+    }
+
+    @media(max-width:600px) {
+      .topnav {
+        padding: 14px 16px;
+      }
+
+      .profile-stats {
+        gap: 20px;
+      }
+
+      .share-btns {
+        flex-direction: column;
+      }
+
+      .ic-share-row {
+        gap: 6px;
+      }
+    }
+
+    /* ── MOBILE PHONE RESPONSIVE ENHANCEMENTS ── */
+    @media(max-width: 600px) {
+      .topnav {
+        padding: 14px 18px;
+      }
+      .profile-hero {
+        padding: 40px 16px 36px;
+      }
+      .avatar-ring {
+        width: 110px;
+        height: 110px;
+      }
+      .profile-name {
+        font-size: 32px;
+      }
+      .profile-stats {
+        gap: 20px;
+      }
+      .pstat-val {
+        font-size: 22px;
+      }
+      .share-section {
+        padding: 24px 16px 40px;
+      }
+      .link-card, .builder-card, .invite-card, .preview-card {
+        padding: 22px 18px;
+        border-radius: 18px;
+      }
+      .link-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .link-copy {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Petals -->
+  <span class="petal" style="--ps:10px;--px:8%;--pd:12s;--pdd:0s;--pr:380deg;--pdx:20px">🌸</span>
+  <span class="petal" style="--ps:13px;--px:25%;--pd:15s;--pdd:3s;--pr:450deg;--pdx:-15px">💗</span>
+  <span class="petal" style="--ps:9px;--px:55%;--pd:11s;--pdd:6s;--pr:360deg;--pdx:25px">🌷</span>
+  <span class="petal" style="--ps:12px;--px:78%;--pd:13s;--pdd:1s;--pr:420deg;--pdx:-20px">✨</span>
+  <span class="petal" style="--ps:10px;--px:92%;--pd:16s;--pdd:4s;--pr:390deg;--pdx:10px">🌸</span>
+
+  <!-- NAV -->
+  <nav class="topnav">
+    <a href="/" class="topnav-logo">🌸 Birthday Celebration</a>
+    <div class="topnav-links">
+      <a href="/">Home</a>
+      <a href="/admin" style="display:none;">Admin</a>
+      <a href="/" class="btn-nav">View Celebration 🎉</a>
+    </div>
+  </nav>
+
+  <!-- PROFILE HERO -->
+  <div class="hero-bg">
+    <div class="profile-hero">
+      <div class="avatar-wrap">
+        <div class="avatar-ring">
+          <img id="heroAvatar" src="https://i.pinimg.com/736x/0f/86/82/0f8682ae3227fe1ac08660d37698c986.jpg"
+            alt="Birthday Person" />
+        </div>
+        <div class="avatar-badge">🎂</div>
+      </div>
+
+      <h1 class="profile-name" id="heroName">Loading…</h1>
+      <p class="profile-handle" id="heroHandle">@birthday · Birthday Person 🌸</p>
+      <p class="profile-bio" id="heroBio">Every moment with you is a treasure ♡<br />Celebrating a beautiful soul on
+        their special day.</p>
+
+      <div class="profile-tags">
+        <span class="ptag" id="heroTagDate">🎂 30 April</span>
+        <span class="ptag">🌸 Birthday Girl</span>
+        <span class="ptag">💗 Loved & Celebrated</span>
+        <span class="ptag">✨ Special Day</span>
+      </div>
+
+      <div class="profile-stats">
+        <div class="pstat">
+          <div class="pstat-val" id="heroWishes">0</div>
+          <div class="pstat-lbl">Wishes</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val" id="heroReactions">0</div>
+          <div class="pstat-lbl">Reactions</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val" id="heroDays">—</div>
+          <div class="pstat-lbl">Days Until</div>
+        </div>
+      </div>
+
+      <div class="hero-divider"></div>
+    </div>
+  </div>
+
+  <!-- SHARE SECTION -->
+  <div class="share-section">
+
+    <!-- ── CUSTOM LINK BUILDER ── -->
+    <h2 class="section-title" style="margin-top:0">🔗 Share This Birthday Page</h2>
+    <p class="section-sub">Your link is ready — pick who you're sending to and hit Send. That's it!</p>
+
+    <!-- AUTO LINK DISPLAY (always visible, no input needed) -->
+    <div class="auto-link-banner">
+      <div class="alb-left">
+        <div class="alb-label">✨ Your shareable link</div>
+        <div class="alb-url" id="autoLinkDisplay">Loading…</div>
+      </div>
+      <button class="alb-copy" id="alb-copy-btn" onclick="copyAutoLink()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="9" y="9" width="13" height="13" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        Copy Link
+      </button>
+    </div>
+
+    <div class="builder-card">
+      <div class="form-row-2">
+        <div>
+          <label class="form-label">Who are you sending to?</label>
+          <input class="form-input" id="recipientName" type="text" placeholder="e.g. Sarah, the team…"
+            oninput="liveUpdate()" />
+        </div>
+        <div>
+          <label class="form-label">Message tone</label>
+          <select class="form-select" id="toneSel" onchange="liveUpdate()">
+            <option value="warm">💗 Warm & Sweet</option>
+            <option value="fun">🎉 Fun & Energetic</option>
+            <option value="formal">🌷 Elegant & Formal</option>
+            <option value="short">✨ Short & Sweet</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- LIVE MESSAGE PREVIEW (updates as you type) -->
+      <div class="live-msg-wrap">
+        <div class="live-msg-label">
+          <span>Message preview</span>
+          <button class="lml-edit" id="editMsgBtn" onclick="toggleEditMsg()">✏️ Edit</button>
+        </div>
+        <div id="liveMsgDisplay" class="live-msg-display"></div>
+        <textarea id="liveMsgEdit" class="live-msg-edit" style="display:none" oninput="onMsgEdit()"></textarea>
+      </div>
+
+      <!-- SEND BUTTONS — one per platform, instantly opens the right app -->
+      <div class="send-grid">
+        <button class="send-btn send-fb" onclick="sendTo('facebook')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          </svg>
+          <span>Send via Facebook</span>
+          <span class="send-arrow">→</span>
+        </button>
+        <button class="send-btn send-tg" onclick="sendTo('telegram')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.504-1.36 8.627-.168.9-.499 1.201-.820 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+          </svg>
+          <span>Send via Telegram</span>
+          <span class="send-arrow">→</span>
+        </button>
+        <button class="send-btn send-wa" onclick="sendTo('whatsapp')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+          </svg>
+          <span>Send via WhatsApp</span>
+          <span class="send-arrow">→</span>
+        </button>
+        <button class="send-btn send-em" onclick="sendTo('email')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>Send via Email</span>
+          <span class="send-arrow">→</span>
+        </button>
+        <button class="send-btn send-copy" onclick="copyFullMessage()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span>Copy Message + Link</span>
+          <span class="send-arrow">→</span>
+        </button>
+        <button class="send-btn send-native" id="nativeShareBtn" onclick="nativeShare()" style="display:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+          <span>Share…</span>
+          <span class="send-arrow">→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── LINK PREVIEW CARD ── -->
+    <div class="preview-card" style="margin-top:0;animation-delay:.08s;">
+      <div class="preview-header">
+        <div class="preview-dots">
+          <div class="preview-dot pd-r"></div>
+          <div class="preview-dot pd-y"></div>
+          <div class="preview-dot pd-g"></div>
+        </div>
+        <div class="preview-header-title" style="margin-left:8px;">How your link looks when shared</div>
+      </div>
+      <div class="preview-body">
+        <div class="og-preview">
+          <div class="og-image-wrap">
+            <img id="ogPreviewImg" src="https://i.pinimg.com/736x/0f/86/82/0f8682ae3227fe1ac08660d37698c986.jpg"
+              alt="Preview" />
+          </div>
+          <div class="og-meta">
+            <div class="og-domain" id="ogPreviewDomain">localhost:5000</div>
+            <div class="og-title-text" id="ogPreviewTitle">🎂 Happy Birthday, Anita!</div>
+            <div class="og-desc-text" id="ogPreviewDesc">A special birthday celebration page made just for you 💗</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TEAM INVITE ── -->
+    <h2 class="section-title" style="margin-top:10px;">👥 Team / Group Invite</h2>
+    <p class="section-sub">Share a special invite with your whole team, class, or friend group.</p>
+
+    <div class="invite-card">
+      <span class="ic-emoji">🎉</span>
+      <div class="ic-title">Send to your whole group!</div>
+      <div class="ic-sub">Copy the invite below and paste it into your Facebook group, Telegram channel, WhatsApp group
+        chat, or team Slack/Discord.</div>
+
+      <div class="ic-link">
+        <div class="ic-link-text" id="inviteLinkText">Loading…</div>
+        <button class="ic-link-copy" id="inviteCopyBtn" onclick="copyInviteLink()">Copy</button>
+      </div>
+
+      <div class="ic-share-row">
+        <button class="ic-share ic-fb" onclick="shareGroupFb()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          </svg>
+          Facebook Group
+        </button>
+        <button class="ic-share ic-tg" onclick="shareGroupTelegram()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.504-1.36 8.627-.168.9-.499 1.201-.820 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+          </svg>
+          Telegram Channel
+        </button>
+        <button class="ic-share ic-wa" onclick="shareGroupWa()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+          </svg>
+          WhatsApp Group
+        </button>
+        <button class="ic-share ic-em" onclick="shareEmail()">
+          📧 Email Invite
+        </button>
+      </div>
+    </div>
+
+  </div><!-- share-section -->
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    Made with 💗 · <a href="/">Birthday App</a> · <a href="/admin" style="display:none;">Admin Panel</a>
+  </footer>
+
+  <div id="toast">✓ Copied!</div>
+
+  <script>
+    const RENDER_BACKEND_URL = 'https://YOUR-RENDER-APP.onrender.com'; // Replace with your Render Backend URL
+    const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : RENDER_BACKEND_URL;
+    let CFG = null;
+    let msgEdited = false;   // true when user has manually edited the message
+
+    // ─── INIT ─────────────────────────────────────────────────────────────────────
+    async function init() {
+      try {
+        const r = await fetch(API + '/api/config');
+        CFG = (await r.json()).data;
+      } catch (e) {
+        CFG = {
+          name: 'Anita', date: '30 April', year: 2003,
+          tagline: 'Every moment with you is a treasure ♡',
+          images: ['https://i.pinimg.com/736x/0f/86/82/0f8682ae3227fe1ac08660d37698c986.jpg'],
+        };
+      }
+      applyProfile();
+      await loadStats();
+      setAutoLink();
+      liveUpdate();
+      buildInviteLink();
+      // Show native share button if supported
+      if (navigator.share) document.getElementById('nativeShareBtn').style.display = 'flex';
+    }
+
+    function applyProfile() {
+      const name = CFG.name || 'Birthday Person';
+      const date = CFG.date || '30 April';
+      document.getElementById('heroName').textContent = name;
+      document.getElementById('heroHandle').textContent = '@' + name.toLowerCase().replace(/\s/g, '_') + ' · Birthday Person 🌸';
+      document.getElementById('heroBio').innerHTML = escHtml(CFG.tagline) + '<br/>Celebrating a beautiful soul on their special day.';
+      const tagDate = document.getElementById('heroTagDate');
+      if (tagDate) tagDate.textContent = '🎂 ' + date;
+      const img = CFG.images?.[0];
+      if (img) { document.getElementById('heroAvatar').src = img; document.getElementById('ogPreviewImg').src = img; }
+      document.title = `Happy Birthday ${name} 🌸`;
+      document.getElementById('ogPreviewTitle').textContent = `🎂 Happy Birthday, ${name}!`;
+      document.getElementById('ogPreviewDesc').textContent = CFG.tagline;
+      document.getElementById('ogPreviewDomain').textContent = window.location.hostname || 'localhost:5000';
+    }
+
+    async function loadStats() {
+      try {
+        const [cr, wr, cd] = await Promise.all([
+          fetch(API + '/api/reactions'), fetch(API + '/api/wishes'), fetch(API + '/api/countdown')
+        ]);
+        const reactions = await cr.json();
+        const wishes = await wr.json();
+        const countdown = await cd.json();
+        const total_rxn = Object.values(reactions.reactions || {}).reduce((a, b) => a + b, 0);
+        document.getElementById('heroWishes').textContent = wishes.count || 0;
+        document.getElementById('heroReactions').textContent = total_rxn;
+        document.getElementById('heroDays').textContent = countdown.is_birthday ? '🎂' : countdown.days;
+      } catch (e) { }
+    }
+
+    // ─── AUTO LINK (no input needed) ──────────────────────────────────────────────
+    function getBaseUrl() {
+      // Always use window.location.origin + '/' — fully automatic
+      return window.location.origin + '/';
+    }
+
+    function setAutoLink() {
+      const url = getBaseUrl();
+      document.getElementById('autoLinkDisplay').textContent = url;
+    }
+
+    function copyAutoLink() {
+      const url = getBaseUrl();
+      navigator.clipboard.writeText(url).then(() => {
+        const btn = document.getElementById('alb-copy-btn');
+        btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
+        btn.classList.add('copied');
+        showToast('Link copied! 🌸');
+        setTimeout(() => {
+          btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Link`;
+          btn.classList.remove('copied');
+        }, 2200);
+      });
+    }
+
+    // ─── LIVE MESSAGE (updates as recipient/tone changes) ─────────────────────────
+    function buildMessage(recipient, tone) {
+      const name = CFG?.name || 'Anita';
+      const date = CFG?.date || '30 April';
+      const url = getBaseUrl();
+      const r = recipient || 'friend';
+
+      const msgs = {
+        warm: `Hi ${r}! 🌸\n\nI made something really special for ${name}'s birthday (${date}) and I'd love for you to be part of it.\n\nVisit the birthday page here:\n${url}\n\nYou can leave a heartfelt wish and show some love 💗 — it'll mean the world to ${name}!`,
+        fun: `${r}!! 🎉 It's ${name}'s birthday on ${date} and I built the most amazing celebration page — you HAVE to see this!!\n\n👇 Go here NOW:\n${url}\n\nDrop a wish, react, and let's make it the best birthday ever!! 🎂✨🎈`,
+        formal: `Dear ${r},\n\nYou are warmly invited to visit a birthday celebration page created in honour of ${name} on the occasion of their birthday, ${date}.\n\n${url}\n\nYour heartfelt wishes would be most cherished. 🌷`,
+        short: `🎂 ${name}'s birthday page:\n${url}\nLeave a wish! 💗`,
+      };
+      return msgs[tone] || msgs.warm;
+    }
+
+    function liveUpdate() {
+      if (msgEdited) return;   // don't overwrite if user manually edited
+      const recipient = document.getElementById('recipientName').value.trim();
+      const tone = document.getElementById('toneSel').value;
+      const msg = buildMessage(recipient, tone);
+      document.getElementById('liveMsgDisplay').textContent = msg;
+      document.getElementById('liveMsgEdit').value = msg;
+    }
+
+    function getCurrentMessage() {
+      // Always get the actual text — either edited or auto-generated
+      if (msgEdited) return document.getElementById('liveMsgEdit').value;
+      return document.getElementById('liveMsgDisplay').textContent;
+    }
+
+    // Toggle between display and editable textarea
+    function toggleEditMsg() {
+      const display = document.getElementById('liveMsgDisplay');
+      const edit = document.getElementById('liveMsgEdit');
+      const btn = document.getElementById('editMsgBtn');
+      const isEditing = edit.style.display !== 'none';
+      if (isEditing) {
+        // Save edits back to display
+        msgEdited = edit.value !== buildMessage(document.getElementById('recipientName').value.trim(), document.getElementById('toneSel').value);
+        display.textContent = edit.value;
+        display.style.display = '';
+        edit.style.display = 'none';
+        btn.textContent = '✏️ Edit';
+      } else {
+        edit.value = display.textContent;
+        display.style.display = 'none';
+        edit.style.display = '';
+        edit.focus();
+        btn.textContent = '✓ Done';
+      }
+    }
+
+    function onMsgEdit() {
+      const edit = document.getElementById('liveMsgEdit');
+      document.getElementById('liveMsgDisplay').textContent = edit.value;
+      msgEdited = true;
+    }
+
+    // Reset to auto when tone/recipient changes (clear manual edit)
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('recipientName').addEventListener('input', () => { msgEdited = false; liveUpdate(); });
+      document.getElementById('toneSel').addEventListener('change', () => { msgEdited = false; liveUpdate(); });
+    });
+
+    // ─── ONE-CLICK SEND ──────────────────────────────────────────────────────────
+    function sendTo(platform) {
+      const url = getBaseUrl();
+      const msg = getCurrentMessage();
+
+      if (platform === 'facebook') {
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(msg)}`, '_blank', 'width=620,height=520');
+      } else if (platform === 'telegram') {
+        window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(msg)}`, '_blank', 'width=620,height=520');
+      } else if (platform === 'whatsapp') {
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg + '\n' + url)}`, '_blank');
+      } else if (platform === 'email') {
+        const name = CFG?.name || 'Anita';
+        const subject = encodeURIComponent(`🎂 You're invited to celebrate ${name}'s Birthday!`);
+        window.location.href = `mailto:?subject=${subject}&body=${encodeURIComponent(msg)}`;
+      }
+    }
+
+    function copyFullMessage() {
+      const url = getBaseUrl();
+      const msg = getCurrentMessage();
+      const full = msg.includes(url) ? msg : msg + '\n\n' + url;
+      navigator.clipboard.writeText(full).then(() => showToast('Message + link copied! 💗'));
+    }
+
+    async function nativeShare() {
+      const name = CFG?.name || 'Anita';
+      const url = getBaseUrl();
+      try {
+        await navigator.share({
+          title: `🎂 Happy Birthday, ${name}!`,
+          text: getCurrentMessage(),
+          url: url,
+        });
+      } catch (e) { if (e.name !== 'AbortError') copyFullMessage(); }
+    }
+
+    // ─── INVITE SECTION ──────────────────────────────────────────────────────────
+    function buildInviteLink() {
+      const url = getBaseUrl();
+      const name = CFG?.name || 'Anita';
+      const date = CFG?.date || '30 April';
+      const text = `🎂 Join us in celebrating ${name}'s birthday on ${date}!\n\nWe've made a special interactive page just for ${name} — come leave a birthday wish and show your love 💗\n\n👉 ${url}\n\n#HappyBirthday #${name.replace(/\s/g, '')}`;
+      document.getElementById('inviteLinkText').textContent = text;
+    }
+
+    function getInviteText() { return document.getElementById('inviteLinkText').textContent; }
+
+    function copyInviteLink() {
+      navigator.clipboard.writeText(getInviteText()).then(() => {
+        const btn = document.getElementById('inviteCopyBtn');
+        btn.textContent = 'Copied!'; btn.classList.add('copied');
+        showToast('Invite copied! 💗');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2200);
+      });
+    }
+    function shareGroupFb() {
+      const url = getBaseUrl();
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(getInviteText())}`, '_blank', 'width=620,height=520');
+    }
+    function shareGroupTelegram() {
+      const url = getBaseUrl();
+      window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(getInviteText())}`, '_blank', 'width=620,height=520');
+    }
+    function shareGroupWa() {
+      window.open(`https://wa.me/?text=${encodeURIComponent(getInviteText())}`, '_blank');
+    }
+    function shareEmail() {
+      const name = CFG?.name || 'Anita';
+      const subject = encodeURIComponent(`🎂 You're invited to celebrate ${name}'s Birthday!`);
+      window.location.href = `mailto:?subject=${subject}&body=${encodeURIComponent(getInviteText())}`;
+    }
+
+    // ─── TOAST ────────────────────────────────────────────────────────────────────
+    let toastTimer;
+    function showToast(msg, type = 'ok') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'show' + (type === 'err' ? ' err' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.className = '', 2800);
+    }
+
+    function escHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+    init();
+  </script>
+</body>
+
+</html>
