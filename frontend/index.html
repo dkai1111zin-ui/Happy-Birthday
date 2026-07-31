@@ -2186,7 +2186,9 @@
 
     function setImg(id, src) {
       const el = document.getElementById(id);
-      if (el) el.src = src;
+      if (el && src) {
+        el.src = src.startsWith('/uploads/') ? API + src : src;
+      }
     }
 
     // ─── FALLBACK DATA (if backend is offline) ──────────────────────────────────
@@ -2310,7 +2312,8 @@
       const cfg = CFG || FALLBACK;
       const w = document.getElementById('galleryWrap'); w.innerHTML = '';
       cfg.gallery.forEach((g, i) => {
-        const src = cfg.images[g.index];
+        const rawSrc = cfg.images[g.index];
+        const src = (rawSrc || '').startsWith('/uploads/') ? API + rawSrc : (rawSrc || '');
         const el = document.createElement('div');
         el.className = 'g-item' + (g.big ? ' g-big' : '');
         el.setAttribute('data-cap', g.caption);
@@ -2330,7 +2333,8 @@
       const dots = document.getElementById('polDots'); dots.innerHTML = '';
       const board = document.getElementById('polBoard');
       cfg.polaroids.forEach((p, i) => {
-        const src = cfg.images[p.index];
+        const rawSrc = cfg.images[p.index];
+        const src = (rawSrc || '').startsWith('/uploads/') ? API + rawSrc : (rawSrc || '');
         const card = document.createElement('div'); card.className = 'pol-card'; card.id = `pc${i}`;
         card.style.cssText = '--pw:155px;--ph:205px;';
         const tape = document.createElement('div'); tape.className = 'pol-tape'; tape.style = `--ta:${-4 + Math.random() * 8}deg;background:${['rgba(232,64,106,.3)', 'rgba(201,150,58,.3)', 'rgba(247,168,192,.4)', 'rgba(168,230,207,.35)'][i % 4]};`;

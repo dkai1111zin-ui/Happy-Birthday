@@ -790,6 +790,11 @@
   <script>
   const RENDER_BACKEND_URL = 'https://happy-birthday-v82a.onrender.com';
   const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : RENDER_BACKEND_URL;
+  function getImgUrl(url) {
+    if (!url) return '';
+    if (url.startsWith('/uploads/')) return API + url;
+    return url;
+  }
   let currentConfig = null;
   let editingIdx = null;
   let pendingFile = null;
@@ -890,16 +895,18 @@
       const j = await r.json();
       const grid = document.getElementById('imageGrid');
       document.getElementById('imgCount').textContent = j.images.length + ' images';
-      grid.innerHTML = j.images.map(img=>`
+      grid.innerHTML = j.images.map(img=>{
+        const fullUrl = getImgUrl(img.url);
+        return `
         <div class="img-tile" id="itile-${img.index}">
-          <img src="${img.url}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%231a1118\\'/><text y=\\'55\\' x=\\'50\\' text-anchor=\\'middle\\' fill=\\'%23666\\'>✕</text></svg>'"/>
+          <img src="${fullUrl}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%231a1118\\'/><text y=\\'55\\' x=\\'50\\' text-anchor=\\'middle\\' fill=\\'%23666\\'>✕</text></svg>'"/>
           <div class="img-idx">#${img.index}</div>
           <div class="img-actions">
             <button class="ia-edit" onclick="openEditModal(${img.index},'${img.url.replace(/'/g,"\\'")}')" >✏️ Replace</button>
             <button class="ia-del"  onclick="deleteImage(${img.index})">🗑️ Delete</button>
           </div>
         </div>
-      `).join('');
+      `}).join('');
     } catch(e){ toast('Failed to load images','err'); }
   }
 
@@ -967,13 +974,13 @@
     editingIdx = idx;
     document.getElementById('editModalIdx').textContent = '#'+idx;
     document.getElementById('editModalUrl').value = currentUrl;
-    document.getElementById('editModalPreview').src = currentUrl;
+    document.getElementById('editModalPreview').src = getImgUrl(currentUrl);
     document.getElementById('editModal').classList.add('open');
   }
   function closeEditModal(){ document.getElementById('editModal').classList.remove('open'); editingIdx=null; }
   function updateModalPreview(){
     const url = document.getElementById('editModalUrl').value;
-    if(url) document.getElementById('editModalPreview').src = url;
+    if(url) document.getElementById('editModalPreview').src = getImgUrl(url);
   }
   async function handleModalUpload(e){
     const file = e.target.files[0]; if(!file) return;
@@ -1151,7 +1158,7 @@
       const ps = document.getElementById('polaroidSlots');
       ps.innerHTML = j.data.polaroids.map((p,i)=>`
         <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg2);border-radius:8px;margin-bottom:8px;border:1px solid var(--border2);">
-          <img src="${imgs[p.index]||''}" style="width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--border2);" id="pslot-prev-${i}"/>
+          <img src="${getImgUrl(imgs[p.index])}" style="width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--border2);" id="pslot-prev-${i}"/>
           <div style="flex:1;">
             <div style="font-size:12px;color:var(--text3);margin-bottom:4px;">polTrack Card ${i+1}</div>
             <div style="display:flex;gap:8px;align-items:center;">
@@ -1198,7 +1205,7 @@
       const gs = document.getElementById('gallerySlots');
       gs.innerHTML = j.data.gallery.map((g,i)=>`
         <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg2);border-radius:8px;margin-bottom:8px;border:1px solid var(--border2);">
-          <img src="${imgs[g.index]||''}" style="width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--border2);" id="gslot-prev-${i}"/>
+          <img src="${getImgUrl(imgs[g.index])}" style="width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--border2);" id="gslot-prev-${i}"/>
           <div style="flex:1;">
             <div style="font-size:12px;color:var(--text3);margin-bottom:4px;">Slot ${i+1} ${i===0?'<span class="badge badge-rose">Big</span>':''}</div>
             <div style="display:flex;gap:8px;align-items:center;">
@@ -1228,7 +1235,7 @@
     if(type==='s3') prefix = 's3slot';
     if(type==='s7') prefix = 's7slot';
     const el = document.getElementById(prefix+'-prev-'+i);
-    if(el && img) el.src = img;
+    if(el && img) el.src = getImgUrl(img);
   }
 
   async function saveScrapbook(){
