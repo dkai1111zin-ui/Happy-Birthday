@@ -16,11 +16,18 @@ import json, os, uuid
 BASE_DIR     = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(BASE_DIR)
 FRONTEND_DIR = os.path.join(PROJECT_ROOT, "frontend")
-UPLOADS_DIR  = os.path.join(PROJECT_ROOT, "uploads")
-CONFIG_FILE  = os.path.join(PROJECT_ROOT, "config.json")
-WISHES_FILE  = os.path.join(PROJECT_ROOT, "wishes.json")
-REACTIONS_FILE = os.path.join(PROJECT_ROOT, "reactions.json")
 
+def resolve_path(filename):
+    p1 = os.path.join(PROJECT_ROOT, filename)
+    if os.path.exists(p1):
+        return p1
+    return os.path.join(BASE_DIR, filename)
+
+CONFIG_FILE    = resolve_path("config.json")
+WISHES_FILE    = resolve_path("wishes.json")
+REACTIONS_FILE = resolve_path("reactions.json")
+
+UPLOADS_DIR    = os.path.join(PROJECT_ROOT, "uploads") if os.path.exists(os.path.join(PROJECT_ROOT, "uploads")) else os.path.join(BASE_DIR, "uploads")
 os.makedirs(UPLOADS_DIR, exist_ok=True)
 
 import re
@@ -140,15 +147,21 @@ reactions = load_json(REACTIONS_FILE, {})
 
 @app.route("/")
 def index():
-    return send_from_directory(FRONTEND_DIR, "index.html")
+    if os.path.exists(os.path.join(FRONTEND_DIR, "index.html")):
+        return send_from_directory(FRONTEND_DIR, "index.html")
+    return jsonify({"status": "ok", "message": "Birthday App Backend API v2.1 is running 🚀"})
 
 @app.route("/admin")
 def admin_page():
-    return send_from_directory(FRONTEND_DIR, "admin.html")
+    if os.path.exists(os.path.join(FRONTEND_DIR, "admin.html")):
+        return send_from_directory(FRONTEND_DIR, "admin.html")
+    return jsonify({"status": "ok", "message": "Admin API Backend service is running"})
 
 @app.route("/profile")
 def profile_page():
-    return send_from_directory(FRONTEND_DIR, "profile.html")
+    if os.path.exists(os.path.join(FRONTEND_DIR, "profile.html")):
+        return send_from_directory(FRONTEND_DIR, "profile.html")
+    return jsonify({"status": "ok", "message": "Profile API Backend service is running"})
 
 @app.route("/uploads/<path:filename>")
 def uploaded_file(filename):
