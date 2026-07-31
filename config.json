@@ -1,5 +1,5 @@
 {
-  "name": "nhoy",
+  "name": "Candy",
   "date": "03 July",
   "year": 2009,
   "tagline": "Some people make the world brighter just by being in it. 🤍",
@@ -52,7 +52,8 @@
     "/uploads/8e52d2e1fcf7461dbc9c588624644b18.jpg",
     "/uploads/589b19d25da646b2b4c8ece386b55a9f.jpg",
     "/uploads/8664aa3d2c5f46989d881e892fab7127.jpg",
-    "/uploads/6be5cb4b09ce46cc8787499cfd8df047.jpg"
+    "/uploads/6be5cb4b09ce46cc8787499cfd8df047.jpg",
+    "/uploads/bcaa82292a6b4f2d97b6c0ff3976bcc7.jpg"
   ],
   "gallery": [
     {
@@ -178,6 +179,6 @@
   "scene_photos": {
     "s2": 37,
     "s3": 38,
-    "s7": 43
+    "s7": 44
   }
 }
