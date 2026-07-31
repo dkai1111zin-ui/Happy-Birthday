@@ -32,6 +32,15 @@ os.makedirs(UPLOADS_DIR, exist_ok=True)
 
 import re
 from pymongo import MongoClient
+try:
+    from dotenv import load_dotenv
+    env_path = resolve_path(".env")
+    if os.path.exists(env_path):
+        load_dotenv(env_path)
+    else:
+        load_dotenv(os.path.join(BASE_DIR, ".env"))
+except Exception:
+    pass
 
 MONGODB_URI = os.getenv(
     "MONGODB_URI",
@@ -45,9 +54,9 @@ try:
     mongo_client = MongoClient(MONGODB_URI, serverSelectionTimeoutMS=4000)
     mongo_client.admin.command('ping')
     db = mongo_client["happy_birthday_db"]
-    print("[*] MongoDB Atlas Connected Successfully! 🍃")
+    print("[*] MongoDB Atlas Connected Successfully!")
 except Exception as e:
-    print(f"[!] MongoDB Atlas Connection Warning (using local JSON fallback): {e}")
+    print(f"[!] MongoDB Atlas Connection Warning (using local JSON fallback)")
     db = None
 
 app = Flask(__name__)
