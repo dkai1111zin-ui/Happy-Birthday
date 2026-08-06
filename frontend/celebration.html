@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+  <!-- Flaticon UIcons & FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=Outfit:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --rose: hsl(343, 80%, 58%);
+      --rose-light: hsl(343, 80%, 82%);
+      --rose-pale: hsl(343, 85%, 95%);
+      --cream: hsl(36, 45%, 96%);
+      --gold: hsl(39, 57%, 51%);
+      --gold-light: hsl(39, 57%, 82%);
+      --blush: hsl(345, 60%, 86%);
+      --wine: hsl(343, 68%, 30%);
+      --soft-white: hsl(30, 40%, 98%);
+      --text-dark: hsl(343, 30%, 14%);
+      --text-mid: hsl(343, 18%, 38%);
+      --text-soft: hsl(343, 12%, 60%);
+      --shadow-rose: 0 12px 40px rgba(232, 64, 106, 0.12);
+      --shadow-deep: 0 24px 64px rgba(42, 21, 32, 0.08);
+      --sb-tape-pink: rgba(255, 182, 193, 0.45);
+      --sb-tape-gold: rgba(220, 180, 80, 0.35);
+      --radius: 16px;
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--cream);
+      font-family: 'Outfit', sans-serif;
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* CURSOR */
+    @media(pointer:fine) {
+      * {
+        cursor: none !important;
+      }
+
+      #cur {
+        position: fixed;
+        z-index: 99999;
+        pointer-events: none;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--rose);
+        transform: translate(-50%, -50%);
+        transition: transform .08s;
+        mix-blend-mode: multiply;
+      }
+
+      #curO {
+        position: fixed;
+        z-index: 99998;
+        pointer-events: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1.5px solid var(--rose-light);
+        transform: translate(-50%, -50%);
+        transition: left .12s, top .12s;
+        opacity: .6;
+      }
+
+      body:active #cur {
+        transform: translate(-50%, -50%) scale(2.2);
+        background: var(--gold);
+      }
+    }
+
+    /* GRAIN */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px;
+      opacity: .35;
+    }
+
+    #cvParts {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #cvFw {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* PROGRESS */
+    #pbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      z-index: 900;
+      background: rgba(232, 64, 106, .08);
+    }
+
+    #pfill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), var(--gold), var(--rose-light));
+      transition: width .6s;
+      box-shadow: 0 0 10px rgba(232, 64, 106, .4);
+    }
+
+    /* CHAPTER */
+    #chapterTag {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 800;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      background: rgba(253, 248, 240, .75);
+      padding: 6px 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(232, 64, 106, .1);
+      transition: opacity .4s;
+      pointer-events: none;
+    }
+
+    /* HUD (Player Style) */
+    #hud {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 24px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, .75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(232, 64, 106, .15);
+      box-shadow: 0 12px 32px rgba(139, 26, 58, .08), 0 0 0 1px rgba(255, 255, 255, .5);
+    }
+
+    #hudBtn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--rose), var(--wine));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(232, 64, 106, .3);
+      flex-shrink: 0;
+      transition: transform .2s;
+    }
+
+    #hudBtn:hover {
+      transform: scale(1.08);
+    }
+
+    #hudBtn svg {
+      width: 12px;
+      height: 12px;
+      fill: #fff;
+    }
+
+    .hud-pips {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .hud-pip {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blush);
+      transition: all .25s;
+    }
+
+    .hud-pip.on {
+      background: var(--rose);
+      transform: scale(1.6);
+      box-shadow: 0 0 8px rgba(232, 64, 106, .4);
+    }
+
+    .hud-pip.done {
+      background: var(--gold-light);
+    }
+
+    #hudT {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-soft);
+      min-width: 32px;
+      text-align: right;
+    }
+
+    /* WISH BUTTON */
+    #wishBtn {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 801;
+      background: linear-gradient(135deg, var(--rose), var(--wine));
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 18px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      box-shadow: 0 6px 18px rgba(232, 64, 106, .3);
+      transition: transform .2s, box-shadow .2s;
+      display: none !important;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    #wishBtn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 24px rgba(232, 64, 106, .45);
+    }
+
+
+
+    /* COUNTDOWN DISPLAY */
+    #cdBar {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 799;
+      background: rgba(255, 255, 255, .8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(201, 150, 58, .2);
+      border-radius: 20px;
+      padding: 6px 20px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      color: var(--gold);
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(201, 150, 58, .1);
+      transition: opacity .4s;
+    }
+
+    /* SCREENS */
+    .scr {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scr.on {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* S0 — SCRAPBOOK (Luxury Velvet Pink Theme) */
+    #s0 {
+      background: radial-gradient(ellipse at 50% 50%, #2c1421 0%, #0f070c 100%);
+    }
+
+    #s0::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255, 220, 240, .015) 2px, rgba(255, 220, 240, .015) 4px);
+    }
+
+    .sb-scene {
+      position: relative;
+      width: min(440px, 95vw);
+      height: min(580px, 82vh);
+      z-index: 5;
+    }
+
+    .sb-polaroid {
+      position: absolute;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, .4), 0 4px 12px rgba(0, 0, 0, .2);
+      padding: 10px 10px 42px 10px;
+      transform-origin: center;
+    }
+
+    .sb-polaroid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: saturate(.95) contrast(1.02);
+      border-radius: 2px;
+    }
+
+    .sb-polaroid .pol-label {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+      font-size: 13px;
+      color: #555;
+      letter-spacing: .03em;
+      font-weight: 600;
+    }
+
+    .sb-pol-1 {
+      width: 190px;
+      height: 232px;
+      top: 18px;
+      left: 18px;
+      transform: rotate(-6deg);
+      z-index: 12;
+      --pr: -6deg;
+      animation: polDrop1 .7s .1s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .sb-pol-2 {
+      width: 202px;
+      height: 250px;
+      top: 164px;
+      left: 12px;
+      transform: rotate(2deg);
+      z-index: 11;
+      --pr: 2deg;
+      animation: polDrop1 .7s .25s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .sb-pol-3 {
+      width: 188px;
+      height: 228px;
+      top: 316px;
+      left: 22px;
+      transform: rotate(-4deg);
+      z-index: 10;
+      --pr: -4deg;
+      animation: polDrop1 .7s .4s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .sb-pol-4 {
+      width: 190px;
+      height: 232px;
+      top: 320px;
+      right: 18px;
+      transform: rotate(3deg);
+      z-index: 11;
+      --pr: 3deg;
+      animation: polDrop1 .7s .5s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    @keyframes polDrop1 {
+      from {
+        opacity: 0;
+        transform: translateY(-60px) rotate(var(--pr, 0deg)) scale(.85);
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .sb-tape {
+      position: absolute;
+      height: 14px;
+      border-radius: 2px;
+      z-index: 20;
+      transform: rotate(var(--tr, 0deg));
+      opacity: 0.8;
+    }
+
+    .sb-tape-p {
+      background: var(--sb-tape-pink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .sb-tape-g {
+      background: var(--sb-tape-gold);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .sb-sticker {
+      position: absolute;
+      z-index: 25;
+      font-size: var(--sz, 28px);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .3));
+      animation: stickerBounce var(--sd, 3s) ease-in-out infinite var(--sdd, 0s);
+      transform: rotate(var(--sr, 0deg));
+    }
+
+    @keyframes stickerBounce {
+
+      0%,
+      100% {
+        transform: rotate(var(--sr, 0deg)) scale(1) translateY(0);
+      }
+
+      50% {
+        transform: rotate(calc(var(--sr, 0deg)+5deg)) scale(1.08) translateY(-4px);
+      }
+    }
+
+    .sb-clip {
+      position: absolute;
+      z-index: 26;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .3));
+    }
+
+    .sb-paper-strip {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      z-index: 25;
+      width: 180px;
+      height: 44px;
+      background: linear-gradient(135deg, #fcf8f2, #f0dec6);
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+      transform: rotate(1deg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+    }
+
+    .sb-paper-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent, transparent 14px, rgba(180, 150, 100, .12) 14px, rgba(180, 150, 100, .12) 15px);
+    }
+
+    .sb-paper-strip-text {
+      position: relative;
+      font-family: 'Dancing Script', cursive;
+      font-size: 15px;
+      color: #8a6a48;
+      writing-mode: horizontal-tb;
+      letter-spacing: .12em;
+      opacity: .9;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Scrapbook Countdown - Perfectly Positioned */
+    .sb-countdown {
+      position: absolute;
+      top: 50%;
+      right: -110px;
+      transform: translateY(-50%);
+      z-index: 30;
+      text-align: center;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100px;
+    }
+
+    .sb-cnt-num {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(72px, 16vw, 110px);
+      color: #fff;
+      text-shadow: 0 0 40px rgba(232, 64, 106, .9), 0 4px 20px rgba(0, 0, 0, .6);
+      line-height: 1;
+      transition: opacity .25s, transform .25s;
+    }
+
+    .sb-cnt-lbl {
+      font-family: 'Outfit', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .6);
+      white-space: nowrap;
+    }
+
+    .sb-frame-label {
+      position: absolute;
+      bottom: -32px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(14px, 3vw, 18px);
+      color: rgba(255, 215, 225, .7);
+      letter-spacing: .08em;
+      font-weight: 600;
+    }
+
+    /* S1 — TITLE */
+    #s1 {
+      overflow: hidden;
+    }
+
+    .t-photol,
+    .t-photor {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 36%;
+      overflow: hidden;
+    }
+
+    .t-photol {
+      left: 0;
+    }
+
+    .t-photor {
+      right: 0;
+    }
+
+    .t-photol img,
+    .t-photor img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.9) brightness(.96);
+      animation: photoSlideIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes photoSlideIn {
+      from {
+        opacity: 0;
+        transform: scale(1.06)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .t-photol::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(253, 248, 240, .1), rgba(253, 248, 240, 1));
+    }
+
+    .t-photor::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to left, rgba(253, 248, 240, .1), rgba(253, 248, 240, 1));
+    }
+
+    .t-center {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .t-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 14px;
+      animation: tUp .8s .1s both;
+      background: rgba(255, 255, 255, .6);
+      padding: 6px 20px;
+      border-radius: 30px;
+      border: 1px solid rgba(232, 64, 106, .18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .t-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(68px, 15vw, 144px);
+      color: var(--wine);
+      line-height: .95;
+      text-shadow: 2px 3px 0 var(--rose-light), 4px 6px 0 rgba(232, 64, 106, .08);
+      animation: tUp 1s .3s both;
+      letter-spacing: .02em;
+    }
+
+    .t-divider {
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rose), var(--gold), var(--rose), transparent);
+      margin: 20px 0;
+      animation: divExpand .8s .9s both;
+    }
+
+    @keyframes divExpand {
+      from {
+        width: 0;
+        opacity: 0
+      }
+
+      to {
+        width: clamp(200px, 35vw, 360px);
+        opacity: 1
+      }
+    }
+
+    .t-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(16px, 2.4vw, 24px);
+      color: var(--text-mid);
+      letter-spacing: .05em;
+      animation: tUp .8s 1.2s both;
+      font-weight: 500;
+    }
+
+    @keyframes tUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .t-floats {
+      display: flex;
+      gap: 20px;
+      margin-top: 24px;
+      animation: tUp .8s 1.6s both;
+    }
+
+    .t-floats span {
+      font-size: 22px;
+      animation: floatLoop var(--fd, 2.5s) ease-in-out infinite var(--fdd, 0s);
+    }
+
+    @keyframes floatLoop {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(var(--fr, 0deg))
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(var(--fre, 6deg))
+      }
+    }
+
+    .t-scatter {
+      position: absolute;
+      pointer-events: none;
+      z-index: 3;
+      font-size: var(--ss, 14px);
+      opacity: 0;
+      animation: scatterPulse 3s var(--sd, 0s) ease-in-out infinite;
+      left: var(--sx, 50%);
+      top: var(--sy, 50%);
+    }
+
+    @keyframes scatterPulse {
+
+      0%,
+      100% {
+        opacity: 0;
+        transform: scale(.4) rotate(var(--sr, 0deg))
+      }
+
+      50% {
+        opacity: .75;
+        transform: scale(1.1) rotate(calc(var(--sr, 0deg)+20deg))
+      }
+    }
+
+    /* S2 — LETTER */
+    #s2 {
+      padding: 16px;
+    }
+
+    .letter-wrap {
+      position: relative;
+      width: min(420px, 95vw);
+      animation: cardIn .9s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px) rotate(-2deg)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .letter-card {
+      background: var(--soft-white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-deep);
+      border: 1px solid rgba(232, 64, 106, .12);
+      position: relative;
+    }
+
+    .letter-photo-strip {
+      width: 100%;
+      height: min(210px, 34vw);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .letter-photo-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      filter: saturate(1.02) contrast(1.02);
+    }
+
+    .letter-photo-strip::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, var(--soft-white) 100%);
+    }
+
+    .letter-body {
+      padding: 8px 24px 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .letter-tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .letter-tag span {
+      font-size: 18px;
+      animation: lhFloat 2.2s ease-in-out infinite;
+    }
+
+    .letter-tag span:nth-child(2) {
+      animation-delay: .3s;
+    }
+
+    .letter-tag span:nth-child(3) {
+      animation-delay: .6s;
+    }
+
+    @keyframes lhFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1) rotate(var(--lhr, 0deg))
+      }
+
+      50% {
+        transform: translateY(-8px) scale(1.12) rotate(calc(var(--lhr, 0deg)+6deg))
+      }
+    }
+
+    .l-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(40px, 9vw, 56px);
+      color: var(--wine);
+      text-align: center;
+      line-height: 1;
+      text-shadow: 1px 2px 0 var(--rose-light);
+    }
+
+    .l-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 4vw, 22px);
+      color: var(--rose);
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .l-msg {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(14px, 3vw, 16px);
+      line-height: 1.8;
+      color: var(--text-mid);
+      text-align: center;
+      letter-spacing: .01em;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: rgba(232, 64, 106, .03);
+      border: 1px dashed rgba(232, 64, 106, .15);
+      font-weight: 500;
+    }
+
+    .l-sig {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(20px, 5vw, 26px);
+      color: var(--rose);
+      text-align: center;
+      margin-top: 14px;
+      letter-spacing: .02em;
+      font-weight: 600;
+    }
+
+    .l-bow {
+      position: absolute;
+      top: -8px;
+      left: 24px;
+      z-index: 10;
+      animation: bowIn .8s .1s cubic-bezier(.34, 1.8, .64, 1) both, bowSway 3s 1s ease-in-out infinite;
+      transform-origin: top left;
+    }
+
+    @keyframes bowIn {
+      from {
+        opacity: 0;
+        transform: scale(0) rotate(-25deg)
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1.4)
+      }
+    }
+
+    @keyframes bowSway {
+
+      0%,
+      100% {
+        transform: scale(1.4) rotate(0)
+      }
+
+      25% {
+        transform: scale(1.4) rotate(-4deg)
+      }
+
+      75% {
+        transform: scale(1.4) rotate(4deg)
+      }
+    }
+
+    .side-heart {
+      position: absolute;
+      font-size: var(--shs, 16px);
+      pointer-events: none;
+      animation: lhFloat var(--shd, 3.5s) var(--shdd, 0s) ease-in-out infinite;
+      z-index: 4;
+    }
+
+    /* S3 — INDO LETTER */
+    #s3 {
+      padding: 14px;
+    }
+
+    .indo-wrap {
+      width: min(660px, 96vw);
+      animation: cardIn .9s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .indo-card {
+      background: var(--soft-white);
+      border-radius: 22px;
+      box-shadow: var(--shadow-deep);
+      border: 1px solid rgba(201, 150, 58, .18);
+      display: flex;
+      overflow: hidden;
+      min-height: min(460px, 78vh);
+      position: relative;
+    }
+
+    .indo-strip {
+      width: min(170px, 36vw);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fde8ef, #fff8e8, #fde8ef);
+    }
+
+    .indo-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      mix-blend-mode: multiply;
+      opacity: .88;
+      filter: saturate(1.05) brightness(1.02);
+    }
+
+    .indo-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(to right, transparent 50%, var(--soft-white) 100%);
+    }
+
+    .indo-sticker {
+      position: absolute;
+      z-index: 5;
+      font-size: var(--iss, 20px);
+      transform: rotate(var(--isr, 0deg));
+      animation: stickerPop .5s var(--issd, .3s) cubic-bezier(.34, 1.7, .64, 1) both, stickerSway 2.5s var(--issd, .3s) ease-in-out infinite;
+    }
+
+    @keyframes stickerPop {
+      from {
+        opacity: 0;
+        transform: scale(0) rotate(var(--isr, 0deg))
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(var(--isr, 0deg))
+      }
+    }
+
+    @keyframes stickerSway {
+
+      0%,
+      100% {
+        transform: scale(1) rotate(var(--isr, 0deg))
+      }
+
+      50% {
+        transform: scale(1.15) rotate(calc(var(--isr, 0deg)+12deg))
+      }
+    }
+
+    .indo-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 16px 12px 8px;
+      align-content: flex-start;
+      position: absolute;
+      bottom: 16px;
+      left: 6px;
+      z-index: 6;
+    }
+
+    .indo-tile {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: clamp(9px, 1.4vw, 12px);
+      color: #fff;
+      padding: 3px 7px;
+      border-radius: 6px;
+      animation: tilePop .35s var(--tdd, .1s) cubic-bezier(.34, 1.7, .64, 1) both;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, .12);
+    }
+
+    @keyframes tilePop {
+      from {
+        opacity: 0;
+        transform: scale(0) rotate(-12deg)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .indo-content {
+      flex: 1;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .indo-to {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(24px, 3.5vw, 32px);
+      color: var(--wine);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .indo-p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(14px, 1.8vw, 16px);
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .indo-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(18px, 2.5vw, 24px);
+      color: var(--rose);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .indo-icons {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .indo-icons span {
+      font-size: 18px;
+      animation: floatLoop 2.5s ease-in-out infinite;
+    }
+
+    .indo-icons span:nth-child(2) {
+      animation-delay: .2s;
+    }
+
+    .indo-icons span:nth-child(3) {
+      animation-delay: .4s;
+    }
+
+    .indo-icons span:nth-child(4) {
+      animation-delay: .6s;
+    }
+
+    .indo-icons span:nth-child(5) {
+      animation-delay: .8s;
+    }
+
+    /* S4 — GALLERY */
+    #s4 {
+      padding: 14px;
+    }
+
+    .gallery-wrap {
+      width: min(680px, 96vw);
+      height: min(460px, 76vh);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      animation: cardIn .8s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .g-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(42, 21, 32, .08);
+      border: 2.5px solid #fff;
+      animation: gPop .5s var(--gd, 0s) cubic-bezier(.34, 1.4, .64, 1) both;
+    }
+
+    @keyframes gPop {
+      from {
+        opacity: 0;
+        transform: scale(.6) rotate(-2deg)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .g-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s, filter .4s;
+      filter: saturate(.95);
+    }
+
+    .g-item:hover img {
+      transform: scale(1.06);
+      filter: saturate(1.1);
+    }
+
+    .g-item::after {
+      content: attr(data-cap);
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(42, 21, 32, .75) 0%, transparent 50%);
+      display: flex;
+      align-items: flex-end;
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .95);
+      letter-spacing: .05em;
+      opacity: 0;
+      transition: opacity .3s;
+      border-radius: 16px;
+    }
+
+    .g-item:hover::after {
+      opacity: 1;
+    }
+
+    .g-big {
+      grid-column: 1;
+      grid-row: 1/3;
+    }
+
+    .g-item .g-corner {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 16px;
+      z-index: 2;
+      animation: floatLoop 2s ease-in-out infinite;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .2));
+    }
+
+    /* S5 — POLAROID WALL */
+    #s5 {
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pol-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(28px, 6vw, 48px);
+      color: var(--wine);
+      text-align: center;
+      animation: tUp .8s both;
+      letter-spacing: .02em;
+      text-shadow: 1px 2px 0 var(--rose-light);
+      z-index: 5;
+      font-weight: 700;
+    }
+
+    .pol-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(13px, 2vw, 17px);
+      color: var(--text-soft);
+      text-align: center;
+      animation: tUp .7s .2s both;
+      z-index: 5;
+      font-weight: 600;
+    }
+
+    .pol-board {
+      position: relative;
+      width: min(640px, 96vw);
+      height: min(330px, 56vh);
+      z-index: 5;
+      perspective: 1000px;
+    }
+
+    .pol-track {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    .pol-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--pw, 160px);
+      height: var(--ph, 210px);
+      margin-left: calc(var(--pw, 160px)/-2);
+      margin-top: calc(var(--ph, 210px)/-2);
+      background: #fff;
+      padding: 8px 8px 32px;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(42, 21, 32, .12);
+      transition: all .4s cubic-bezier(.16, 1, .3, 1);
+      transform-origin: center;
+      cursor: pointer;
+    }
+
+    .pol-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+
+    .pol-card .pol-lbl {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+      font-size: 12px;
+      color: var(--text-mid);
+      font-weight: 600;
+    }
+
+    .pol-tape {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(var(--ta, 2deg));
+      width: 44px;
+      height: 14px;
+      border-radius: 2px;
+      z-index: 3;
+      background: rgba(232, 64, 106, .25);
+    }
+
+    .pol-arr {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 64, 106, .2);
+      color: var(--rose);
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s;
+      box-shadow: var(--shadow-rose);
+      border: none;
+    }
+
+    .pol-arr:hover {
+      background: var(--rose);
+      color: #fff;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .pol-arr.L {
+      left: 8px;
+    }
+
+    .pol-arr.R {
+      right: 8px;
+    }
+
+    .pol-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .pol-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blush);
+      transition: all .22s;
+      cursor: pointer;
+    }
+
+    .pol-dot.on {
+      background: var(--rose);
+      transform: scale(1.4);
+      box-shadow: 0 0 8px rgba(232, 64, 106, .4);
+    }
+
+    .pol-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(15px, 2.2vw, 20px);
+      color: var(--text-mid);
+      text-align: center;
+      transition: opacity .3s, transform .3s;
+      z-index: 5;
+      font-weight: 600;
+      min-height: 24px;
+    }
+
+    /* S6 — FIREWORKS */
+    #s6 {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fw-big {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(36px, 10vw, 96px);
+      color: var(--wine);
+      text-align: center;
+      z-index: 9;
+      animation: fwIn .9s cubic-bezier(.34, 1.4, .64, 1) both;
+      text-shadow: 3px 3px 0 var(--rose-light), 0 0 60px rgba(232, 64, 106, .2);
+      font-weight: 700;
+    }
+
+    @keyframes fwIn {
+      from {
+        opacity: 0;
+        transform: scale(.08)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .fw-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(14px, 2.2vw, 20px);
+      color: var(--text-soft);
+      letter-spacing: .12em;
+      z-index: 9;
+      animation: tUp .7s .3s both;
+      font-weight: 600;
+    }
+
+    .fw-ring {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 6px auto;
+      z-index: 9;
+    }
+
+    .fw-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fw-ring-center span {
+      font-size: 52px;
+      animation: floatLoop 2s ease-in-out infinite, shimmer 2.5s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 4px rgba(232, 64, 106, .3))
+      }
+
+      50% {
+        filter: drop-shadow(0 0 20px rgba(232, 64, 106, .8))
+      }
+    }
+
+    .fw-emoji-row {
+      display: flex;
+      gap: 14px;
+      z-index: 9;
+    }
+
+    .fw-emoji-row span {
+      font-size: clamp(26px, 5vw, 40px);
+      animation: emojiSway 1.3s ease-in-out infinite;
+    }
+
+    .fw-emoji-row span:nth-child(1) {
+      animation-delay: 0s
+    }
+
+    .fw-emoji-row span:nth-child(2) {
+      animation-delay: .18s
+    }
+
+    .fw-emoji-row span:nth-child(3) {
+      animation-delay: .36s
+    }
+
+    .fw-emoji-row span:nth-child(4) {
+      animation-delay: .54s
+    }
+
+    .fw-emoji-row span:nth-child(5) {
+      animation-delay: .72s
+    }
+
+    @keyframes emojiSway {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1)
+      }
+
+      40% {
+        transform: translateY(-14px) scale(1.12)
+      }
+    }
+
+    /* S7 — FINALE */
+    #s7 {
+      overflow: hidden;
+    }
+
+    .fin-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 90% 80% at 50% 50%, #fff5f8 0%, var(--cream) 75%);
+    }
+
+    .fin-photo-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .fin-photo-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: saturate(.7) brightness(1.08);
+      opacity: .18;
+    }
+
+    .fin-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+    }
+
+    .fin-ico {
+      font-size: clamp(44px, 7vw, 72px);
+      animation: floatLoop 2.5s ease-in-out infinite, shimmer 2.5s ease-in-out infinite;
+    }
+
+    .fin-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(36px, 8vw, 80px);
+      color: var(--wine);
+      opacity: 0;
+      animation: tUp .9s .1s both;
+      text-shadow: 2px 3px 0 var(--rose-light);
+      letter-spacing: 0.01em;
+      font-weight: 700;
+    }
+
+    .fin-line {
+      width: clamp(120px, 24vw, 280px);
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, var(--rose), var(--gold), var(--rose), transparent);
+      animation: divExpand .8s .4s both;
+    }
+
+    .fin-msg {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(15px, 2.2vw, 20px);
+      color: var(--text-mid);
+      line-height: 1.8;
+      max-width: 500px;
+      font-style: italic;
+      opacity: 0;
+      animation: tUp .8s .55s both;
+      background: rgba(255, 255, 255, .65);
+      padding: 18px 28px;
+      border-radius: 20px;
+      border: 1px solid rgba(232, 64, 106, .12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-weight: 500;
+    }
+
+    .fin-date {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      opacity: 0;
+      animation: tUp .6s .9s both;
+      background: rgba(255, 255, 255, .6);
+      padding: 6px 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(201, 150, 58, .2);
+    }
+
+    .fin-hearts {
+      display: flex;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .fin-hearts span {
+      font-size: 24px;
+      animation: floatLoop var(--fd, 2s) ease-in-out infinite var(--fdd, 0s);
+    }
+
+    #finOrbit {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      left: calc(50% - 300px);
+      top: calc(50% - 300px);
+      pointer-events: none;
+      z-index: 1;
+      animation: orbitSpin 22s linear infinite;
+    }
+
+    @keyframes orbitSpin {
+      from {
+        transform: rotate(0)
+      }
+
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .fo-item {
+      position: absolute;
+      font-size: 18px;
+      animation: orbitCounterSpin 22s linear infinite;
+      opacity: .18;
+    }
+
+    @keyframes orbitCounterSpin {
+      from {
+        transform: rotate(0)
+      }
+
+      to {
+        transform: rotate(-360deg)
+      }
+    }
+
+    /* FALLING PETALS / TWINKLES */
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 3;
+      font-size: var(--ps, 12px);
+      left: var(--px, 50%);
+      top: -30px;
+      opacity: 0;
+      animation: petalFall var(--pd, 12s) linear infinite var(--pdd, 0s);
+    }
+
+    @keyframes petalFall {
+      0% {
+        top: -30px;
+        opacity: 0;
+        transform: rotate(0) translateX(0)
+      }
+
+      8% {
+        opacity: .7
+      }
+
+      85% {
+        opacity: .3
+      }
+
+      100% {
+        top: 110vh;
+        opacity: 0;
+        transform: rotate(var(--pr, 400deg)) translateX(var(--pdx, 30px))
+      }
+    }
+
+    .twinkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 4;
+      font-size: var(--ts, 9px);
+      left: var(--tx, 50%);
+      top: var(--ty, 50%);
+      animation: twinkleAnim var(--td, 2s) var(--tdd, 0s) ease-in-out infinite;
+    }
+
+    @keyframes twinkleAnim {
+
+      0%,
+      100% {
+        opacity: .08;
+        transform: scale(.5)
+      }
+
+      50% {
+        opacity: .7;
+        transform: scale(1.2)
+      }
+    }
+
+
+
+    /* API STATUS DOT */
+    #apiDot {
+      position: fixed;
+      bottom: 28px;
+      right: 20px;
+      z-index: 802;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ccc;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, .5);
+      transition: background .4s;
+    }
+
+    #apiDot.ok {
+      background: #4caf50;
+      box-shadow: 0 0 8px rgba(76, 175, 80, .5);
+    }
+
+    #apiDot.err {
+      background: #f44336;
+      box-shadow: 0 0 8px rgba(244, 67, 54, .5);
+    }
+
+    @media(max-width:600px) {
+      #hud {
+        bottom: 16px;
+        padding: 8px 16px;
+        gap: 10px;
+        width: calc(100% - 32px);
+        max-width: 320px;
+        justify-content: space-between;
+      }
+
+      #chapterTag {
+        top: 12px;
+        font-size: 9px;
+        padding: 4px 14px;
+      }
+
+      .sb-scene {
+        width: 92vw;
+        height: 72vh;
+      }
+
+      .sb-pol-1 {
+        width: 140px;
+        height: 170px;
+        top: 10px;
+        left: 10px;
+      }
+
+      .sb-pol-2 {
+        width: 145px;
+        height: 175px;
+        top: 80px;
+        left: auto;
+        right: 10px;
+      }
+
+      .sb-pol-3 {
+        width: 140px;
+        height: 170px;
+        top: 225px;
+        left: 10px;
+      }
+
+      .sb-pol-4 {
+        width: 145px;
+        height: 175px;
+        top: 275px;
+        right: 10px;
+      }
+
+      .sb-paper-strip {
+        width: 145px;
+        height: 36px;
+        top: 15px;
+        right: 10px;
+      }
+
+      .sb-paper-strip-text {
+        font-size: 13px;
+      }
+
+      .sb-countdown {
+        right: 50%;
+        transform: translateY(0) translateX(50%);
+        top: auto;
+        bottom: 10px;
+        width: auto;
+        flex-direction: row;
+        gap: 10px;
+      }
+
+      .sb-cnt-num {
+        font-size: 36px;
+      }
+
+      .sb-cnt-lbl {
+        font-size: 9px;
+      }
+
+      .t-photol,
+      .t-photor {
+        width: 48%;
+        opacity: 0.35;
+      }
+
+      .t-name {
+        font-size: clamp(48px, 14vw, 80px);
+      }
+
+      .indo-card {
+        flex-direction: column;
+      }
+
+      .indo-strip {
+        width: 100%;
+        height: 140px;
+        flex-shrink: 0;
+      }
+
+      .indo-tiles {
+        bottom: 8px;
+        left: 4px;
+      }
+
+      .gallery-wrap {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 1fr);
+        height: 70vh;
+      }
+
+      .g-big {
+        grid-column: 1/3;
+        grid-row: 1;
+      }
+
+      .pol-board {
+        width: 92vw;
+        height: 260px;
+      }
+
+      .pol-card {
+        --pw: 140px;
+        --ph: 180px;
+      }
+
+      .fw-big {
+        font-size: clamp(32px, 8vw, 56px);
+      }
+    }
+
+    /* QR BUTTON & MODAL */
+    #qrBtn{
+      position:fixed;top:18px;right:20px;z-index:801;
+      background:rgba(255,255,255,.88);color:var(--wine);
+      border:1px solid rgba(232,64,106,.22);border-radius:20px;
+      padding:7px 16px;font-size:11px;font-weight:600;letter-spacing:.05em;
+      box-shadow:0 4px 16px rgba(139,26,58,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      transition:all .25s;font-family:'Outfit',sans-serif;cursor:pointer;
+      display:none!important;
+      align-items:center;gap:6px;
+    }
+    #qrBtn:hover{transform:scale(1.06);background:#fff;box-shadow:0 6px 22px rgba(232,64,106,.25);}
+
+    .qr-modal-bg{
+      position:fixed;inset:0;z-index:9999;background:rgba(20,10,15,.75);
+      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      display:none;align-items:center;justify-content:center;padding:20px;
+    }
+    .qr-modal-bg.show{display:flex;}
+    .qr-modal-box{
+      background:rgba(255,255,255,.96);border:1px solid rgba(232,64,106,.2);
+      border-radius:24px;padding:32px 28px;max-width:340px;width:100%;
+      text-align:center;box-shadow:0 24px 64px rgba(42,21,32,.25);
+      position:relative;animation:cardIn .35s cubic-bezier(.16,1,.3,1);
+    }
+    .qr-modal-close{
+      position:absolute;top:14px;right:16px;background:none;border:none;
+      font-size:20px;color:#888;cursor:pointer;padding:4px 8px;border-radius:8px;
+    }
+    .qr-modal-close:hover{color:#222;background:rgba(0,0,0,.05);}
+    .qr-modal-title{font-family:'Dancing Script',cursive;font-size:28px;color:var(--wine);font-weight:700;}
+    .qr-modal-sub{font-size:12px;color:var(--text-mid);margin:8px 0 18px;line-height:1.5;}
+    .qr-img-wrap{background:#fff;padding:12px;border-radius:16px;display:inline-block;box-shadow:0 8px 24px rgba(0,0,0,.08);border:1px solid rgba(232,64,106,.15);}
+    .qr-img-wrap img{width:180px;height:180px;display:block;border-radius:8px;}
+    .qr-modal-btn{
+      padding:9px 18px;border-radius:14px;border:none;
+      background:linear-gradient(135deg,var(--rose),var(--wine));
+      color:#fff;font-size:12px;font-weight:600;cursor:pointer;
+      box-shadow:0 4px 14px rgba(232,64,106,.3);transition:all .2s;
+      font-family:'Outfit',sans-serif;
+    }
+    .qr-modal-btn:hover{transform:scale(1.04);}
+    .qr-modal-btn.sec{background:rgba(0,0,0,.06);color:var(--text-dark);box-shadow:none;}
+  </style>
+</head>
+
+<body>
+
+  <div id="cur"></div>
+  <div id="curO"></div>
+  <canvas id="cvParts"></canvas><canvas id="cvFw"></canvas>
+  <div id="pbar">
+    <div id="pfill"></div>
+  </div>
+  <div id="chapterTag">Happy Birthday</div>
+
+  <!-- API status dot -->
+  <div id="apiDot" title="Backend connection"></div>
+
+  <!-- Admin button -->
+  <button id="wishBtn" onclick="window.location.href='/admin'">🔐 Admin</button>
+
+  <!-- Countdown bar -->
+  <div id="cdBar">🌸 Loading countdown…</div>
+
+  <!-- QR Code button -->
+  <button id="qrBtn" onclick="toggleQrModal()">📱 Scan QR</button>
+
+  <!-- QR Code Modal -->
+  <div id="qrModal" class="qr-modal-bg" onclick="if(event.target===this)toggleQrModal()">
+    <div class="qr-modal-box">
+      <button class="qr-modal-close" onclick="toggleQrModal()">✕</button>
+      <span style="font-size:36px;display:block;margin-bottom:6px;">📱</span>
+      <div class="qr-modal-title">Scan QR Code</div>
+      <p class="qr-modal-sub">Scan with your smartphone camera to open this birthday celebration page on your phone! 🌸</p>
+      <div class="qr-img-wrap">
+        <img id="qrModalImg" src="" alt="QR Code"/>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;">
+        <button class="qr-modal-btn" onclick="navigator.clipboard.writeText(location.href);alert('Celebration page link copied! 🌸')">📋 Copy Link</button>
+        <button class="qr-modal-btn sec" onclick="toggleQrModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ S0 — SCRAPBOOK ════ -->
+  <div id="s0" class="scr on">
+    <div class="sb-scene">
+      <div class="sb-polaroid sb-pol-1">
+        <img id="img-s0-0" src="" alt="Birthday Photo" />
+        <div class="pol-label">Birthday ♡</div>
+        <div class="sb-tape sb-tape-p" style="width:40px;top:-8px;left:24px;--tr:-6deg;"></div>
+      </div>
+      <div class="sb-paper-strip">
+        <div class="sb-paper-strip-text">Happy Birthday</div>
+      </div>
+      <svg class="sb-clip" style="right:175px;top:12px;width:22px;height:56px;" viewBox="0 0 22 56" fill="none">
+        <path d="M11 3C7.686 3 5 5.686 5 9v30c0 5.523 4.477 10 10 10s10-4.477 10-10V12" stroke="#c0b090"
+          stroke-width="2.5" stroke-linecap="round" />
+        <path d="M11 3C14.314 3 17 5.686 17 9v30c0 3.314-2.686 6-6 6s-6-2.686-6-6V12" stroke="#d4c4a0" stroke-width="2"
+          stroke-linecap="round" />
+      </svg>
+      <div class="sb-polaroid sb-pol-2">
+        <img id="img-s0-1" src="" alt="Photo" />
+        <div class="pol-label">Happy Birthday 🎂</div>
+        <div class="sb-tape sb-tape-g" style="width:44px;top:-8px;right:20px;--tr:4deg;"></div>
+      </div>
+      <div class="sb-polaroid sb-pol-3">
+        <img id="img-s0-2" src="" alt="Photo" />
+        <div class="pol-label">30 April ✨</div>
+        <div class="sb-tape sb-tape-p" style="width:36px;top:-8px;left:16px;--tr:-3deg;"></div>
+      </div>
+      <div class="sb-polaroid sb-pol-4">
+        <img id="img-s0-3" src="" alt="Photo" />
+        <div class="pol-label">Forever ♡</div>
+        <div class="sb-tape sb-tape-p" style="width:38px;top:-8px;right:18px;--tr:-3deg;"></div>
+      </div>
+      <span class="sb-sticker" style="top:-10px;left:0;--sz:38px;--sd:2.8s;--sdd:0s;--sr:-15deg">🍄</span>
+      <span class="sb-sticker" style="top:-8px;left:140px;--sz:32px;--sd:3.2s;--sdd:.3s;--sr:12deg">🍓</span>
+      <span class="sb-sticker" style="top:44%;left:220px;--sz:30px;--sd:4s;--sdd:.6s;--sr:8deg">📷</span>
+      <span class="sb-sticker" style="bottom:65px;left:4px;--sz:36px;--sd:3.5s;--sdd:.2s;--sr:-20deg">⭐</span>
+      <span class="sb-sticker" style="bottom:55px;left:170px;--sz:28px;--sd:3.8s;--sdd:.5s;--sr:10deg">🌸</span>
+      <span class="sb-sticker" style="top:52%;left:6px;--sz:22px;--sd:2.5s;--sdd:.4s;--sr:-8deg">💗</span>
+      <div class="sb-countdown" id="sbCountdown">
+        <div class="sb-cnt-num" id="sbNum">3</div>
+        <div class="sb-cnt-lbl" id="sbLbl">Get ready…</div>
+      </div>
+      <div class="sb-frame-label">✦ 30 April · Happy Birthday ✦</div>
+    </div>
+  </div>
+
+  <!-- ════ S1 — TITLE ════ -->
+  <div id="s1" class="scr">
+    <div class="t-photol"><img id="img-s1-l" src="" alt="Photo" /></div>
+    <div class="t-photor"><img id="img-s1-r" src="" alt="Photo" /></div>
+    <span class="t-scatter" style="--ss:15px;--sx:12%;--sy:18%;--sd:0s;--sr:20deg">✨</span>
+    <span class="t-scatter" style="--ss:11px;--sx:88%;--sy:22%;--sd:.5s;--sr:-15deg">💫</span>
+    <span class="t-scatter" style="--ss:14px;--sx:8%;--sy:70%;--sd:1s;--sr:30deg">🌸</span>
+    <span class="t-scatter" style="--ss:12px;--sx:92%;--sy:68%;--sd:1.3s;--sr:-20deg">🌹</span>
+    <span class="t-scatter" style="--ss:16px;--sx:50%;--sy:8%;--sd:.7s;--sr:10deg">⭐</span>
+    <div class="t-center">
+      <p class="t-eyebrow" id="t-eyebrow-txt">30 · April · A Birthday Celebration</p>
+      <h1 class="t-name" id="t-main-name">Loading…</h1>
+      <div class="t-divider"></div>
+      <p class="t-tagline" id="t-tagline-txt">Every moment with you is a treasure ♡</p>
+      <div class="t-floats">
+        <span style="--fd:2.2s;--fdd:0s;--fr:-5deg;--fre:5deg">💗</span>
+        <span style="--fd:2.8s;--fdd:.2s;--fr:0deg;--fre:8deg">🌸</span>
+        <span style="--fd:2.4s;--fdd:.4s;--fr:8deg;--fre:-8deg">✨</span>
+        <span style="--fd:3s;--fdd:.6s;--fr:-6deg;--fre:6deg">🦋</span>
+        <span style="--fd:2.6s;--fdd:.3s;--fr:4deg;--fre:-4deg">💗</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ S2 — LETTER ════ -->
+  <div id="s2" class="scr">
+    <div class="letter-wrap">
+      <div class="l-bow">
+        <svg width="60" height="48" viewBox="0 0 60 48">
+          <path d="M30,24 C20,13 3,9 5,20 C7,30 22,26 30,24Z" fill="#f7a8c0" stroke="#e8406a" stroke-width="1" />
+          <path d="M30,24 C40,13 57,9 55,20 C53,30 38,26 30,24Z" fill="#f7a8c0" stroke="#e8406a" stroke-width="1" />
+          <path d="M30,24 C24,32 11,41 9,36 C7,32 19,28 30,24Z" fill="#e8406a" stroke="#e8406a" stroke-width=".5" />
+          <path d="M30,24 C36,32 49,41 51,36 C53,32 41,28 30,24Z" fill="#e8406a" stroke="#e8406a" stroke-width=".5" />
+          <ellipse cx="30" cy="24" rx="4.5" ry="3.5" fill="#fde8ef" stroke="#e8406a" stroke-width="1" />
+        </svg>
+      </div>
+      <div class="letter-card">
+        <div class="letter-photo-strip"><img id="img-s2" src="" alt="" /></div>
+        <div class="side-heart" style="top:25%;right:14px;--shs:24px;--shd:3s;--shdd:0s">💗</div>
+        <div class="side-heart" style="top:38%;right:20px;--shs:18px;--shd:3.5s;--shdd:.3s">💕</div>
+        <div class="side-heart" style="top:52%;right:12px;--shs:22px;--shd:3.2s;--shdd:.7s">🩷</div>
+        <div class="side-heart" style="top:30%;left:14px;--shs:18px;--shd:4.2s;--shdd:.2s">💕</div>
+        <div class="side-heart" style="top:55%;left:12px;--shs:20px;--shd:3.6s;--shdd:.8s">🩷</div>
+        <div class="letter-body">
+          <div class="letter-tag"><span>🌸</span><span>⭐</span><span>🌸</span></div>
+          <div class="l-title">happy</div>
+          <div class="l-subtitle" id="l-subtitle-txt">birthday</div>
+          <p class="l-msg" id="l-msg-txt">Loading message…</p>
+          <p class="l-sig">— your friend, always 🌸💌</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ S3 — INDO LETTER ════ -->
+  <div id="s3" class="scr">
+    <div class="indo-wrap">
+      <div class="indo-card">
+        <div class="indo-strip">
+          <img id="img-s3" src="" alt="" />
+          <div class="indo-tiles">
+            <span class="indo-tile" style="background:#e8406a;--tdd:.02s">H</span>
+            <span class="indo-tile" style="background:#c9963a;--tdd:.07s">a</span>
+            <span class="indo-tile" style="background:#a8e6cf;color:#2a6050;--tdd:.12s">p</span>
+            <span class="indo-tile" style="background:#c9b1ff;color:#4a3070;--tdd:.17s">p</span>
+            <span class="indo-tile" style="background:#f7a8c0;--tdd:.22s">y</span>
+            <span style="width:8px;display:inline-block"></span>
+            <span class="indo-tile" style="background:#a0d2ff;color:#2a4870;--tdd:.28s">B</span>
+            <span class="indo-tile" style="background:#e8406a;--tdd:.33s">i</span>
+            <span class="indo-tile" style="background:#ffe066;color:#886622;--tdd:.38s">R</span>
+            <span class="indo-tile" style="background:#f7a8c0;--tdd:.43s">T</span>
+            <span class="indo-tile" style="background:#a8e6cf;color:#2a6050;--tdd:.48s">H</span>
+            <span class="indo-tile" style="background:#c9963a;color:#fff8e0;--tdd:.53s">d</span>
+            <span class="indo-tile" style="background:#e8406a;--tdd:.58s">a</span>
+            <span class="indo-tile" style="background:#c9b1ff;color:#4a3070;--tdd:.63s">Y</span>
+          </div>
+          <div class="indo-sticker" style="top:12%;left:18%;--iss:22px;--isr:-12deg;--issd:.3s">⭐</div>
+          <div class="indo-sticker" style="top:8%;left:58%;--iss:18px;--isr:15deg;--issd:.45s">🌟</div>
+          <div class="indo-sticker" style="top:42%;left:14%;--iss:16px;--isr:22deg;--issd:.55s">💫</div>
+          <div class="indo-sticker" style="top:55%;right:14px;--iss:24px;--isr:-8deg;--issd:.6s">🌸</div>
+          <div class="indo-sticker" style="bottom:35%;left:18%;--iss:18px;--isr:18deg;--issd:.65s">🦋</div>
+          <div class="indo-sticker" style="bottom:12%;left:32%;--iss:22px;--isr:-5deg;--issd:.75s">🎀</div>
+        </div>
+        <div class="indo-content">
+          <p class="indo-to" id="indo-to-txt">Dearest,</p>
+          <p class="indo-p" id="indo-p-txt">Loading…</p>
+          <p class="indo-sign">With all my love ♡</p>
+          <div class="indo-icons"><span>💗</span><span>🌸</span><span>🎀</span><span>✨</span><span>🌷</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ S4 — GALLERY ════ -->
+  <div id="s4" class="scr">
+    <div class="gallery-wrap" id="galleryWrap"></div>
+  </div>
+
+  <!-- ════ S5 — POLAROID ════ -->
+  <div id="s5" class="scr">
+    <p class="pol-title">Our Memories ✦</p>
+    <p class="pol-sub">Every photo tells a story worth keeping</p>
+    <div class="pol-board" id="polBoard">
+      <div class="pol-track" id="polTrack"></div>
+      <button class="pol-arr L" onclick="polPrev()">‹</button>
+      <button class="pol-arr R" onclick="polNext()">›</button>
+      <div class="pol-dots" id="polDots"></div>
+    </div>
+    <div class="pol-caption" id="polCap"></div>
+  </div>
+
+  <!-- ════ S6 — FIREWORKS ════ -->
+  <div id="s6" class="scr">
+    <p class="fw-big">Happy Birthday</p>
+    <p class="fw-sub">You deserve every sparkle in the world</p>
+    <div class="fw-ring">
+      <div id="fwRingItems"></div>
+      <div class="fw-ring-center"><span>🎂</span></div>
+    </div>
+    <div class="fw-emoji-row"><span>🎂</span><span>🎁</span><span>🎈</span><span>🎉</span><span>🌹</span></div>
+  </div>
+
+  <!-- ════ S7 — FINALE ════ -->
+  <div id="s7" class="scr">
+    <div class="fin-bg"></div>
+    <div class="fin-photo-bg"><img id="img-s7" src="" alt="" /></div>
+    <div id="finOrbit"></div>
+    <div class="fin-content">
+      <span class="fin-ico">🌹</span>
+      <p class="fin-name" id="fin-name-txt">Happy Birthday</p>
+      <div class="fin-line"></div>
+      <p class="fin-msg" id="fin-msg-txt">Loading…</p>
+      <p class="fin-date" id="fin-date-txt">30 · April · 2003 → Forever</p>
+      <div class="fin-hearts">
+        <span style="--fd:2s;--fdd:0s">💜</span><span style="--fd:2.4s;--fdd:.2s">🌸</span>
+        <span style="--fd:2.2s;--fdd:.4s">💛</span><span style="--fd:2.6s;--fdd:.6s">🌷</span>
+        <span style="--fd:2.3s;--fdd:.8s">💗</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <button id="hudBtn" onclick="togglePlay()">
+      <svg id="hudIco" viewBox="0 0 24 24">
+        <polygon points="5,3 19,12 5,21" />
+      </svg>
+    </button>
+    <div class="hud-pips" id="hudPips"></div>
+    <span id="hudT">0:00</span>
+  </div>
+
+
+
+  <script>
+    // ─── API BASE ───────────────────────────────────────────────────────────────
+    const RENDER_BACKEND_URL = 'https://happy-birthday-v82a.onrender.com';
+    const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : RENDER_BACKEND_URL;
+
+    // ─── TARGET USER DETECTION ──────────────────────────────────────────────────
+    function getTargetUser() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('u')) return params.get('u');
+      if (params.get('user')) return params.get('user');
+      if (params.get('username')) return params.get('username');
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      if (parts[0] === 'u' && parts[1]) {
+        return parts[1];
+      }
+      return 'candy';
+    }
+
+    // ─── STATE ──────────────────────────────────────────────────────────────────
+    let CFG = null;
+    let step = 0, playing = false, seqT = null, elapsed = 0, polI = 0, polDX = null;
+
+    // ─── QR MODAL TOGGLE ────────────────────────────────────────────────────────
+    function toggleQrModal() {
+      const modal = document.getElementById('qrModal');
+      if(!modal) return;
+      const show = modal.classList.toggle('show');
+      if (show) {
+        const url = window.location.href;
+        document.getElementById('qrModalImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=8b1a3a&data=' + encodeURIComponent(url);
+      }
+    }
+
+    // ─── FETCH CONFIG FROM BACKEND ──────────────────────────────────────────────
+    async function loadConfig() {
+      const dot = document.getElementById('apiDot');
+      const targetUser = getTargetUser();
+      try {
+        const r = await fetch(API + '/api/config?u=' + encodeURIComponent(targetUser));
+        if (!r.ok) throw new Error('bad status');
+        const j = await r.json();
+        CFG = j.data;
+        dot.className = 'ok';
+        dot.title = 'Backend Connected (' + (j.user || targetUser) + ')';
+        applyConfig();
+      } catch (e) {
+        dot.className = 'err';
+        dot.title = 'Backend offline – using fallback data';
+        CFG = FALLBACK;
+        applyConfig();
+      }
+    }
+
+    function applyConfig() {
+      const name = CFG.name || 'Birthday Person';
+      const date = CFG.date || '30 April';
+      const year = CFG.year || 2003;
+
+      document.title = 'Happy Birthday ' + name + ' 🌸';
+
+      const imgs = CFG.images;
+      const sbPhotos = CFG.scrapbook?.photos || [0, 1, 2, 3];
+      const titlePhotos = CFG.title_photos || [0, 2];
+
+      // S0 polaroids (sb-scene)
+      setImg('img-s0-0', imgs[sbPhotos[0] ?? 0]);
+      setImg('img-s0-1', imgs[sbPhotos[1] ?? 1]);
+      setImg('img-s0-2', imgs[sbPhotos[2] ?? 2]);
+      setImg('img-s0-3', imgs[sbPhotos[3] ?? 3]);
+
+      const sbPol1 = document.querySelector('.sb-pol-1 .pol-label');
+      if (sbPol1) sbPol1.textContent = name + ' ♡';
+
+      const sbPol3 = document.querySelector('.sb-pol-3 .pol-label');
+      if (sbPol3) sbPol3.textContent = date + ' ✨';
+
+      const sbFrame = document.querySelector('.sb-frame-label');
+      if (sbFrame) sbFrame.textContent = '✦ ' + date + ' · Happy Birthday, ' + name + ' ✦';
+
+      if(CFG.scrapbook?.stripText) {
+        const stripEl = document.querySelector('.sb-paper-strip-text');
+        if(stripEl) stripEl.textContent = CFG.scrapbook.stripText;
+      }
+      // S1 title (t-photol & t-photor)
+      setImg('img-s1-l', imgs[titlePhotos[0] ?? 0]);
+      setImg('img-s1-r', imgs[titlePhotos[1] ?? 2]);
+      document.getElementById('t-main-name').textContent = name;
+      document.getElementById('t-tagline-txt').textContent = CFG.tagline;
+      const scenePhotos = CFG.scene_photos || { s2: 3, s3: 4, s7: 8 };
+
+      // S2 letter (l-msg-txt)
+      setImg('img-s2', imgs[scenePhotos.s2 ?? 3]);
+      document.getElementById('l-subtitle-txt').textContent = 'birthday, ' + name;
+      document.getElementById('l-msg-txt').innerHTML = (CFG.messages.english || '').replace(/\n/g, '<br/>');
+      // S3 indonesian (indo-strip)
+      setImg('img-s3', imgs[scenePhotos.s3 ?? 4]);
+      document.getElementById('indo-to-txt').textContent = 'Dearest ' + name + ',';
+      document.getElementById('indo-p-txt').textContent = (CFG.messages.indonesian || '').split('.').slice(0, 3).join('.') + '.';
+      // S7 finale (fin-photo-bg)
+      setImg('img-s7', imgs[scenePhotos.s7 ?? 8]);
+      document.getElementById('fin-name-txt').textContent = 'Happy Birthday, ' + name;
+      document.getElementById('fin-msg-txt').innerHTML = CFG.messages.finale || '';
+      document.getElementById('fin-date-txt').textContent = date + ' · ' + year + ' → Forever';
+      buildHUD();
+    }
+
+    function setImg(id, src) {
+      const el = document.getElementById(id);
+      if (el && src) {
+        el.src = src.startsWith('/uploads/') ? API + src : src;
+      }
+    }
+
+    // ─── FALLBACK DATA (if backend is offline) ──────────────────────────────────
+    const FALLBACK = {
+      name: 'Candy', date: '30 April', year: 2003,
+      tagline: 'Every moment with you is a treasure ♡',
+      messages: {
+        english: 'You are not just a friend — you are my safe place, my biggest support, and my favorite person.\n\nThank you for all the laughs, secrets, and memories we share. May all your dreams come true 🌙',
+        indonesian: 'Selamat ulang tahun, sayang. Hari ini adalah harimu. Setiap momen bersamamu terasa seperti halaman paling indah. Semoga usiamu yang baru ini membawa kebahagiaan yang tak terbatas.',
+        finale: 'May every dream you hold become the life you live.<br/>You are so deeply loved — today and always. 💗',
+      },
+      images: [
+        'https://i.pinimg.com/736x/0f/86/82/0f8682ae3227fe1ac08660d37698c986.jpg',
+        'https://i.pinimg.com/1200x/f5/b6/60/f5b660c6e56895c750b2150b78a518a2.jpg',
+        'https://i.pinimg.com/736x/5b/9c/62/5b9c6206363712e227ba01749dfd0d5a.jpg',
+        'https://i.pinimg.com/736x/02/4a/12/024a1262af19b75161ed997e413a4333.jpg',
+        'https://i.pinimg.com/736x/50/dd/98/50dd9845d32d3f3ab08e56d5099253f2.jpg',
+        'https://i.pinimg.com/736x/30/38/12/303812cabfce80fdf4bf7b530aa4b70f.jpg',
+        'https://i.pinimg.com/736x/ab/7b/18/ab7b18819fcfc853a3a6b5b14b39ae12.jpg',
+        'https://i.pinimg.com/736x/11/01/1f/11011f41aaa5f00aaf999b117d450593.jpg',
+        'https://i.pinimg.com/736x/83/f4/8b/83f48bc19ae41e68ea69ac909ee2c0ca.jpg',
+        'https://i.pinimg.com/736x/d5/52/35/d55235a106f1dc49902cef739c3bb810.jpg',
+        'https://i.pinimg.com/736x/ef/13/5b/ef135b75d17c3b55abccf241e06df349.jpg',
+        'https://i.pinimg.com/736x/71/a3/d3/71a3d3d8019cd36efd037025f6356a9b.jpg',
+        'https://i.pinimg.com/736x/36/4a/29/364a29bdaf21a32b207cff193478948b.jpg',
+      ],
+      gallery: [
+        { index: 1, caption: 'Golden moments', big: true, icon: '🌹' },
+        { index: 0, caption: 'Sweet Moments', big: false, icon: '🌸' },
+        { index: 2, caption: 'Celebrate life', big: false, icon: '🎉' },
+        { index: 5, caption: 'Joy & laughter', big: false, icon: '✨' },
+        { index: 6, caption: 'Party vibes', big: false, icon: '🎊' },
+      ],
+      polaroids: [
+        { index: 9, caption: 'Best friends forever 💕' },
+        { index: 10, caption: 'Adventures together 🌟' },
+        { index: 11, caption: 'Laughing all day 😂' },
+        { index: 12, caption: 'Our secret place 🌸' },
+        { index: 7, caption: 'Dream big 🌟' },
+        { index: 3, caption: 'Sweet moments 🍰' },
+        { index: 4, caption: 'Together always 💗' },
+        { index: 8, caption: 'Beautiful soul 💜' },
+      ],
+      sequence: [
+        { id: 's0', duration: 4500, label: 'Opening' },
+        { id: 's1', duration: 5000, label: 'Title' },
+        { id: 's2', duration: 7500, label: 'Birthday Card' },
+        { id: 's3', duration: 7000, label: 'Letter' },
+        { id: 's4', duration: 5500, label: 'Gallery' },
+        { id: 's5', duration: 8000, label: 'Memories' },
+        { id: 's6', duration: 5500, label: 'Celebrate ✨' },
+      ],
+    };
+
+    // ─── COUNTDOWN BAR (from backend) ───────────────────────────────────────────
+    async function loadCountdown() {
+      const targetUser = getTargetUser();
+      try {
+        const r = await fetch(API + '/api/countdown?u=' + encodeURIComponent(targetUser));
+        const j = await r.json();
+        document.getElementById('cdBar').textContent = j.message;
+        if (j.is_birthday) document.getElementById('cdBar').style.color = 'var(--rose)';
+      } catch (e) {
+        document.getElementById('cdBar').textContent = '🌸 ' + (CFG?.date || 'Birthday') + ' · Birthday!';
+      }
+    }
+    loadCountdown();
+    setInterval(loadCountdown, 30000);
+
+
+
+    // ─── PARTICLES ──────────────────────────────────────────────────────────────
+    (() => {
+      const c = document.getElementById('cvParts'), x = c.getContext('2d');
+      let W, H, pts = [];
+      const COLS = ['rgba(232,64,106,', 'rgba(201,150,58,', 'rgba(247,168,192,', 'rgba(253,208,239,'];
+      function resize() { W = c.width = innerWidth; H = c.height = innerHeight; pts = []; for (let i = 0; i < 40; i++)pts.push({ x: Math.random() * W, y: Math.random() * H, r: 3 + Math.random() * 14, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, col: COLS[i % 4], p: Math.random() * Math.PI * 2, ps: .012 + Math.random() * .015 }); }
+      resize(); addEventListener('resize', resize);
+      (function draw() { x.clearRect(0, 0, W, H); pts.forEach(p => { p.x += p.vx; p.y += p.vy; p.p += p.ps; if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20; if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20; const r = p.r * (1 + Math.sin(p.p) * .18); const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); g.addColorStop(0, p.col + '.1)'); g.addColorStop(1, p.col + '0)'); x.beginPath(); x.arc(p.x, p.y, r, 0, Math.PI * 2); x.fillStyle = g; x.fill(); }); requestAnimationFrame(draw); })();
+    })();
+
+    // Mouse trail
+    (() => {
+      const c = document.createElement('canvas'); c.style.cssText = 'position:fixed;inset:0;z-index:6;pointer-events:none;'; document.body.appendChild(c);
+      const x = c.getContext('2d'); let W, H, sp = [];
+      function resize() { W = c.width = innerWidth; H = c.height = innerHeight; } resize(); addEventListener('resize', resize);
+      document.addEventListener('mousemove', e => { for (let i = 0; i < 2; i++) { const a = Math.random() * Math.PI * 2, v = .4 + Math.random() * 1.5; sp.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .6, life: 1, r: 1.2 + Math.random() * 2.5, col: ['#e8406a', '#c9963a', '#f7a8c0', '#fde8ef'][Math.floor(Math.random() * 4)] }); } });
+      (function draw() { x.clearRect(0, 0, W, H); sp.forEach(s => { s.x += s.vx; s.y += s.vy; s.vy += .03; s.life -= .028; }); sp = sp.filter(s => s.life > 0); sp.forEach(s => { x.globalAlpha = s.life * .6; x.fillStyle = s.col; x.beginPath(); x.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2); x.fill(); }); x.globalAlpha = 1; requestAnimationFrame(draw); })();
+    })();
+
+    // Petals
+    const PETALS = ['🌸', '🌹', '🌷', '🩷', '💗', '💕', '✨', '💫', '🎀'];
+    for (let i = 0; i < 16; i++) { const p = document.createElement('span'); p.className = 'petal'; p.textContent = PETALS[i % PETALS.length]; p.style.cssText = `--ps:${9 + Math.random() * 13}px;--px:${Math.random() * 100}%;--pd:${9 + Math.random() * 11}s;--pdd:${Math.random() * 13}s;--pr:${220 + Math.random() * 380}deg;--pdx:${-30 + Math.random() * 60}px;`; document.body.appendChild(p); }
+
+    // Twinkles
+    const TW = ['✨', '💫', '⭐', '🌟'];
+    for (let i = 0; i < 18; i++) { const t = document.createElement('span'); t.className = 'twinkle'; t.textContent = TW[i % 4]; t.style.cssText = `--ts:${7 + Math.random() * 9}px;--tx:${Math.random() * 100}%;--ty:${Math.random() * 100}%;--td:${1.4 + Math.random() * 2.2}s;--tdd:${Math.random() * 3}s;`; document.body.appendChild(t); }
+
+    // ─── FIREWORKS ──────────────────────────────────────────────────────────────
+    let fwCtx, fwW, fwH, fwPts = [], fwRaf, fwIv;
+    function initFW() { const c = document.getElementById('cvFw'); fwCtx = c.getContext('2d'); fwW = c.width = innerWidth; fwH = c.height = innerHeight; }
+    function spawnFW() { const cx = Math.random() * fwW, cy = Math.random() * fwH * .5; const cs = ['#e8406a', '#c9963a', '#f7a8c0', '#ffe066', '#c9b1ff', '#a8e6cf']; for (let i = 0; i < 60; i++) { const a = Math.random() * Math.PI * 2, v = 1.5 + Math.random() * 3.5; fwPts.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, col: cs[Math.floor(Math.random() * cs.length)], r: 2 + Math.random() * 4, sh: ['circle', 'star', 'heart'][Math.floor(Math.random() * 3)], rot: Math.random() * 360, rv: (Math.random() - .5) * 10 }); } }
+    function drawHeart(x, px, py, s) { x.beginPath(); x.moveTo(px, py - s * .4); x.bezierCurveTo(px + s * .8, py - s * 1.2, px + s * 1.8, py + s * .2, px, py + s * 1.2); x.bezierCurveTo(px - s * 1.8, py + s * .2, px - s * .8, py - s * 1.2, px, py - s * .4); x.closePath(); x.fill(); }
+    function drawFW() { fwCtx.clearRect(0, 0, fwW, fwH); fwPts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .04; p.life -= .01; p.rot += p.rv; fwCtx.save(); fwCtx.translate(p.x, p.y); fwCtx.rotate(p.rot * Math.PI / 180); fwCtx.globalAlpha = Math.max(0, p.life * .85); fwCtx.fillStyle = p.col; if (p.sh === 'circle') { fwCtx.beginPath(); fwCtx.arc(0, 0, p.r * p.life, 0, Math.PI * 2); fwCtx.fill(); } else if (p.sh === 'star') { const s = p.r * p.life * 1.4; fwCtx.beginPath(); for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 - Math.PI / 2; fwCtx.lineTo(Math.cos(a) * s, Math.sin(a) * s); fwCtx.lineTo(Math.cos(a + Math.PI / 5) * s * .4, Math.sin(a + Math.PI / 5) * s * .4); } fwCtx.closePath(); fwCtx.fill(); } else { drawHeart(fwCtx, 0, 0, p.r * p.life); } fwCtx.restore(); }); fwCtx.globalAlpha = 1; fwPts = fwPts.filter(p => p.life > 0); fwRaf = requestAnimationFrame(drawFW); }
+    function startFW() { document.getElementById('cvFw').style.display = 'block'; initFW(); fwPts = []; spawnFW(); fwIv = setInterval(spawnFW, 550); drawFW(); }
+    function stopFW() { document.getElementById('cvFw').style.display = 'none'; clearInterval(fwIv); cancelAnimationFrame(fwRaf); fwPts = []; }
+
+    // ─── FW RING / ORBIT ────────────────────────────────────────────────────────
+    function buildFWRing() {
+      const ring = document.getElementById('fwRingItems'); if (!ring) return; ring.innerHTML = '';
+      const icons = ['🌹', '💗', '✨', '🎉', '🌟', '🎀', '💫', '🌸'], cx = 90, cy = 90, r = 76;
+      icons.forEach((ico, i) => { const a = (i / icons.length) * Math.PI * 2, x = cx + Math.cos(a) * r - 11, y = cy + Math.sin(a) * r - 11; const el = document.createElement('span'); el.textContent = ico; el.style.cssText = `position:absolute;font-size:18px;left:${x}px;top:${y}px;animation:emojiSway ${1 + i * .2}s ease-in-out infinite ${i * .1}s;`; ring.appendChild(el); });
+    }
+    function buildFinOrbit() {
+      const wrap = document.getElementById('finOrbit'); if (!wrap) return; wrap.innerHTML = '';
+      const items = ['🌹', '✨', '💗', '🦋', '🌟', '💫', '🌷', '🎀', '⭐', '💝'], r = 280;
+      items.forEach((ico, i) => { const a = (i / items.length) * Math.PI * 2, x = 300 + Math.cos(a) * r - 11, y = 300 + Math.sin(a) * r - 11; const el = document.createElement('span'); el.className = 'fo-item'; el.textContent = ico; el.style.cssText = `left:${x}px;top:${y}px;font-size:${16 + Math.random() * 8}px;`; wrap.appendChild(el); });
+    }
+
+    // ─── GALLERY ────────────────────────────────────────────────────────────────
+    function buildGallery() {
+      const cfg = CFG || FALLBACK;
+      const w = document.getElementById('galleryWrap'); w.innerHTML = '';
+      cfg.gallery.forEach((g, i) => {
+        const rawSrc = cfg.images[g.index];
+        const src = (rawSrc || '').startsWith('/uploads/') ? API + rawSrc : (rawSrc || '');
+        const el = document.createElement('div');
+        el.className = 'g-item' + (g.big ? ' g-big' : '');
+        el.setAttribute('data-cap', g.caption);
+        el.style.setProperty('--gd', (i * .07) + 's');
+        if (g.big) { el.style.gridColumn = '1'; el.style.gridRow = '1/3'; }
+        const ico = document.createElement('span'); ico.className = 'g-corner'; ico.textContent = g.icon; ico.style.animationDelay = (i * .18) + 's';
+        el.innerHTML = `<img src="${src}" loading="lazy"/>`;
+        el.appendChild(ico);
+        w.appendChild(el);
+      });
+    }
+
+    // ─── POLAROIDS ──────────────────────────────────────────────────────────────
+    function buildPolaroids() {
+      const cfg = CFG || FALLBACK;
+      const track = document.getElementById('polTrack'); track.innerHTML = '';
+      const dots = document.getElementById('polDots'); dots.innerHTML = '';
+      const board = document.getElementById('polBoard');
+      cfg.polaroids.forEach((p, i) => {
+        const rawSrc = cfg.images[p.index];
+        const src = (rawSrc || '').startsWith('/uploads/') ? API + rawSrc : (rawSrc || '');
+        const card = document.createElement('div'); card.className = 'pol-card'; card.id = `pc${i}`;
+        card.style.cssText = '--pw:155px;--ph:205px;';
+        const tape = document.createElement('div'); tape.className = 'pol-tape'; tape.style = `--ta:${-4 + Math.random() * 8}deg;background:${['rgba(232,64,106,.3)', 'rgba(201,150,58,.3)', 'rgba(247,168,192,.4)', 'rgba(168,230,207,.35)'][i % 4]};`;
+        card.innerHTML = `<img src="${src}" loading="lazy"/><div class="pol-lbl">${p.caption}</div>`;
+        card.appendChild(tape);
+        card.onclick = () => polGo(i);
+        track.appendChild(card);
+        const d = document.createElement('div'); d.className = 'pol-dot'; d.id = `pd${i}`; d.onclick = () => polGo(i);
+        dots.appendChild(d);
+      });
+      board.addEventListener('touchstart', e => { polDX = e.touches[0].clientX; }, { passive: true });
+      board.addEventListener('touchend', e => { if (polDX === null) return; const dx = e.changedTouches[0].clientX - polDX; if (Math.abs(dx) > 44) { dx < 0 ? polNext() : polPrev(); } polDX = null; }, { passive: true });
+      polLayout(); polCapUpdate();
+    }
+    function polLayout() {
+      const cfg = CFG || FALLBACK;
+      const tot = cfg.polaroids.length, W = document.getElementById('polBoard').offsetWidth;
+      const gap = Math.min(160, W * .2) * .68;
+      cfg.polaroids.forEach((_, i) => {
+        const c = document.getElementById(`pc${i}`); if (!c) return;
+        let rel = (i - polI + tot) % tot; if (rel > tot / 2) rel -= tot;
+        let tx = 0, tz = 0, sc = 1, op = 1, zi = 10, rot = 0;
+        if (rel === 0) { tz = 50; sc = 1; zi = 20; }
+        else if (rel === -1) { tx = -gap; tz = -30; sc = .86; zi = 15; op = .78; rot = -4; }
+        else if (rel === 1) { tx = gap; tz = -30; sc = .86; zi = 15; op = .78; rot = 4; }
+        else if (Math.abs(rel) === 2) { tx = (rel < 0 ? -1 : 1) * gap * 1.75; tz = -85; sc = .68; zi = 10; op = .45; rot = rot = (rel < 0 ? -6 : 6); }
+        else { op = 0; zi = 1; }
+        c.style.transform = `translateX(${tx}px) translateZ(${tz}px) scale(${sc}) rotate(${rot}deg)`;
+        c.style.opacity = op; c.style.zIndex = zi;
+        const d = document.getElementById(`pd${i}`); if (d) d.className = 'pol-dot' + (i === polI ? ' on' : '');
+      });
+    }
+    function polCapUpdate() {
+      const cfg = CFG || FALLBACK;
+      const cap = document.getElementById('polCap');
+      cap.style.opacity = '0';
+      setTimeout(() => { cap.textContent = cfg.polaroids[polI].caption; cap.style.opacity = '1'; }, 160);
+    }
+    function polGo(i) { polI = (i + (CFG || FALLBACK).polaroids.length) % (CFG || FALLBACK).polaroids.length; polLayout(); polCapUpdate(); }
+    function polNext() { polGo(polI + 1); }
+    function polPrev() { polGo(polI - 1); }
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('s5').classList.contains('on')) { if (e.key === 'ArrowRight') polNext(); if (e.key === 'ArrowLeft') polPrev(); }
+    });
+
+    // ─── HUD ────────────────────────────────────────────────────────────────────
+    function buildHUD() {
+      const cfg = CFG || FALLBACK;
+      const pp = document.getElementById('hudPips'); pp.innerHTML = '';
+      cfg.sequence.forEach((_, i) => {
+        const d = document.createElement('div'); d.className = 'hud-pip'; d.id = `hp${i}`;
+        d.onclick = () => { clearTimeout(seqT); step = i; if (playing) runStep(); else { playing = true; runStep(); playing = false; clearTimeout(seqT); } };
+        pp.appendChild(d);
+      });
+    }
+    function syncHUD() {
+      const cfg = CFG || FALLBACK;
+      cfg.sequence.forEach((_, i) => { const d = document.getElementById(`hp${i}`); if (d) d.className = 'hud-pip' + (i === step ? ' on' : i < step ? ' done' : ''); });
+      document.getElementById('pfill').style.width = (step / cfg.sequence.length * 100) + '%';
+      document.getElementById('chapterTag').textContent = cfg.sequence[step]?.label || ('For ' + (CFG?.name || 'You'));
+    }
+    setInterval(() => { if (playing) { elapsed += 100; const s = Math.floor(elapsed / 1000); document.getElementById('hudT').textContent = Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + s % 60; } }, 100);
+
+    // ─── SHOW / SEQUENCE ────────────────────────────────────────────────────────
+    function show(id) { document.querySelectorAll('.scr').forEach(s => s.classList.remove('on')); document.getElementById(id)?.classList.add('on'); }
+    function runStep() {
+      const cfg = CFG || FALLBACK;
+      if (!playing || step >= cfg.sequence.length) { playing = false; updateBtn(); return; }
+      const s = cfg.sequence[step]; stopFW(); show(s.id);
+      if (s.id === 's4') buildGallery();
+      if (s.id === 's5') { polI = 0; buildPolaroids(); }
+      if (s.id === 's6') { startFW(); buildFWRing(); }
+      if (s.id === 's7') buildFinOrbit();
+      syncHUD(); seqT = setTimeout(() => { step++; runStep(); }, s.duration);
+    }
+    function togglePlay() { playing = !playing; if (playing) { if (step >= (CFG || FALLBACK).sequence.length) step = 0; runStep(); } else { clearTimeout(seqT); stopFW(); } updateBtn(); }
+    function updateBtn() { document.getElementById('hudIco').innerHTML = playing ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>' : '<polygon points="5,3 19,12 5,21"/>'; }
+    document.addEventListener('keydown', e => {
+      if (['ArrowRight', ' '].includes(e.key)) { e.preventDefault(); if (!playing) { step = Math.min(step + 1, (CFG || FALLBACK).sequence.length - 1); playing = true; runStep(); playing = false; clearTimeout(seqT); } }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); if (!playing) { step = Math.max(step - 1, 0); playing = true; runStep(); playing = false; clearTimeout(seqT); } }
+    });
+
+    // ─── SCRAPBOOK COUNTDOWN ────────────────────────────────────────────────────
+    (() => {
+      const numEl = document.getElementById('sbNum'), lblEl = document.getElementById('sbLbl'), cntEl = document.getElementById('sbCountdown');
+      const SUBS = ['Get ready…', 'Almost there…', 'Here we go ♡'];
+      function animateCards(n) {
+        numEl.style.opacity = '0'; numEl.style.transform = 'scale(1.3)';
+        setTimeout(() => { numEl.textContent = n > 0 ? n : '🍰'; numEl.style.opacity = '1'; numEl.style.transform = 'scale(1)'; lblEl.textContent = n > 0 ? SUBS[3 - n] : ('For ' + (CFG?.name || 'You') + ' ♡'); }, 200);
+      }
+      let cnt = 3; animateCards(3);
+      const iv = setInterval(() => {
+        cnt--;
+        if (cnt < 1) { clearInterval(iv); animateCards(0); setTimeout(() => { cntEl.style.transition = 'opacity .5s'; cntEl.style.opacity = '0'; setTimeout(togglePlay, 600); }, 600); return; }
+        animateCards(cnt);
+      }, 1000);
+    })();
+
+    // ─── INIT ───────────────────────────────────────────────────────────────────
+    loadConfig();
+  </script>
+</body>
+
+</html>

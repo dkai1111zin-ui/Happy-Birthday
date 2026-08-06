@@ -1,14 +1,14 @@
 {
   "cleanUrls": true,
-  "routes": [
-    { "src": "^/$", "dest": "/frontend/home.html" },
-    { "src": "^/home/?$", "dest": "/frontend/home.html" },
-    { "src": "^/u/(.*)$", "dest": "/frontend/index.html" },
-    { "src": "^/admin/?$", "dest": "/frontend/admin.html" },
-    { "src": "^/dashboard/?$", "dest": "/frontend/admin.html" },
-    { "src": "^/login/?$", "dest": "/frontend/login.html" },
-    { "src": "^/profile/?$", "dest": "/frontend/profile.html" },
-    { "src": "^/uploads/(.*)$", "dest": "https://happy-birthday-v82a.onrender.com/uploads/$1" },
-    { "src": "/(.*)", "dest": "/frontend/$1" }
+  "rewrites": [
+    { "source": "/", "destination": "/frontend/index.html" },
+    { "source": "/home", "destination": "/frontend/index.html" },
+    { "source": "/u/:username", "destination": "/frontend/celebration.html" },
+    { "source": "/admin", "destination": "/frontend/admin.html" },
+    { "source": "/dashboard", "destination": "/frontend/admin.html" },
+    { "source": "/login", "destination": "/frontend/login.html" },
+    { "source": "/profile", "destination": "/frontend/profile.html" },
+    { "source": "/uploads/:path*", "destination": "https://happy-birthday-v82a.onrender.com/uploads/:path*" },
+    { "source": "/(.*)", "destination": "/frontend/$1" }
   ]
 }

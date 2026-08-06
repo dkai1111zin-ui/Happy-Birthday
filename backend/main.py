@@ -334,7 +334,7 @@ init_users_db()
 
 @app.route("/")
 def home():
-    return send_from_directory(FRONTEND_DIR, "home.html")
+    return send_from_directory(FRONTEND_DIR, "index.html")
 
 @app.route("/home")
 def redirect_home():
@@ -342,7 +342,7 @@ def redirect_home():
 
 @app.route("/u/<username>")
 def user_page(username):
-    return send_from_directory(FRONTEND_DIR, "index.html")
+    return send_from_directory(FRONTEND_DIR, "celebration.html")
 
 @app.route("/admin")
 @app.route("/dashboard")
@@ -1104,7 +1104,7 @@ def admin_change_password():
     return jsonify({"status": "ok", "message": "Password updated ✓"})
 
 def serve_index_with_og(path):
-    frontend_index = os.path.join(FRONTEND_DIR, "index.html")
+    frontend_index = os.path.join(FRONTEND_DIR, "celebration.html")
     if not os.path.exists(frontend_index):
         return jsonify({"status": "error", "message": "Frontend not found"}), 404
         
