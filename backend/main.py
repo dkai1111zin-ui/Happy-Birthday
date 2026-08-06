@@ -579,7 +579,7 @@ def auth_login():
         session["username"] = "candy"
         session["email"] = "admin@gmail.com"
         session["admin_logged_in"] = True
-        return jsonify({"status": "ok", "message": "Welcome back! 🌸", "username": "candy", "share_url": "/u/candy"})
+        return jsonify({"status": "ok", "message": "Welcome back! 🌸", "username": "candy", "share_url": "/u/candy", "auth_token": "candy"})
 
     if not login_id or not password:
         return jsonify({"status": "error", "message": "Email/Username and password are required"}), 400
@@ -590,6 +590,33 @@ def auth_login():
         if u_key.lower() == login_id or (u_val.get("email") and u_val["email"].lower() == login_id):
             target_user = u_val
             break
+
+    # Auto-create account if user logs in with a new real Gmail address
+    if not target_user and "@" in login_id:
+        email = login_id
+        local_part = email.split('@')[0] if '@' in email else email
+        base_username = re.sub(r'[^a-z0-9_-]', '_', local_part)
+        base_username = re.sub(r'_+', '_', base_username).strip('_')
+        if len(base_username) < 3:
+            base_username = (base_username + "user")[:15]
+        username = base_username
+        counter = 1
+        while username in users:
+            username = f"{base_username}{counter}"
+            counter += 1
+
+        user_config = json.loads(json.dumps(DEFAULT_CONFIG))
+        user_config["name"] = username.replace('_', ' ').replace('-', ' ').title()
+        
+        target_user = {
+            "email": email,
+            "username": username,
+            "password": password,
+            "config": user_config,
+            "wishes": [],
+            "reactions": {}
+        }
+        save_user(username, target_user)
 
     if not target_user:
         return jsonify({"status": "error", "message": "No account found with this Email or Username"}), 401
