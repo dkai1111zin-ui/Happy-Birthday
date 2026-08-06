@@ -166,12 +166,10 @@ def init_mongodb():
         mongo_db = mongo_client["birthday_platform"]
         users_collection = mongo_db["users"]
         mongo_client.admin.command('ping')
-        print("[✅ STORAGE] ភ្ជាប់ទៅកាន់ MongoDB Atlas Cloud Database ជោគជ័យ! ✓")
+        print("[✅ MONGODB] ភ្ជាប់ទៅកាន់ MongoDB Atlas Cloud Database ជោគជ័យ! ✓")
     except Exception as e:
-        print("[INFO STORAGE] ដំណើរការលើ Local Storage Mode (users.json) — មុខងារទាំងអស់ដើរ ១០០% ជោគជ័យ! ✓")
-        mongo_client = None
-        mongo_db = None
-        users_collection = None
+        print(f"[⚠️ MONGODB CONNECTION NOTICE] {e}")
+        print("[ℹ️ MONGODB SETUP] To connect to MongoDB Atlas, ensure your IP address is added to Network Access (0.0.0.0/0) in MongoDB Cloud Console.")
 
 init_mongodb()
 
@@ -180,79 +178,65 @@ init_mongodb()
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 def init_users_db():
-    users_data = load_json(USERS_FILE, None)
-    if users_data is None:
-        users_data = {"users": {}}
+    if users_collection is None:
+        return
         
-    users = users_data.setdefault("users", {})
-    
-    # 1. Style 1: Candy (Romantic Rose)
-    if "candy" not in users:
-        legacy_config = load_json(CONFIG_FILE, json.loads(json.dumps(DEFAULT_CONFIG)))
-        legacy_config["theme"] = "rose"
-        users["candy"] = {
-            "username": "candy",
-            "password": ADMIN_PASSWORD,
-            "config": legacy_config,
-            "wishes": load_json(WISHES_FILE, []),
-            "reactions": load_json(REACTIONS_FILE, {})
-        }
-        
-    # 2. Style 2: Alex (Rose Theme)
-    if "alex" not in users:
-        alex_cfg = json.loads(json.dumps(DEFAULT_CONFIG))
-        alex_cfg["name"] = "Alex"
-        alex_cfg["date"] = "15 August"
-        alex_cfg["theme"] = "rose"
-        alex_cfg["tagline"] = "Let's celebrate big and shine forever ✨"
-        alex_cfg["messages"]["english"] = "Happy Birthday Alex! You bring so much energy, laughter, and joy into everyone's life! Let's party and make tonight unforgettable! 🎆"
-        alex_cfg["messages"]["finale"] = "May your year ahead be as bright and explosive as fireworks! 🎉✨"
-        users["alex"] = {
-            "username": "alex",
-            "password": "password123",
-            "config": alex_cfg,
-            "wishes": [
-                {"id": "w1", "name": "Sam", "message": "Happy Birthday Alex! Party hard! 🎉", "emoji": "🎉", "timestamp": "2026-08-01T12:00:00"}
-            ],
-            "reactions": {"🔥": 12, "✨": 8, "🎉": 15}
-        }
-        
-    # 3. Style 3: Sophia (Vintage & Gold)
-    if "sophia" not in users:
-        sophia_cfg = json.loads(json.dumps(DEFAULT_CONFIG))
-        sophia_cfg["name"] = "Sophia"
-        sophia_cfg["date"] = "12 December"
-        sophia_cfg["theme"] = "vintage"
-        sophia_cfg["tagline"] = "Golden moments & timeless friendship 🍷"
-        sophia_cfg["messages"]["english"] = "To dearest Sophia, on your special day. May your life be filled with golden memories, classic elegance, and everlasting peace. 🥂"
-        sophia_cfg["messages"]["finale"] = "Wishing you grace, happiness, and timeless beauty today and always. 🍷✨"
-        users["sophia"] = {
-            "username": "sophia",
-            "password": "password123",
-            "config": sophia_cfg,
-            "wishes": [
-                {"id": "w2", "name": "Elena", "message": "Happy Birthday Sophia! Stay elegant and blessed! 🥂", "emoji": "💗", "timestamp": "2026-08-02T14:30:00"}
-            ],
-            "reactions": {"👑": 9, "🍷": 14, "💗": 10}
-        }
-
-    # 4. Owner Account: thoeurnpanha141
-    if "thoeurnpanha141" not in users:
-        panha_cfg = json.loads(json.dumps(DEFAULT_CONFIG))
-        panha_cfg["name"] = "Thoeurn Panha"
-        panha_cfg["date"] = "30 April"
-        panha_cfg["tagline"] = "Every moment with you is a treasure ♡"
-        users["thoeurnpanha141"] = {
-            "username": "thoeurnpanha141",
-            "email": "thoeurnpanha141@gmail.com",
-            "password": "admin",
-            "config": panha_cfg,
-            "wishes": [],
-            "reactions": {}
-        }
-        
-    save_json(USERS_FILE, users_data)
-    return users_data
+    # Seed default users into MongoDB Atlas if they do not exist
+    default_users = ["candy", "alex", "sophia", "thoeurnpanha141"]
+    for uname in default_users:
+        try:
+            existing = users_collection.find_one({"username": uname})
+            if not existing:
+                if uname == "candy":
+                    cfg = json.loads(json.dumps(DEFAULT_CONFIG))
+                    cfg["theme"] = "rose"
+                    users_collection.update_one({"username": "candy"}, {"$set": {
+                        "username": "candy",
+                        "password": ADMIN_PASSWORD,
+                        "config": cfg,
+                        "wishes": [],
+                        "reactions": {}
+                    }}, upsert=True)
+                elif uname == "alex":
+                    alex_cfg = json.loads(json.dumps(DEFAULT_CONFIG))
+                    alex_cfg["name"] = "Alex"
+                    alex_cfg["date"] = "15 August"
+                    alex_cfg["theme"] = "rose"
+                    alex_cfg["tagline"] = "Let's celebrate big and shine forever ✨"
+                    users_collection.update_one({"username": "alex"}, {"$set": {
+                        "username": "alex",
+                        "password": "password123",
+                        "config": alex_cfg,
+                        "wishes": [],
+                        "reactions": {"🔥": 12, "✨": 8, "🎉": 15}
+                    }}, upsert=True)
+                elif uname == "sophia":
+                    sophia_cfg = json.loads(json.dumps(DEFAULT_CONFIG))
+                    sophia_cfg["name"] = "Sophia"
+                    sophia_cfg["date"] = "12 December"
+                    sophia_cfg["theme"] = "vintage"
+                    sophia_cfg["tagline"] = "Golden moments & timeless friendship 🍷"
+                    users_collection.update_one({"username": "sophia"}, {"$set": {
+                        "username": "sophia",
+                        "password": "password123",
+                        "config": sophia_cfg,
+                        "wishes": [],
+                        "reactions": {"👑": 9, "🍷": 14, "💗": 10}
+                    }}, upsert=True)
+                elif uname == "thoeurnpanha141":
+                    panha_cfg = json.loads(json.dumps(DEFAULT_CONFIG))
+                    panha_cfg["name"] = "Thoeurn Panha"
+                    panha_cfg["date"] = "30 April"
+                    users_collection.update_one({"username": "thoeurnpanha141"}, {"$set": {
+                        "username": "thoeurnpanha141",
+                        "email": "thoeurnpanha141@gmail.com",
+                        "password": "admin",
+                        "config": panha_cfg,
+                        "wishes": [],
+                        "reactions": {}
+                    }}, upsert=True)
+        except Exception as e:
+            print(f"[!] MongoDB Seed Error: {e}")
 
 def get_all_users():
     if users_collection is not None:
@@ -261,12 +245,10 @@ def get_all_users():
             for doc in users_collection.find({}, {"_id": 0}):
                 if "username" in doc:
                     mongo_users[doc["username"]] = doc
-            if mongo_users:
-                return mongo_users
-        except Exception:
-            pass
-    data = init_users_db()
-    return data.get("users", {})
+            return mongo_users
+        except Exception as e:
+            print(f"[!] MongoDB Fetch All Error: {e}")
+    return {}
 
 def get_user(username):
     username = (username or "candy").lower().strip()
@@ -277,21 +259,10 @@ def get_user(username):
                 doc.setdefault("config", {})
                 doc["config"].setdefault("theme", "rose")
                 return doc
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[!] MongoDB Fetch User Error: {e}")
 
-    users = get_all_users()
-    if username in users:
-        u_data = users[username]
-        u_data.setdefault("config", {})
-        u_data["config"].setdefault("theme", "rose")
-        return u_data
     # Fallback to candy or default template if user not found
-    if "candy" in users:
-        u_data = users["candy"]
-        u_data.setdefault("config", {})
-        u_data["config"].setdefault("theme", "rose")
-        return u_data
     cfg = json.loads(json.dumps(DEFAULT_CONFIG))
     cfg["theme"] = "rose"
     return {
@@ -304,15 +275,14 @@ def get_user(username):
 
 def save_user(username, user_data):
     username = (username or "candy").lower().strip()
-    db = init_users_db()
-    db["users"][username] = user_data
-    save_json(USERS_FILE, db)
-
     if users_collection is not None:
         try:
-            users_collection.update_one({"username": username}, {"$set": user_data}, upsert=True)
+            user_data_clean = dict(user_data)
+            user_data_clean.pop("_id", None)
+            users_collection.update_one({"username": username}, {"$set": user_data_clean}, upsert=True)
+            print(f"[✅ MONGODB] User '{username}' saved successfully!")
         except Exception as e:
-            print(f"[!] Mongo save error: {e}")
+            print(f"[!] MongoDB Save Error: {e}")
 
 def auth_required(f):
     @wraps(f)
