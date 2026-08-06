@@ -473,7 +473,7 @@
 
     <!-- FOOTER NAV LINKS -->
     <div class="auth-footer">
-      <a href="/home" class="auth-link">🏠 ទំព័រដើម</a>
+      <a href="/" class="auth-link">🏠 ទំព័រដើម</a>
       <a href="/admin" class="auth-link">👑 ផ្ទាំងគ្រប់គ្រង Admin</a>
     </div>
 
@@ -483,7 +483,8 @@
   <div id="toast"></div>
 
   <script>
-    const API = window.location.origin;
+    const RENDER_BACKEND_URL = 'https://happy-birthday-v82a.onrender.com';
+    const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : RENDER_BACKEND_URL;
 
     // ─── TAB SWITCHING ───
     function switchTab(tab) {

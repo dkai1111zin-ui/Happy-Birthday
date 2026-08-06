@@ -1590,7 +1590,7 @@
       <div class="footer-col links-col">
         <h4 class="footer-heading">Quick Links (តំណភ្ជាប់លឿន)</h4>
         <ul class="footer-links">
-          <li><a href="/home">Home (ទំព័រដើម)</a></li>
+          <li><a href="/">Home (ទំព័រដើម)</a></li>
           <li><a href="/login">Create Page (បង្កើតទំព័រ)</a></li>
           <li><a href="/profile">Profile (ប្រវត្តិរូប)</a></li>
           <li><a href="/admin">Admin Dashboard (ផ្ទាំងគ្រប់គ្រង)</a></li>
@@ -1617,6 +1617,9 @@
 
   <!-- JAVASCRIPT ENGINE -->
   <script>
+    const RENDER_BACKEND_URL = 'https://happy-birthday-v82a.onrender.com';
+    const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : RENDER_BACKEND_URL;
+
     /* 1. BACKGROUND SPARKLE CANVAS */
     const canvas = document.getElementById('sparkleCanvas');
     const ctx = canvas.getContext('2d');
@@ -1749,7 +1752,7 @@
     /* 5. CHECK AUTH STATE & UPDATE HEADER FOR LOGGED IN USER */
     (async () => {
       try {
-        const res = await fetch('/api/auth/me', { credentials: 'include' });
+        const res = await fetch(API + '/api/auth/me', { credentials: 'include' });
         const data = await res.json();
         if (data.logged_in) {
           const username = data.username || 'owner';

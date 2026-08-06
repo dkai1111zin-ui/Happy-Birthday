@@ -1257,10 +1257,10 @@
 
   <!-- NAV -->
   <nav class="topnav">
-    <a href="/home" class="topnav-logo">🌸 Birthday Celebration</a>
+    <a href="/" class="topnav-logo">🌸 Birthday Celebration</a>
     <button class="mobile-menu-toggle" id="profileMenuBtn" onclick="toggleProfileMenu()" aria-label="Toggle Menu">☰</button>
     <div class="topnav-links" id="profileNavLinks">
-      <a href="/home">Home</a>
+      <a href="/">Home</a>
       <a href="/admin" class="owner-only-inline" style="display:none;">👑 Admin Dashboard</a>
       <a href="#" onclick="doLogoutUser(event)" class="owner-only-inline" style="display:none;color:#e8406a;font-weight:600;">↩ Logout</a>
       <a href="/" id="topNavViewPageBtn" class="btn-nav">View Celebration 🎉</a>
@@ -1531,7 +1531,7 @@
       try {
         await fetch(API + '/api/auth/logout', { method: 'POST', credentials: 'include' });
       } catch (err) {}
-      window.location.href = '/home';
+      window.location.href = '/';
     }
 
     let isOwner = false;
@@ -1874,7 +1874,7 @@
       <div class="footer-col links-col">
         <h4 class="footer-heading" style="font-size:17px;font-weight:700;color:#fff;margin-bottom:18px;">Quick Links (តំណភ្ជាប់លឿន)</h4>
         <ul class="footer-links" style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
-          <li><a href="/home" style="color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;">Home (ទំព័រដើម)</a></li>
+          <li><a href="/" style="color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;">Home (ទំព័រដើម)</a></li>
           <li><a href="/login" style="color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;">Create Page (បង្កើតទំព័រ)</a></li>
           <li><a href="/profile" style="color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;">Profile (ប្រវត្តិរូប)</a></li>
           <li><a href="/admin" style="color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;">Admin Dashboard (ផ្ទាំងគ្រប់គ្រង)</a></li>

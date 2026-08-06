@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/frontend/index.html" },
+    { "source": "/", "destination": "/frontend/home.html" },
     { "source": "/home", "destination": "/frontend/home.html" },
     { "source": "/u/:username", "destination": "/frontend/index.html" },
     { "source": "/admin", "destination": "/frontend/admin.html" },

@@ -168,7 +168,7 @@ def init_mongodb():
         mongo_client.admin.command('ping')
         print("[✅ STORAGE] ភ្ជាប់ទៅកាន់ MongoDB Atlas Cloud Database ជោគជ័យ! ✓")
     except Exception as e:
-        print("[ℹ️ STORAGE] ដំណើរការលើ Local Storage Mode (users.json) — មុខងារទាំងអស់ដើរ ១០០% ជោគជ័យ! ✓")
+        print("[INFO STORAGE] ដំណើរការលើ Local Storage Mode (users.json) — មុខងារទាំងអស់ដើរ ១០០% ជោគជ័យ! ✓")
         mongo_client = None
         mongo_db = None
         users_collection = None
@@ -333,9 +333,12 @@ init_users_db()
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 @app.route("/")
-@app.route("/home")
 def home():
     return send_from_directory(FRONTEND_DIR, "home.html")
+
+@app.route("/home")
+def redirect_home():
+    return redirect("/", code=301)
 
 @app.route("/u/<username>")
 def user_page(username):
@@ -1170,7 +1173,7 @@ if __name__ == "__main__":
     print("================================================================")
     print("🌸 BIRTHDAY PLATFORM BACKEND V3.0 — ដំណើរការរលូន ១០០% (RUNNING)")
     print("================================================================")
-    print("🌐 ទំព័រដើម (Home Page)    : http://localhost:5000/home")
+    print("🌐 ទំព័រដើម (Home Page)    : http://localhost:5000")
     print("🎂 ទំព័រសកម្ម (Public Page) : http://localhost:5000/u/candy")
     print("🔑 ទំព័រចូលគណនី (Owner)  : http://localhost:5000/owner")
     print("👤 ទំព័រប្រវត្តិរូប (Profile) : http://localhost:5000/profile")
