@@ -1,360 +1,1319 @@
-  <!DOCTYPE html>
-  <html lang="en">
-  <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Admin — Birthday App 🌸</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Owner Dashboard — Birthday Scrapbook Creator</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>" />
+  <!-- Flaticon UIcons & FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300..700;1,300..700&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap"
+    rel="stylesheet" />
   <style>
-  :root{
-    --rose: hsl(343, 80%, 58%);
-    --rose2: hsl(343, 80%, 46%);
-    --rose-light: hsl(343, 80%, 90%);
-    --rose-mid: hsl(343, 80%, 75%);
-    --gold: hsl(39, 57%, 51%);
-    --gold-light: hsl(39, 57%, 85%);
-    --bg: hsl(343, 30%, 6%);
-    --bg2: hsl(343, 25%, 10%);
-    --bg3: hsl(343, 20%, 14%);
-    --card: hsl(343, 20%, 12%);
-    --card2: hsl(343, 18%, 15%);
-    --card3: hsl(343, 15%, 18%);
-    --border: rgba(232, 64, 106, 0.22);
-    --border2: rgba(232, 64, 106, 0.1);
-    --text: hsl(343, 40%, 95%);
-    --text2: hsl(343, 20%, 78%);
-    --text3: hsl(343, 12%, 55%);
-    --green: hsl(120, 50%, 55%);
-    --red: hsl(0, 75%, 58%);
-    --blue: hsl(207, 85%, 65%);
-    --orange: hsl(36, 95%, 55%);
-    --radius: 16px;
-    --radius-sm: 10px;
-    --shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
-    --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html,body{height:100%;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
-  ::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--bg2);}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
-
-  /* Hide only top logo header if requested */
-  .sidebar-logo {
-    display: none !important;
-  }
-
-  /* ── LOGIN SCREEN ── */
-  #loginScreen{
-    position:fixed;inset:0;z-index:999;
-    background:radial-gradient(ellipse at 50% 50%, hsl(343, 35%, 12%) 0%, var(--bg) 80%);
-    display:flex;align-items:center;justify-content:center;
-  }
-  .login-box{
-    background:var(--card);border:1px solid var(--border);border-radius:24px;
-    padding:48px 40px;width:min(380px,90vw);text-align:center;
-    box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 40px rgba(232,64,106,.06);
-  }
-  .login-ico{font-size:52px;margin-bottom:16px;display:block;animation:floatAnim 3s ease-in-out infinite;}
-  @keyframes floatAnim {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-  .login-title{font-family:'Dancing Script',cursive;font-size:36px;color:var(--rose-mid);margin-bottom:6px;font-weight:700;}
-  .login-sub{font-size:13px;color:var(--text3);margin-bottom:28px;font-weight:500;letter-spacing:.02em;}
-  .login-input{
-    width:100%;padding:13px 16px;border-radius:12px;
-    background:var(--bg2);border:1px solid var(--border);
-    color:var(--text);font-size:15px;font-family:'Inter',sans-serif;
-    outline:none;transition:var(--transition);margin-bottom:14px;letter-spacing:.08em;
-  }
-  .login-input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(232,64,106,.15);background:var(--card2);}
-  .login-btn{
-    width:100%;padding:13px;border-radius:12px;border:none;
-    background:linear-gradient(135deg,var(--rose),var(--rose2));
-    color:#fff;font-size:15px;font-weight:600;font-family:'Inter',sans-serif;
-    cursor:pointer;box-shadow:0 6px 20px rgba(232,64,106,.35);
-    transition:var(--transition);
-  }
-  .login-btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(232,64,106,.5);}
-  .login-err{color:var(--red);font-size:12px;margin-top:10px;min-height:16px;font-weight:500;}
-
-  /* ── LAYOUT ── */
-  #app{display:none;height:100vh;}
-  #app.show{display:flex;}
-  .sidebar{
-    width:240px;flex-shrink:0;background:var(--bg2);
-    border-right:1px solid var(--border2);
-    display:flex;flex-direction:column;padding:28px 0;
-    position:sticky;top:0;height:100vh;overflow-y:auto;
-  }
-  .sidebar-logo{padding:0 24px 28px;border-bottom:1px solid var(--border2);}
-  .sidebar-logo span{font-family:'Dancing Script',cursive;font-size:24px;color:var(--rose-mid);font-weight:700;}
-  .sidebar-logo small{display:block;font-size:10px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-top:4px;font-weight:600;}
-  .nav{flex:1;padding:20px 14px;}
-  .nav-item{
-    display:flex;align-items:center;gap:12px;padding:12px 14px;
-    border-radius:var(--radius-sm);cursor:pointer;margin-bottom:4px;
-    font-size:13px;font-weight:600;color:var(--text2);
-    transition:var(--transition);border:1px solid transparent;
-  }
-  .nav-item:hover{background:rgba(255,255,255,.03);color:var(--text);}
-  .nav-item.active{background:rgba(232,64,106,.1);color:var(--rose-mid);border-color:rgba(232,64,106,.2);}
-  .nav-item .ni{font-size:16px;width:20px;text-align:center;}
-  .nav-sep{height:1px;background:var(--border2);margin:14px 0;}
-  .sidebar-footer{padding:16px 20px;}
-  .logout-btn{
-    width:100%;padding:10px;border-radius:var(--radius-sm);border:1px solid var(--border);
-    background:transparent;color:var(--text3);font-size:12px;cursor:pointer;
-    transition:var(--transition);font-family:'Inter',sans-serif;font-weight:600;
-  }
-  .logout-btn:hover{background:rgba(244,67,54,.08);border-color:var(--red);color:var(--red);}
-
-  /* ── MAIN ── */
-  .main{flex:1;overflow-y:auto;padding:40px;}
-  .tab-panel{display:none;}
-  .tab-panel.active{display:block;}
-  .page-title{font-size:24px;font-weight:700;color:var(--text);margin-bottom:6px;}
-  .page-sub{font-size:13px;color:var(--text3);margin-bottom:32px;font-weight:500;}
-
-  /* ── CARDS ── */
-  .card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:28px;margin-bottom:24px;box-shadow: 0 8px 32px rgba(0,0,0,.15);}
-  .card-title{font-size:13px;font-weight:700;color:var(--text2);margin-bottom:20px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.1em;}
-  .card-title span{font-size:16px;}
-
-  /* ── STAT CARDS ── */
-  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px;}
-  .stat-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden;box-shadow: 0 6px 20px rgba(0,0,0,.15);transition:var(--transition);}
-  .stat-card:hover{transform:translateY(-2px);border-color:var(--border);}
-  .stat-card::before{content:'';position:absolute;inset:0;background:var(--sc-grad,linear-gradient(135deg,rgba(232,64,106,.06),transparent));pointer-events:none;}
-  .stat-val{font-size:36px;font-weight:700;color:var(--text);margin-bottom:4px;font-family:'Inter',sans-serif;}
-  .stat-lbl{font-size:12px;color:var(--text3);font-weight:600;letter-spacing:.02em;}
-  .stat-ico{position:absolute;top:20px;right:20px;font-size:24px;opacity:.3;}
-
-  /* ── FORM ELEMENTS ── */
-  .form-row{margin-bottom:20px;}
-  .form-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-soft);display:block;margin-bottom:8px;}
-  .form-input,.form-textarea,.form-select{
-    width:100%;padding:12px 16px;border-radius:var(--radius-sm);
-    background:var(--bg2);border:1px solid var(--border2);color:var(--text);
-    font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:var(--transition);
-  }
-  .form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(232,64,106,.1);background:var(--card2);}
-  .form-textarea{resize:vertical;min-height:100px;line-height:1.6;}
-  .form-select option{background:var(--bg2);color:var(--text);}
-  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-  @media(max-width:600px){.form-grid{grid-template-columns:1fr;}}
-
-  /* ── BUTTONS ── */
-  .btn{padding:10px 20px;border-radius:var(--radius-sm);border:none;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:var(--transition);display:inline-flex;align-items:center;justify-content:center;gap:8px;}
-  .btn-primary{background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;box-shadow:0 6px 18px rgba(232,64,106,.3);}
-  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(232,64,106,.45);}
-  .btn-ghost{background:var(--bg2);border:1px solid var(--border);color:var(--text2);}
-  .btn-ghost:hover{border-color:var(--rose);color:var(--rose-mid);background:var(--card);}
-  .btn-danger{background:rgba(244,67,54,.1);border:1px solid rgba(244,67,54,.25);color:var(--red);}
-  .btn-danger:hover{background:rgba(244,67,54,.2);}
-  .btn-success{background:rgba(76,175,80,.1);border:1px solid rgba(76,175,80,.25);color:var(--green);}
-  .btn-success:hover{background:rgba(76,175,80,.2);}
-  .btn-sm{padding:8px 14px;font-size:12px;border-radius:8px;}
-  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;}
-
-  /* ── IMAGE GRID ── */
-  .img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;}
-  .img-tile{
-    position:relative;border-radius:12px;overflow:hidden;
-    border:2px solid var(--border2);background:var(--bg2);
-    transition:var(--transition);cursor:pointer;
-    aspect-ratio:1;
-  }
-  .img-tile:hover{border-color:var(--rose);transform:scale(1.02);box-shadow:0 8px 24px rgba(0,0,0,.2);}
-  .img-tile img{width:100%;height:100%;object-fit:cover;display:block;}
-  .img-tile .img-idx{
-    position:absolute;top:8px;left:8px;
-    background:rgba(0,0,0,.75);color:#fff;font-size:10px;font-weight:700;
-    padding:3px 8px;border-radius:12px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
-    border: 1px solid rgba(255,255,255,.1);
-  }
-  .img-tile .img-actions{
-    position:absolute;inset:0;background:rgba(15,10,13,.8);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-    opacity:0;transition:var(--transition);
-  }
-  .img-tile:hover .img-actions{opacity:1;}
-  .img-tile .img-actions button{
-    padding:8px 12px;border-radius:8px;border:none;font-size:11px;font-weight:700;
-    cursor:pointer;font-family:'Inter',sans-serif;width:82%;transition:var(--transition);
-  }
-  .img-tile .img-actions button:hover{transform:scale(1.04);}
-  .img-tile .img-actions .ia-edit{background:var(--rose);color:#fff;box-shadow:0 4px 12px rgba(232,64,106,.35);}
-  .img-tile .img-actions .ia-del{background:rgba(244,67,54,.9);color:#fff;}
-
-  /* Upload zone */
-  .upload-zone{
-    border:2px dashed var(--border);border-radius:var(--radius);padding:44px 32px;
-    text-align:center;cursor:pointer;transition:var(--transition);background:var(--bg2);
-    margin-bottom:20px;
-  }
-  .upload-zone:hover,.upload-zone.drag{border-color:var(--rose);background:rgba(232,64,106,.03);box-shadow:0 0 20px rgba(232,64,106,.05);}
-  .upload-zone .uz-ico{font-size:40px;margin-bottom:12px;display:block;transition:transform .2s;}
-  .upload-zone:hover .uz-ico{transform:translateY(-4px);}
-  .upload-zone p{font-size:13px;color:var(--text3);font-weight:500;}
-  .upload-zone strong{color:var(--rose-mid);font-weight:600;}
-  #fileInput{display:none;}
-
-  /* URL add bar */
-  .url-bar{display:flex;gap:10px;}
-  .url-bar input{flex:1;}
-
-  /* ── WISH LIST ── */
-  .wish-row{
-    display:flex;align-items:flex-start;gap:14px;
-    padding:18px;border-radius:var(--radius-sm);
-    border:1px solid var(--border2);background:var(--bg2);margin-bottom:12px;
-    transition:var(--transition);
-  }
-  .wish-row:hover{border-color:var(--border);background:var(--card2);}
-  .wr-emoji{font-size:24px;flex-shrink:0;}
-  .wr-body{flex:1;}
-  .wr-name{font-size:13px;font-weight:700;color:var(--rose-mid);margin-bottom:2px;}
-  .wr-time{font-size:11px;color:var(--text3);margin-bottom:6px;font-weight:500;}
-  .wr-msg{font-size:13px;color:var(--text2);line-height:1.6;font-weight:500;}
-  .wr-del{flex-shrink:0;padding:8px 12px;border-radius:8px;border:none;background:rgba(244,67,54,.08);color:var(--red);cursor:pointer;font-size:12px;transition:var(--transition);font-weight:700;}
-  .wr-del:hover{background:rgba(244,67,54,.2);color:#fff;}
-
-  /* ── TOAST ── */
-  #toast{
-    position:fixed;bottom:28px;right:28px;z-index:9999;
-    padding:14px 22px;border-radius:12px;font-size:13px;font-weight:600;
-    box-shadow:var(--shadow);transform:translateY(80px);opacity:0;
-    transition:all .4s cubic-bezier(.16,1,.3,1);pointer-events:none;
-    max-width:340px;display:flex;align-items:center;gap:10px;
-  }
-  #toast.show{transform:translateY(0);opacity:1;}
-  #toast.ok{background:hsl(120, 30%, 12%);border:1px solid rgba(76,175,80,.35);color:hsl(120, 50%, 75%);}
-  #toast.err{background:hsl(0, 30%, 12%);border:1px solid rgba(244,67,54,.35);color:hsl(0, 75%, 75%);}
-  #toast.info{background:var(--card2);border:1px solid var(--border);color:var(--text2);}
-
-  /* ── MODAL (edit image) ── */
-  #editModal{
-    position:fixed;inset:0;z-index:999;background:rgba(5,3,4,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    display:none;align-items:center;justify-content:center;
-  }
-  #editModal.open{display:flex;}
-  .modal-box{
-    background:var(--card);border:1px solid var(--border);border-radius:24px;
-    padding:32px;width:min(460px,90vw);box-shadow:var(--shadow);
-    animation:modalSlide .35s cubic-bezier(.16,1,.3,1);
-  }
-  @keyframes modalSlide{
-    from{opacity:0;transform:translateY(24px) scale(.95);}
-    to{opacity:1;transform:none;}
-  }
-  .modal-title{font-size:18px;font-weight:700;color:var(--text);margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;}
-  .modal-close{background:none;border:none;color:var(--text3);font-size:22px;cursor:pointer;padding:4px 8px;border-radius:8px;transition:var(--transition);}
-  .modal-close:hover{background:var(--bg2);color:var(--text);}
-  .modal-preview{width:100%;height:180px;border-radius:12px;overflow:hidden;background:var(--bg2);margin-bottom:20px;border:1px solid var(--border2);}
-  .modal-preview img{width:100%;height:100%;object-fit:cover;}
-
-  /* ── TABS ── */
-  .sub-tabs{display:flex;gap:4px;margin-bottom:24px;background:var(--bg2);padding:4px;border-radius:10px;width:fit-content;border:1px solid var(--border2);}
-  .sub-tab{padding:8px 18px;border-radius:7px;font-size:13px;font-weight:600;color:var(--text3);cursor:pointer;transition:var(--transition);}
-  .sub-tab:hover{color:var(--text2);}
-  .sub-tab.active{background:var(--card);color:var(--text);box-shadow:0 4px 12px rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.03);}
-
-  /* spinner */
-  .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;}
-  @keyframes spin{to{transform:rotate(360deg)}}
-
-  /* badge */
-  .badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;}
-  .badge-rose{background:rgba(232,64,106,.15);color:var(--rose-mid);border:1px solid rgba(232,64,106,.2);}
-  .badge-green{background:rgba(76,175,80,.15);color:#a5d6a7;border:1px solid rgba(76,175,80,.25);}
-  .badge-gray{background:var(--bg2);color:var(--text3);border:1px solid var(--border2);}
-
-  /* ── PHONE MOBILE UI ── */
-  @media(max-width:768px){
-    #app{flex-direction:column-reverse;height:100vh;height:100dvh;}
-    .sidebar{
-      width:100%;height:64px;position:fixed;bottom:0;left:0;right:0;top:auto;
-      flex-direction:row;align-items:center;justify-content:space-around;
-      padding:0 6px;z-index:900;border-right:none;border-top:1px solid var(--border);
-      background:rgba(18, 10, 14, 0.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-      box-shadow:0 -4px 20px rgba(0,0,0,.5);
+    :root {
+      --rose: hsl(343, 80%, 58%);
+      --rose2: hsl(343, 80%, 46%);
+      --rose-light: hsl(343, 80%, 90%);
+      --rose-mid: hsl(343, 80%, 75%);
+      --gold: hsl(39, 57%, 51%);
+      --gold-light: hsl(39, 57%, 85%);
+      --bg: hsl(343, 30%, 6%);
+      --bg2: hsl(343, 25%, 10%);
+      --bg3: hsl(343, 20%, 14%);
+      --card: hsl(343, 20%, 12%);
+      --card2: hsl(343, 18%, 15%);
+      --card3: hsl(343, 15%, 18%);
+      --border: rgba(232, 64, 106, 0.22);
+      --border2: rgba(232, 64, 106, 0.1);
+      --text: hsl(343, 40%, 95%);
+      --text2: hsl(343, 20%, 78%);
+      --text3: hsl(343, 12%, 55%);
+      --green: hsl(120, 50%, 55%);
+      --red: hsl(0, 75%, 58%);
+      --blue: hsl(207, 85%, 65%);
+      --orange: hsl(36, 95%, 55%);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .sidebar-logo{display:none;}
-    .sidebar-footer{padding:0;}
-    .sidebar-footer .logout-btn{padding:8px 10px;font-size:11px;}
-    .sidebar-footer .logout-btn span{display:none;}
-    .nav{display:flex;flex:1;justify-content:space-around;padding:0;align-items:center;}
-    .nav-item{margin-bottom:0;padding:6px 8px;flex-direction:column;gap:2px;font-size:10px;border-radius:8px;}
-    .nav-item .ni{font-size:18px;width:auto;}
-    .nav-item span:last-child{display:block;font-size:10px;}
-    .nav-sep{display:none;}
-    .main{padding:20px 16px 84px 16px;}
-    .stats-grid{grid-template-columns:1fr 1fr;gap:12px;}
-    .stat-card{padding:16px;}
-    .stat-val{font-size:26px;}
-    .login-box{padding:36px 24px;width:min(340px,92vw);}
-    .btn-row{flex-direction:column;}
-  }
 
-  @media(max-width:480px){
-    .stats-grid{grid-template-columns:1fr;}
-    .page-title{font-size:20px;}
-    .page-sub{font-size:12px;margin-bottom:20px;}
-    .card{padding:18px;border-radius:14px;}
-    .nav-item span:last-child{font-size:9px;}
-  }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    /* Hide only top logo header if requested */
+    .sidebar-logo {
+      display: none !important;
+    }
+
+    /* ── LOGIN SCREEN ── */
+    #loginScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(ellipse at 50% 50%, hsl(343, 35%, 12%) 0%, var(--bg) 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px 40px;
+      width: min(380px, 90vw);
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 40px rgba(232, 64, 106, .06);
+    }
+
+    .login-ico {
+      font-size: 52px;
+      margin-bottom: 16px;
+      display: block;
+      animation: floatAnim 3s ease-in-out infinite;
+    }
+
+    @keyframes floatAnim {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .login-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 36px;
+      color: var(--rose-mid);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .login-sub {
+      font-size: 13px;
+      color: var(--text3);
+      margin-bottom: 28px;
+      font-weight: 500;
+      letter-spacing: .02em;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: var(--transition);
+      margin-bottom: 14px;
+      letter-spacing: .08em;
+    }
+
+    .login-input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(232, 64, 106, .15);
+      background: var(--card2);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--rose), var(--rose2));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(232, 64, 106, .35);
+      transition: var(--transition);
+    }
+
+    .login-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(232, 64, 106, .5);
+    }
+
+    .login-err {
+      color: var(--red);
+      font-size: 12px;
+      margin-top: 10px;
+      min-height: 16px;
+      font-weight: 500;
+    }
+
+    /* ── LAYOUT ── */
+    #app {
+      display: none;
+      height: 100vh;
+    }
+
+    #app.show {
+      display: flex;
+    }
+
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      background: var(--bg2);
+      border-right: 1px solid var(--border2);
+      display: flex;
+      flex-direction: column;
+      padding: 28px 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar-logo {
+      padding: 0 24px 28px;
+      border-bottom: 1px solid var(--border2);
+    }
+
+    .sidebar-logo span {
+      font-family: 'Dancing Script', cursive;
+      font-size: 24px;
+      color: var(--rose-mid);
+      font-weight: 700;
+    }
+
+    .sidebar-logo small {
+      display: block;
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .nav {
+      flex: 1;
+      padding: 20px 14px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      margin-bottom: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text2);
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, .03);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: rgba(232, 64, 106, .1);
+      color: var(--rose-mid);
+      border-color: rgba(232, 64, 106, .2);
+    }
+
+    .nav-item .ni {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .nav-sep {
+      height: 1px;
+      background: var(--border2);
+      margin: 14px 0;
+    }
+
+    .sidebar-footer {
+      padding: 16px 20px;
+    }
+
+    .logout-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text3);
+      font-size: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+    }
+
+    .logout-btn:hover {
+      background: rgba(244, 67, 54, .08);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* ── MAIN ── */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 40px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .page-sub {
+      font-size: 13px;
+      color: var(--text3);
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .15);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text2);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .card-title span {
+      font-size: 16px;
+    }
+
+    /* ── STAT CARDS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .15);
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--sc-grad, linear-gradient(135deg, rgba(232, 64, 106, .06), transparent));
+      pointer-events: none;
+    }
+
+    .stat-val {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--text3);
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+
+    .stat-ico {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 24px;
+      opacity: .3;
+    }
+
+    /* ── FORM ELEMENTS ── */
+    .form-row {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(232, 64, 106, .1);
+      background: var(--card2);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.6;
+    }
+
+    .form-select option {
+      background: var(--bg2);
+      color: var(--text);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media(max-width:600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), var(--rose2));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(232, 64, 106, .3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(232, 64, 106, .45);
+    }
+
+    .btn-ghost {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--text2);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--rose);
+      color: var(--rose-mid);
+      background: var(--card);
+    }
+
+    .btn-danger {
+      background: rgba(244, 67, 54, .1);
+      border: 1px solid rgba(244, 67, 54, .25);
+      color: var(--red);
+    }
+
+    .btn-danger:hover {
+      background: rgba(244, 67, 54, .2);
+    }
+
+    .btn-success {
+      background: rgba(76, 175, 80, .1);
+      border: 1px solid rgba(76, 175, 80, .25);
+      color: var(--green);
+    }
+
+    .btn-success:hover {
+      background: rgba(76, 175, 80, .2);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    /* ── IMAGE GRID ── */
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 14px;
+    }
+
+    .img-tile {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--border2);
+      background: var(--bg2);
+      transition: var(--transition);
+      cursor: pointer;
+      aspect-ratio: 1;
+    }
+
+    .img-tile:hover {
+      border-color: var(--rose);
+      transform: scale(1.02);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    }
+
+    .img-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-tile .img-idx {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(0, 0, 0, .75);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .img-tile .img-actions {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 10, 13, .8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .img-tile:hover .img-actions {
+      opacity: 1;
+    }
+
+    .img-tile .img-actions button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      width: 82%;
+      transition: var(--transition);
+    }
+
+    .img-tile .img-actions button:hover {
+      transform: scale(1.04);
+    }
+
+    .img-tile .img-actions .ia-edit {
+      background: var(--rose);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(232, 64, 106, .35);
+    }
+
+    .img-tile .img-actions .ia-del {
+      background: rgba(244, 67, 54, .9);
+      color: #fff;
+    }
+
+    /* Upload zone */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 44px 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--bg2);
+      margin-bottom: 20px;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.drag {
+      border-color: var(--rose);
+      background: rgba(232, 64, 106, .03);
+      box-shadow: 0 0 20px rgba(232, 64, 106, .05);
+    }
+
+    .upload-zone .uz-ico {
+      font-size: 40px;
+      margin-bottom: 12px;
+      display: block;
+      transition: transform .2s;
+    }
+
+    .upload-zone:hover .uz-ico {
+      transform: translateY(-4px);
+    }
+
+    .upload-zone p {
+      font-size: 13px;
+      color: var(--text3);
+      font-weight: 500;
+    }
+
+    .upload-zone strong {
+      color: var(--rose-mid);
+      font-weight: 600;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    /* URL add bar */
+    .url-bar {
+      display: flex;
+      gap: 10px;
+    }
+
+    .url-bar input {
+      flex: 1;
+    }
+
+    /* ── BIRTHDAY PAGE CARDS ── */
+    .bday-page-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .bday-page-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(232, 64, 106, 0.12);
+      border-color: rgba(232, 64, 106, 0.3);
+    }
+
+    .bday-page-card.active-card {
+      border: 2px solid var(--rose);
+      background: linear-gradient(145deg, rgba(232, 64, 106, 0.07), var(--card));
+      box-shadow: 0 8px 28px rgba(232, 64, 106, 0.15);
+    }
+
+    .active-editing-tag {
+      background: linear-gradient(135deg, #e8406a, #ff6b8b);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 12px rgba(232, 64, 106, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .theme-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 16px;
+      white-space: nowrap;
+    }
+
+    .bday-slug-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 3px 10px;
+      background: rgba(232, 64, 106, 0.08);
+      color: var(--rose-mid);
+      font-weight: 700;
+      font-size: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .bday-slug-pill:hover {
+      background: rgba(232, 64, 106, 0.16);
+      transform: scale(1.03);
+    }
+
+    .bday-stats-chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+      padding: 10px;
+      background: var(--bg2);
+      border-radius: 14px;
+      border: 1px solid var(--border2);
+    }
+
+    .stat-chip {
+      text-align: center;
+    }
+
+    .chip-num {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .chip-lbl {
+      display: block;
+      font-size: 10px;
+      color: var(--text3);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .bday-card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .card-act-btn {
+      flex: 1 1 auto;
+      font-size: 12px !important;
+      padding: 7px 12px !important;
+      border-radius: 12px !important;
+      justify-content: center;
+    }
+
+    /* ── WISH LIST ── */
+    .wish-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border2);
+      background: var(--bg2);
+      margin-bottom: 12px;
+      transition: var(--transition);
+    }
+
+    .wish-row:hover {
+      border-color: var(--border);
+      background: var(--card2);
+    }
+
+    .wr-emoji {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .wr-body {
+      flex: 1;
+    }
+
+    .wr-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--rose-mid);
+      margin-bottom: 2px;
+    }
+
+    .wr-time {
+      font-size: 11px;
+      color: var(--text3);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .wr-msg {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .wr-del {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(244, 67, 54, .08);
+      color: var(--red);
+      cursor: pointer;
+      font-size: 12px;
+      transition: var(--transition);
+      font-weight: 700;
+    }
+
+    .wr-del:hover {
+      background: rgba(244, 67, 54, .2);
+      color: #fff;
+    }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 9999;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all .4s cubic-bezier(.16, 1, .3, 1);
+      pointer-events: none;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    #toast.ok {
+      background: hsl(120, 30%, 12%);
+      border: 1px solid rgba(76, 175, 80, .35);
+      color: hsl(120, 50%, 75%);
+    }
+
+    #toast.err {
+      background: hsl(0, 30%, 12%);
+      border: 1px solid rgba(244, 67, 54, .35);
+      color: hsl(0, 75%, 75%);
+    }
+
+    #toast.info {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text2);
+    }
+
+    /* ── MODAL (edit image) ── */
+    #editModal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5, 3, 4, .8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #editModal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      width: min(460px, 90vw);
+      box-shadow: var(--shadow);
+      animation: modalSlide .35s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    @keyframes modalSlide {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text3);
+      font-size: 22px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--bg2);
+      color: var(--text);
+    }
+
+    .modal-preview {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg2);
+      margin-bottom: 20px;
+      border: 1px solid var(--border2);
+    }
+
+    .modal-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── TABS ── */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      background: var(--bg2);
+      padding: 6px;
+      border-radius: 14px;
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border2);
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .sub-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sub-tab {
+      flex: 1 0 auto;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text3);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .sub-tab:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .sub-tab.active {
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      color: var(--rose-mid);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+    }
+
+    /* spinner */
+    .spin {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, .3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .6s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    /* badge */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-rose {
+      background: rgba(232, 64, 106, .15);
+      color: var(--rose-mid);
+      border: 1px solid rgba(232, 64, 106, .2);
+    }
+
+    .badge-green {
+      background: rgba(76, 175, 80, .15);
+      color: #a5d6a7;
+      border: 1px solid rgba(76, 175, 80, .25);
+    }
+
+    .badge-gray {
+      background: var(--bg2);
+      color: var(--text3);
+      border: 1px solid var(--border2);
+    }
+
+    /* ── PHONE MOBILE UI ── */
+    @media(max-width:768px) {
+      #app {
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        display: none !important;
+      }
+
+      .main {
+        padding: 74px 16px 40px 16px !important;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .stat-card {
+        padding: 16px;
+      }
+
+      .stat-val {
+        font-size: 26px;
+      }
+
+      .login-box {
+        padding: 36px 24px;
+        width: min(340px, 92vw);
+      }
+
+      .btn-row {
+        flex-direction: column;
+      }
+    }
+
+    @media(max-width:480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-title {
+        font-size: 20px;
+      }
+
+      .page-sub {
+        font-size: 12px;
+        margin-bottom: 20px;
+      }
+
+      .card {
+        padding: 18px;
+        border-radius: 14px;
+      }
+    }
+
+    /* ── TOP MOBILE HEADER BAR FOR ADMIN (ALWAYS AT TOP) ── */
+    .admin-top-header {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: 56px;
+      background: rgba(18, 10, 14, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .admin-top-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px;
+      color: var(--rose-mid);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .admin-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-top-actions a {
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+
+    .admin-mobile-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(232, 64, 106, 0.12);
+      border: 1px solid rgba(232, 64, 106, 0.3);
+      color: var(--rose-mid);
+      font-size: 20px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .admin-mobile-menu-drawer {
+      display: none;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: rgba(18, 10, 14, 0.98);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .admin-mobile-menu-drawer.active {
+      display: flex;
+    }
+
+    .admin-mobile-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--card2);
+      border: 1px solid var(--border2);
+      cursor: pointer;
+    }
+
+    .admin-mobile-item:hover {
+      background: rgba(232, 64, 106, 0.15);
+      color: var(--rose-mid);
+    }
+
+    @media (max-width: 768px) {
+      .admin-top-header {
+        display: flex;
+      }
+    }
   </style>
-  </head>
-  <body>
+</head>
 
-  <!-- LOGIN -->
-  <div id="loginScreen">
-    <div class="login-box">
-      <span class="login-ico">🔐</span>
-      <div class="login-title">Admin Panel</div>
-      <div class="login-sub">Birthday Celebration Admin 🌸</div>
-      <input class="login-input" id="pwInput" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"/>
-      <button class="login-btn" onclick="doLogin()">Login →</button>
-      <div class="login-err" id="loginErr"></div>
-    </div>
-  </div>
+<body>
 
   <!-- MAIN APP -->
-  <div id="app">
+  <div id="app" class="show">
+
+    <!-- TOP MOBILE HEADER BAR WITH ☰ TOGGLE -->
+    <header class="admin-top-header">
+      <a href="/" class="admin-top-logo">🌸 ផ្ទាំងគ្រប់គ្រង</a>
+      <div class="admin-top-actions">
+        <a href="/profile" class="btn btn-ghost btn-sm"
+          style="font-size:12px;padding:6px 12px;border-radius:20px;color:var(--rose-mid);">👑 គណនីម្ចាស់ (Owner Profile)</a>
+        <button class="admin-mobile-toggle" id="adminMenuBtn" onclick="toggleAdminMobileMenu()"
+          aria-label="Toggle Menu">☰</button>
+      </div>
+    </header>
+
+    <!-- MOBILE MENU DRAWER -->
+    <div class="admin-mobile-menu-drawer" id="adminMobileDrawer">
+      <div class="admin-mobile-item" onclick="goTabMobile('dashboard')"><span>📊</span><span>ផ្ទាំងព័ត៌មាន</span></div>
+      <div class="admin-mobile-item" onclick="goTabMobile('pages')"><span>🎂</span><span>ទំព័ររបស់ខ្ញុំ</span></div>
+      <div class="admin-mobile-item" onclick="goTabMobile('images')"><span>🖼️</span><span>រូបភាព</span></div>
+      <div class="admin-mobile-item" onclick="goTabMobile('content')"><span>✏️</span><span>ខ្លឹមសារ និងស្ទីល</span>
+      </div>
+      <div class="admin-mobile-item" onclick="goTabMobile('slots')"><span>🎞️</span><span>ការរៀបចំរូប</span></div>
+      <div class="admin-mobile-item" onclick="goTabMobile('wishes')"><span>💌</span><span>ពាក្យជូនពរ</span></div>
+      <div class="admin-mobile-item" onclick="goTabMobile('settings')"><span>⚙️</span><span>ការកំណត់</span></div>
+      <a href="/profile" class="admin-mobile-item"
+        style="color:var(--rose-mid);"><span>👑</span><span>គណនីម្ចាស់ (Owner Profile)</span></a>
+      <a href="/" class="admin-mobile-item"><span>🌸</span><span>ទំព័រដើម</span></a>
+      <div class="admin-mobile-item" onclick="doLogout()" style="color:var(--red);"><span>↩</span><span>ចាកចេញ</span>
+      </div>
+    </div>
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="sidebar-logo">
-        <span>🌸 Admin</span>
-        <small>Birthday App v2.0</small>
+        <span>👑 ផ្ទាំងគ្រប់គ្រងម្ចាស់</span>
+        <small>Birthday Platform v3.0</small>
       </div>
       <nav class="nav">
         <div class="nav-item active" onclick="goTab('dashboard')" id="nav-dashboard">
-          <span class="ni">📊</span><span>Dashboard</span>
+          <span class="ni">📊</span><span>ផ្ទាំងព័ត៌មាន</span>
+        </div>
+        <div class="nav-item" onclick="goTab('pages')" id="nav-pages">
+          <span class="ni">🎂</span><span>ទំព័ររបស់ខ្ញុំ (Pages)</span>
         </div>
         <div class="nav-item" onclick="goTab('images')" id="nav-images">
-          <span class="ni">🖼️</span><span>Images</span>
+          <span class="ni">🖼️</span><span>រូបភាព</span>
         </div>
         <div class="nav-item" onclick="goTab('content')" id="nav-content">
-          <span class="ni">✏️</span><span>Content</span>
+          <span class="ni">✏️</span><span>ខ្លឹមសារ និងស្ទីល</span>
         </div>
         <div class="nav-item" onclick="goTab('slots')" id="nav-slots">
-          <span class="ni">🎞️</span><span>Slots</span>
+          <span class="ni">🎞️</span><span>ការរៀបចំរូប</span>
         </div>
         <div class="nav-sep"></div>
         <div class="nav-item" onclick="goTab('wishes')" id="nav-wishes">
-          <span class="ni">💌</span><span>Wishes</span>
+          <span class="ni">💌</span><span>ពាក្យជូនពរ</span>
         </div>
         <div class="nav-item" onclick="goTab('settings')" id="nav-settings">
-          <span class="ni">⚙️</span><span>Settings</span>
+          <span class="ni">⚙️</span><span>ការកំណត់</span>
         </div>
-        <div class="nav-sep"></div>
-        <div class="nav-item" onclick="window.open('/')">
-          <span class="ni">👁️</span><span>View Page</span>
+        <a href="/profile" class="nav-item" style="text-decoration:none;color:var(--text2);">
+          <span class="ni">👑</span><span>គណនីម្ចាស់ (Owner Hub)</span>
+        </a>
+        <div class="nav-item" onclick="viewMyPage()">
+          <span class="ni">👁️</span><span>មើលទំព័រសកម្ម (Live Page)</span>
         </div>
       </nav>
       <div class="sidebar-footer">
-        <button class="logout-btn" onclick="doLogout()"><span>↩ Logout</span></button>
+        <button class="logout-btn" onclick="doLogout()"><span>↩ ចាកចេញ</span></button>
       </div>
     </aside>
 
@@ -363,27 +1322,54 @@
 
       <!-- ── DASHBOARD ── -->
       <div class="tab-panel active" id="tab-dashboard">
-        <div class="page-title">Dashboard</div>
-        <div class="page-sub">Overview of your birthday page</div>
+        <div
+          style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div class="page-title" style="display:flex;align-items:center;gap:8px;"><span>👑</span> ផ្ទាំងព័ត៌មានម្ចាស់
+            </div>
+            <div class="page-sub" id="ownerWelcomeSub">សូមស្វាគមន៍! គ្រប់គ្រងទំព័រថ្ងៃកំណើត និងតំណភ្ជាប់ចែករំលែករបស់អ្នក
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="viewMyPage()">👁️ មើលទំព័ររបស់ខ្ញុំ</button>
+            <button class="btn btn-primary btn-sm" onclick="copyMyShareUrl()">📋 ចម្លងតំណភ្ជាប់</button>
+          </div>
+        </div>
+
+        <!-- Personal Share Link Card -->
+        <div class="card"
+          style="background:linear-gradient(135deg,rgba(232,64,106,.08),rgba(201,150,58,.08));border:1.5px solid var(--rose-light);margin-bottom:20px;">
+          <div class="card-title" style="color:var(--rose);"><span>✨</span> តំណភ្ជាប់ចែករំលែករបស់អ្នក</div>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:12px;">
+            ចែករំលែកតំណភ្ជាប់នេះទៅកាន់មិត្តភក្តិដើម្បីឲ្យពួកគាត់ចូលមើល និងផ្ញើសារជូនពរ:</p>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <div id="myShareUrl"
+              style="padding:10px 14px;background:#fff;border:1px solid var(--border);border-radius:8px;font-family:monospace;font-weight:600;font-size:13px;color:var(--rose-dark);flex:1;min-width:200px;">
+              កំពុងផ្ទុក…</div>
+            <button class="btn btn-primary btn-sm" onclick="copyMyShareUrl()">📋 ចម្លងតំណភ្ជាប់</button>
+            <button class="btn btn-ghost btn-sm" onclick="viewMyPage()">👁️ បើកទំព័ររបស់ខ្ញុំ</button>
+          </div>
+        </div>
+
         <div class="stats-grid" id="statsGrid">
           <div class="stat-card" style="--sc-grad:linear-gradient(135deg,rgba(232,64,106,.1),transparent)">
             <div class="stat-val" id="st-images">—</div>
-            <div class="stat-lbl">Total Images</div>
+            <div class="stat-lbl">រូបភាពសរុប</div>
             <div class="stat-ico">🖼️</div>
           </div>
           <div class="stat-card" style="--sc-grad:linear-gradient(135deg,rgba(201,150,58,.1),transparent)">
             <div class="stat-val" id="st-wishes">—</div>
-            <div class="stat-lbl">Birthday Wishes</div>
+            <div class="stat-lbl">សារជូនពរថ្ងៃកំណើត</div>
             <div class="stat-ico">💌</div>
           </div>
           <div class="stat-card" style="--sc-grad:linear-gradient(135deg,rgba(100,181,246,.1),transparent)">
             <div class="stat-val" id="st-reactions">—</div>
-            <div class="stat-lbl">Total Reactions</div>
+            <div class="stat-lbl">ការប្រតិកម្មសរុប</div>
             <div class="stat-ico">💗</div>
           </div>
           <div class="stat-card" style="--sc-grad:linear-gradient(135deg,rgba(76,175,80,.1),transparent)">
             <div class="stat-val" id="st-days">—</div>
-            <div class="stat-lbl">Days Until Birthday</div>
+            <div class="stat-lbl">ថ្ងៃនៅសល់ដល់ថ្ងៃកំណើត</div>
             <div class="stat-ico">🎂</div>
           </div>
         </div>
@@ -396,11 +1382,50 @@
         <div class="card">
           <div class="card-title"><span>⚡</span> Quick Actions</div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="goTab('images')">🖼️ Manage Images</button>
+            <button class="btn btn-primary" onclick="goTab('pages')">🎂 My Pages (ច្រើននាក់)</button>
+            <button class="btn btn-ghost" onclick="goTab('images')">🖼️ Manage Images</button>
             <button class="btn btn-ghost" onclick="goTab('wishes')">💌 View Wishes</button>
-            <button class="btn btn-ghost" onclick="goTab('settings')">📱 View QR Code</button>
-            <button class="btn btn-ghost" onclick="window.open('/')">👁️ Preview Page</button>
+            <button class="btn btn-ghost" onclick="goTab('settings')">📱 Account Settings</button>
+            <button class="btn btn-ghost" onclick="viewMyPage()">👁️ View Active Page</button>
             <button class="btn btn-ghost" onclick="loadStats()">🔄 Refresh Stats</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MY PAGES (sent user ច្រើននាក់) ── -->
+      <div class="tab-panel" id="tab-pages">
+        <div class="page-title" style="display:flex;align-items:center;gap:8px;"><span>🎂</span> My Birthday Pages
+          (ច្រើននាក់)</div>
+        <div class="page-sub">Create &amp; manage custom birthday pages for multiple friends &amp; family members!</div>
+
+        <div class="card"
+          style="background:linear-gradient(135deg,rgba(232,64,106,.12),rgba(201,150,58,.12));border:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div
+                style="font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.08em;">
+                Logged In Account</div>
+              <div style="font-size:18px;font-weight:700;color:var(--text);" id="userAccountEmail">user@gmail.com</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openCreatePageModal()">➕ Create New Page for a
+              Friend</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div
+            style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+            <div class="card-title" style="margin-bottom:0;"><span>🎉</span> All Created Birthday Pages</div>
+            <div style="position:relative;width:min(320px,100%);">
+              <input class="form-input" id="pageSearchInput" type="text" placeholder="🔍 Search birthday pages..."
+                oninput="filterUserPages(this.value)" style="padding-left:36px;border-radius:20px;font-size:13px;" />
+              <span
+                style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:0.6;">🔍</span>
+            </div>
+          </div>
+          <div id="pagesListContainer"
+            style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;">
+            <!-- Pages rendered dynamically via JS -->
           </div>
         </div>
       </div>
@@ -414,20 +1439,21 @@
         <div class="card">
           <div class="card-title"><span>⬆️</span> Upload New Image</div>
           <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()"
-              ondragover="event.preventDefault();this.classList.add('drag')"
-              ondragleave="this.classList.remove('drag')"
-              ondrop="handleDrop(event)">
+            ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')"
+            ondrop="handleDrop(event)">
             <span class="uz-ico">📁</span>
             <p><strong>Click to upload</strong> or drag &amp; drop here</p>
             <p style="margin-top:4px;font-size:11px;">JPG, PNG, GIF, WEBP — max 10MB</p>
           </div>
-          <input type="file" id="fileInput" accept="image/*" onchange="handleFileSelect(event)"/>
+          <input type="file" id="fileInput" accept="image/*" onchange="handleFileSelect(event)" />
           <div id="uploadPreview" style="display:none;margin-bottom:16px;">
-            <img id="uploadPreviewImg" style="height:120px;border-radius:8px;object-fit:cover;border:1px solid var(--border);"/>
+            <img id="uploadPreviewImg"
+              style="height:120px;border-radius:8px;object-fit:cover;border:1px solid var(--border);" />
             <p id="uploadPreviewName" style="font-size:12px;color:var(--text3);margin-top:6px;"></p>
           </div>
           <div style="display:flex;gap:10px;align-items:center;">
-            <button class="btn btn-primary" id="uploadBtn" onclick="doUploadAndAdd()" disabled>⬆️ Upload & Add to Page</button>
+            <button class="btn btn-primary" id="uploadBtn" onclick="doUploadAndAdd()" disabled>⬆️ Upload & Add to
+              Page</button>
             <span id="uploadStatus" style="font-size:12px;color:var(--text3);"></span>
           </div>
         </div>
@@ -436,7 +1462,8 @@
         <div class="card">
           <div class="card-title"><span>🔗</span> Add Image by URL</div>
           <div class="url-bar">
-            <input class="form-input" id="urlInput" type="url" placeholder="https://example.com/photo.jpg" onkeydown="if(event.key==='Enter')addByUrl()"/>
+            <input class="form-input" id="urlInput" type="url" placeholder="https://example.com/photo.jpg"
+              onkeydown="if(event.key==='Enter')addByUrl()" />
             <button class="btn btn-primary" onclick="addByUrl()">Add URL</button>
           </div>
         </div>
@@ -447,34 +1474,77 @@
             <span>🗂️</span> All Images
             <span id="imgCount" class="badge badge-rose" style="margin-left:auto;">0 images</span>
           </div>
-          <p style="font-size:12px;color:var(--text3);margin-bottom:16px;">Hover an image to edit or delete. The index number (top-left) maps to which scenes use that photo.</p>
+          <p style="font-size:12px;color:var(--text3);margin-bottom:16px;">Hover an image to edit or delete. The index
+            number (top-left) maps to which scenes use that photo.</p>
           <div class="img-grid" id="imageGrid"></div>
         </div>
       </div>
 
       <!-- ── CONTENT ── -->
       <div class="tab-panel" id="tab-content">
-        <div class="page-title">Content Editor</div>
-        <div class="page-sub">Update name, messages, and text on the birthday page</div>
+        <div
+          style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div class="page-title" style="display:flex;align-items:center;gap:8px;"><span>✏️</span> Content Editor
+            </div>
+            <div class="page-sub">Update name, messages, and text on the active birthday page</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="openCreatePageModal()">➕ Create New Birthday Page</button>
+            <button class="btn btn-ghost btn-sm" onclick="goTab('pages')">🎂 My Pages (ច្រើននាក់)</button>
+          </div>
+        </div>
+
+        <!-- Active Page Banner in Content Editor -->
+        <div class="card"
+          style="background:linear-gradient(135deg,rgba(232,64,106,.1),rgba(201,150,58,.1));border:1px solid var(--border);margin-bottom:20px;padding:18px 24px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:24px;">🎨</span>
+              <div>
+                <div
+                  style="font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.08em;">
+                  Currently Editing Page</div>
+                <div style="font-size:17px;font-weight:700;color:var(--rose-mid);" id="contentEditorActiveSlug">/u/candy
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn btn-ghost btn-sm" onclick="viewMyPage()">👁️ Preview Active Page</button>
+            </div>
+          </div>
+        </div>
 
         <div class="card">
           <div class="card-title"><span>👤</span> Basic Info</div>
           <div class="form-grid">
             <div class="form-row">
               <label class="form-label">Birthday Person's Name</label>
-              <input class="form-input" id="cf-name" type="text" placeholder="Birthday Person Name"/>
+              <input class="form-input" id="cf-name" type="text" placeholder="Birthday Person Name" />
             </div>
             <div class="form-row">
               <label class="form-label">Birthday Date</label>
-              <input class="form-input" id="cf-date" type="text" placeholder="30 April"/>
+              <input class="form-input" id="cf-date" type="text" placeholder="30 April" />
             </div>
             <div class="form-row">
               <label class="form-label">Birth Year</label>
-              <input class="form-input" id="cf-year" type="number" placeholder="2003"/>
+              <input class="form-input" id="cf-year" type="number" placeholder="2003" />
             </div>
             <div class="form-row">
               <label class="form-label">Tagline</label>
-              <input class="form-input" id="cf-tagline" type="text" placeholder="Every moment…"/>
+              <input class="form-input" id="cf-tagline" type="text" placeholder="Every moment…" />
+            </div>
+            <div class="form-row">
+              <label class="form-label">🎨 Celebration Style & Theme</label>
+              <select class="form-input" id="cf-theme">
+                <option value="rose">🌸 Style 1: Romantic Rose & Sakura</option>
+                <option value="vintage">👑 Style 2: Elegant Vintage & Gold</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label class="form-label">🎵 Background Music URL (MP3 Audio link)</label>
+              <input class="form-input" id="cf-music" type="text"
+                placeholder="e.g. https://example.com/happy-birthday.mp3" />
             </div>
           </div>
         </div>
@@ -504,87 +1574,55 @@
         <div class="page-sub">Configure images and text for polTrack, sb-scene, t-photol, t-photor, and gallery</div>
 
         <div class="sub-tabs">
-          <div class="sub-tab active" onclick="switchSlotTab('polaroids',this)">polTrack (Polaroids S5)</div>
-          <div class="sub-tab" onclick="switchSlotTab('scrapbook',this)">sb-scene (Scrapbook S0)</div>
-          <div class="sub-tab" onclick="switchSlotTab('title',this)">t-photol / t-photor (Title S1)</div>
-          <div class="sub-tab" onclick="switchSlotTab('scene',this)">Indo Strip &amp; Finale (S2, S3, S7)</div>
-          <div class="sub-tab" onclick="switchSlotTab('gallery',this)">Gallery (S4)</div>
+          <div class="sub-tab active" onclick="switchSlotTab('polaroids',this)">🎞️ polTrack (S5)</div>
+          <div class="sub-tab" onclick="switchSlotTab('scrapbook',this)">🖼️ sb-scene (S0)</div>
+          <div class="sub-tab" onclick="switchSlotTab('title',this)">✨ Title (S1)</div>
+          <div class="sub-tab" onclick="switchSlotTab('scene',this)">💌 Letter &amp; Finale (S2,S3,S7)</div>
+          <div class="sub-tab" onclick="switchSlotTab('gallery',this)">🖼️ Gallery (S4)</div>
         </div>
 
         <!-- polTrack -->
         <div id="slotTab-polaroids">
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-              <div class="card-title" style="margin-bottom:0;"><span>🎞️</span> polTrack — 8 Carousel Polaroid Cards</div>
-              <div>
-                <button class="btn btn-primary btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload New Image</button>
-                <input type="file" accept="image/*" style="display:none" onchange="uploadNewImageForSection(this, 'polaroids')"/>
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div class="card-title" style="margin-bottom:0;"><span>🎞️</span> polTrack — Carousel Polaroid Cards</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="addNewPolaroidSlot()">➕ បន្ថែម Card Slot</button>
+                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload
+                  រូបភាពថ្មី</button>
+                <input type="file" accept="image/*" style="display:none"
+                  onchange="uploadNewImageForSection(this, 'polaroids')" />
               </div>
             </div>
             <div id="polaroidSlots"></div>
-            <button class="btn btn-primary" onclick="savePolaroids()" style="margin-top:8px;">💾 Save polTrack Polaroids</button>
+            <button class="btn btn-primary" onclick="savePolaroids()" style="margin-top:8px;">💾 Save polTrack
+              Polaroids</button>
           </div>
         </div>
 
         <!-- sb-scene -->
         <div id="slotTab-scrapbook" style="display:none;">
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-              <div class="card-title" style="margin-bottom:0;"><span>🖼️</span> sb-scene — Scrapbook Photos & Paper Strip Text</div>
-              <div>
-                <button class="btn btn-primary btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload New Image</button>
-                <input type="file" accept="image/*" style="display:none" onchange="uploadNewImageForSection(this, 'scrapbook')"/>
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div class="card-title" style="margin-bottom:0;"><span>🖼️</span> sb-scene — Scrapbook Photos &amp; Paper
+                Strip Text</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="addNewScrapbookSlot()">➕ បន្ថែម Scrapbook Photo
+                  Slot</button>
+                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload
+                  រូបភាពថ្មី</button>
+                <input type="file" accept="image/*" style="display:none"
+                  onchange="uploadNewImageForSection(this, 'scrapbook')" />
               </div>
             </div>
             <div class="form-row">
               <label class="form-label">sb-paper-strip-text (Paper Strip Text)</label>
-              <input type="text" class="form-input" id="sb-strip-text" placeholder="Happy Birthday"/>
+              <input type="text" class="form-input" id="sb-strip-text" placeholder="Happy Birthday" />
             </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:16px;">
-              <div style="padding:10px;background:var(--bg2);border-radius:8px;border:1px solid var(--border2);display:flex;align-items:center;gap:10px;">
-                <img src="" style="width:50px;height:50px;object-fit:cover;border-radius:6px;" id="sbslot-prev-0"/>
-                <div>
-                  <div style="font-size:11px;color:var(--text3);">Polaroid 1 (Name ♡)</div>
-                  <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
-                    <input type="number" min="0" value="0" class="form-input" style="width:65px;padding:4px 8px;" id="sb-p0" oninput="previewSlot('sb',0,this.value)"/>
-                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
-                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'sb-p0', 'sbslot-prev-0')"/>
-                  </div>
-                </div>
-              </div>
-              <div style="padding:10px;background:var(--bg2);border-radius:8px;border:1px solid var(--border2);display:flex;align-items:center;gap:10px;">
-                <img src="" style="width:50px;height:50px;object-fit:cover;border-radius:6px;" id="sbslot-prev-1"/>
-                <div>
-                  <div style="font-size:11px;color:var(--text3);">Polaroid 2 (Happy Birthday 🎂)</div>
-                  <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
-                    <input type="number" min="0" value="1" class="form-input" style="width:65px;padding:4px 8px;" id="sb-p1" oninput="previewSlot('sb',1,this.value)"/>
-                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
-                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'sb-p1', 'sbslot-prev-1')"/>
-                  </div>
-                </div>
-              </div>
-              <div style="padding:10px;background:var(--bg2);border-radius:8px;border:1px solid var(--border2);display:flex;align-items:center;gap:10px;">
-                <img src="" style="width:50px;height:50px;object-fit:cover;border-radius:6px;" id="sbslot-prev-2"/>
-                <div>
-                  <div style="font-size:11px;color:var(--text3);">Polaroid 3 (Date ✨)</div>
-                  <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
-                    <input type="number" min="0" value="2" class="form-input" style="width:65px;padding:4px 8px;" id="sb-p2" oninput="previewSlot('sb',2,this.value)"/>
-                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
-                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'sb-p2', 'sbslot-prev-2')"/>
-                  </div>
-                </div>
-              </div>
-              <div style="padding:10px;background:var(--bg2);border-radius:8px;border:1px solid var(--border2);display:flex;align-items:center;gap:10px;">
-                <img src="" style="width:50px;height:50px;object-fit:cover;border-radius:6px;" id="sbslot-prev-3"/>
-                <div>
-                  <div style="font-size:11px;color:var(--text3);">Polaroid 4 (Forever ♡)</div>
-                  <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
-                    <input type="number" min="0" value="3" class="form-input" style="width:65px;padding:4px 8px;" id="sb-p3" oninput="previewSlot('sb',3,this.value)"/>
-                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
-                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'sb-p3', 'sbslot-prev-3')"/>
-                  </div>
-                </div>
-              </div>
+            <div id="scrapbookSlotsContainer"
+              style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px;">
             </div>
             <button class="btn btn-primary" onclick="saveScrapbook()">💾 Save sb-scene Config</button>
           </div>
@@ -593,38 +1631,20 @@
         <!-- t-photol / t-photor -->
         <div id="slotTab-title" style="display:none;">
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-              <div class="card-title" style="margin-bottom:0;"><span>✨</span> Title Screen Background Photos (t-photol & t-photor)</div>
-              <div>
-                <button class="btn btn-primary btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload New Image</button>
-                <input type="file" accept="image/*" style="display:none" onchange="uploadNewImageForSection(this, 'title')"/>
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div class="card-title" style="margin-bottom:0;"><span>✨</span> Title Screen Background Photos (t-photol
+                &amp; t-photor)</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="addNewTitleSlot()">➕ បន្ថែម Title Photo Slot</button>
+                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload
+                  រូបភាពថ្មី</button>
+                <input type="file" accept="image/*" style="display:none"
+                  onchange="uploadNewImageForSection(this, 'title')" />
               </div>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
-              <div style="padding:12px;background:var(--bg2);border-radius:10px;border:1px solid var(--border2);display:flex;align-items:center;gap:12px;">
-                <img src="" style="width:60px;height:70px;object-fit:cover;border-radius:6px;" id="tlslot-prev-0"/>
-                <div>
-                  <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;">t-photol (Left Photo)</div>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <label style="font-size:11px;color:var(--text3);">Image #</label>
-                    <input type="number" min="0" value="0" class="form-input" style="width:65px;padding:4px 8px;" id="t-photo-l" oninput="previewSlot('tl',0,this.value)"/>
-                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
-                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 't-photo-l', 'tlslot-prev-0')"/>
-                  </div>
-                </div>
-              </div>
-              <div style="padding:12px;background:var(--bg2);border-radius:10px;border:1px solid var(--border2);display:flex;align-items:center;gap:12px;">
-                <img src="" style="width:60px;height:70px;object-fit:cover;border-radius:6px;" id="trslot-prev-0"/>
-                <div>
-                  <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;">t-photor (Right Photo)</div>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <label style="font-size:11px;color:var(--text3);">Image #</label>
-                    <input type="number" min="0" value="2" class="form-input" style="width:65px;padding:4px 8px;" id="t-photo-r" oninput="previewSlot('tr',0,this.value)"/>
-                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
-                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 't-photo-r', 'trslot-prev-0')"/>
-                  </div>
-                </div>
-              </div>
+            <div id="titleSlotsContainer"
+              style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:16px;">
             </div>
             <button class="btn btn-primary" onclick="saveTitlePhotos()">💾 Save Title Photos</button>
           </div>
@@ -633,50 +1653,20 @@
         <!-- indo-strip & fin-photo-bg & letter -->
         <div id="slotTab-scene" style="display:none;">
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-              <div class="card-title" style="margin-bottom:0;"><span>💌</span> Scene Letter &amp; Finale Photos (indo-strip, fin-photo-bg, img-s2)</div>
-              <div>
-                <button class="btn btn-primary btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload New Image</button>
-                <input type="file" accept="image/*" style="display:none" onchange="uploadNewImageForSection(this, 'scene')"/>
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div class="card-title" style="margin-bottom:0;"><span>💌</span> Scene Letter &amp; Finale Photos
+                (indo-strip, fin-photo-bg, img-s2)</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="addNewSceneSlot()">➕ បន្ថែម Scene Photo Slot</button>
+                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload
+                  រូបភាពថ្មី</button>
+                <input type="file" accept="image/*" style="display:none"
+                  onchange="uploadNewImageForSection(this, 'scene')" />
               </div>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:16px;">
-              <div style="padding:12px;background:var(--bg2);border-radius:10px;border:1px solid var(--border2);display:flex;align-items:center;gap:12px;">
-                <img src="" style="width:60px;height:70px;object-fit:cover;border-radius:6px;" id="s2slot-prev-0"/>
-                <div>
-                  <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;">img-s2 (English Letter S2)</div>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <label style="font-size:11px;color:var(--text3);">Image #</label>
-                    <input type="number" min="0" value="3" class="form-input" style="width:65px;padding:4px 8px;" id="scene-photo-s2" oninput="previewSlot('s2',0,this.value)"/>
-                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
-                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'scene-photo-s2', 's2slot-prev-0')"/>
-                  </div>
-                </div>
-              </div>
-              <div style="padding:12px;background:var(--bg2);border-radius:10px;border:1px solid var(--border2);display:flex;align-items:center;gap:12px;">
-                <img src="" style="width:60px;height:70px;object-fit:cover;border-radius:6px;" id="s3slot-prev-0"/>
-                <div>
-                  <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;">indo-strip / img-s3 (Indo Letter S3)</div>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <label style="font-size:11px;color:var(--text3);">Image #</label>
-                    <input type="number" min="0" value="4" class="form-input" style="width:65px;padding:4px 8px;" id="scene-photo-s3" oninput="previewSlot('s3',0,this.value)"/>
-                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
-                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'scene-photo-s3', 's3slot-prev-0')"/>
-                  </div>
-                </div>
-              </div>
-              <div style="padding:12px;background:var(--bg2);border-radius:10px;border:1px solid var(--border2);display:flex;align-items:center;gap:12px;">
-                <img src="" style="width:60px;height:70px;object-fit:cover;border-radius:6px;" id="s7slot-prev-0"/>
-                <div>
-                  <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;">fin-photo-bg / img-s7 (Finale S7)</div>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <label style="font-size:11px;color:var(--text3);">Image #</label>
-                    <input type="number" min="0" value="8" class="form-input" style="width:65px;padding:4px 8px;" id="scene-photo-s7" oninput="previewSlot('s7',0,this.value)"/>
-                    <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
-                    <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'scene-photo-s7', 's7slot-prev-0')"/>
-                  </div>
-                </div>
-              </div>
+            <div id="sceneSlotsContainer"
+              style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:16px;">
             </div>
             <button class="btn btn-primary" onclick="saveScenePhotos()">💾 Save Indo Strip &amp; Finale Photos</button>
           </div>
@@ -685,11 +1675,16 @@
         <!-- Gallery -->
         <div id="slotTab-gallery" style="display:none;">
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-              <div class="card-title" style="margin-bottom:0;"><span>🖼️</span> Gallery Slots — 5 images shown in grid layout</div>
-              <div>
-                <button class="btn btn-primary btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload New Image</button>
-                <input type="file" accept="image/*" style="display:none" onchange="uploadNewImageForSection(this, 'gallery')"/>
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div class="card-title" style="margin-bottom:0;"><span>🖼️</span> Gallery Slots — Images shown in grid
+                layout</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="addNewGallerySlot()">➕ បន្ថែម Gallery Slot</button>
+                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload
+                  រូបភាពថ្មី</button>
+                <input type="file" accept="image/*" style="display:none"
+                  onchange="uploadNewImageForSection(this, 'gallery')" />
               </div>
             </div>
             <div id="gallerySlots"></div>
@@ -706,7 +1701,9 @@
           <span id="wishCount" class="badge badge-rose">0 wishes</span>
           <button class="btn btn-danger btn-sm" onclick="clearAllWishes()">🗑️ Clear All</button>
         </div>
-        <div id="wishesList"><p style="color:var(--text3);font-size:13px;">Loading…</p></div>
+        <div id="wishesList">
+          <p style="color:var(--text3);font-size:13px;">Loading…</p>
+        </div>
       </div>
 
       <!-- ── SETTINGS ── -->
@@ -717,17 +1714,18 @@
           <div class="card-title"><span>🔑</span> Change Password</div>
           <div class="form-row">
             <label class="form-label">Current Password</label>
-            <input class="form-input" id="pw-old" type="password"/>
+            <input class="form-input" id="pw-old" type="password" />
           </div>
           <div class="form-row">
             <label class="form-label">New Password (min 6 chars)</label>
-            <input class="form-input" id="pw-new" type="password"/>
+            <input class="form-input" id="pw-new" type="password" />
           </div>
           <div class="form-row" style="margin-bottom:0">
             <label class="form-label">Confirm New Password</label>
-            <input class="form-input" id="pw-con" type="password"/>
+            <input class="form-input" id="pw-con" type="password" />
           </div>
-          <button class="btn btn-primary" onclick="changePassword()" style="margin-top:16px;">🔒 Update Password</button>
+          <button class="btn btn-primary" onclick="changePassword()" style="margin-top:16px;">🔒 Update
+            Password</button>
         </div>
 
         <div class="card">
@@ -742,20 +1740,191 @@
 
         <div class="card">
           <div class="card-title"><span>📱</span> Celebration QR Code</div>
-          <p style="font-size:12px;color:var(--text3);margin-bottom:14px;">Scan with mobile phone camera to open the celebration page:</p>
+          <p style="font-size:12px;color:var(--text3);margin-bottom:14px;">Scan with mobile phone camera to open the
+            celebration page:</p>
           <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
             <div style="background:#fff;padding:8px;border-radius:12px;display:inline-block;">
-              <img id="adminQrImg" src="" width="140" height="140" style="display:block;border-radius:6px;" alt="QR Code"/>
+              <img id="adminQrImg" src="" width="140" height="140" style="display:block;border-radius:6px;"
+                alt="QR Code" />
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;">
-              <button class="btn btn-primary btn-sm" onclick="window.open(document.getElementById('adminQrImg').src,'_blank')">📥 View / Download QR</button>
-              <button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText(location.origin);toast('Page URL copied!','ok')">📋 Copy URL</button>
+              <button class="btn btn-primary btn-sm"
+                onclick="window.open(document.getElementById('adminQrImg').src,'_blank')">📥 View / Download QR</button>
+              <button class="btn btn-ghost btn-sm"
+                onclick="navigator.clipboard.writeText(location.origin);toast('Page URL copied!','ok')">📋 Copy
+                URL</button>
             </div>
           </div>
         </div>
       </div>
 
     </main>
+  </div>
+
+  <!-- CREATE PAGE MODAL -->
+  <div id="createPageModal"
+    style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.8);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:16px;">
+    <div class="card"
+      style="max-width:440px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;">
+      <div class="modal-title" style="font-size:20px;margin-bottom:20px;">
+        <span>✨ Create Page for a Friend</span>
+        <button class="modal-close" onclick="closeCreatePageModal()">✕</button>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Link Name Slug (/u/your_link)</label>
+        <input class="form-input" id="newPageSlug" type="text" placeholder="e.g. john_bday" pattern="[a-zA-Z0-9_-]{3,}"
+          required />
+      </div>
+      <div class="form-row">
+        <label class="form-label">Friend's Name</label>
+        <input class="form-input" id="newPageName" type="text" placeholder="e.g. John" required />
+      </div>
+      <div class="form-row">
+        <label class="form-label">Birthday Date</label>
+        <input class="form-input" id="newPageDate" type="text" placeholder="e.g. 15 August" required />
+      </div>
+      <div class="form-row">
+        <label class="form-label">Celebration Style</label>
+        <select class="form-input" id="newPageTheme">
+          <option value="rose">🌸 Style 1: Romantic Rose &amp; Sakura</option>
+          <option value="vintage">👑 Style 2: Elegant Vintage &amp; Gold</option>
+        </select>
+      </div>
+      <div class="btn-row" style="margin-top:24px;">
+        <button class="btn btn-ghost" onclick="closeCreatePageModal()">Cancel</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="submitCreateNewPage()">✨ Create Page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DUPLICATE PAGE MODAL -->
+  <div id="duplicatePageModal"
+    style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.8);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:16px;">
+    <div class="card"
+      style="max-width:440px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;">
+      <div class="modal-title" style="font-size:20px;margin-bottom:20px;">
+        <span>📋 Duplicate Birthday Page</span>
+        <button class="modal-close" onclick="closeDuplicatePageModal()">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--text3);margin-bottom:16px;">Clone all photos, theme, and layout from <strong
+          id="dupSourceLabel" style="color:var(--rose-mid);">/u/candy</strong> into a new page link:</p>
+      <input type="hidden" id="dupSourceSlug" />
+      <div class="form-row">
+        <label class="form-label">New Page Link Slug (/u/new_link)</label>
+        <input class="form-input" id="dupNewSlug" type="text" placeholder="e.g. nhoy_clone" pattern="[a-zA-Z0-9_-]{3,}"
+          required />
+      </div>
+      <div class="form-row">
+        <label class="form-label">New Friend's Name</label>
+        <input class="form-input" id="dupNewName" type="text" placeholder="e.g. Nhoy" required />
+      </div>
+      <div class="btn-row" style="margin-top:24px;">
+        <button class="btn btn-ghost" onclick="closeDuplicatePageModal()">Cancel</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="submitDuplicatePage()">📋 Duplicate Page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALYTICS MODAL -->
+  <div id="analyticsModal"
+    style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.8);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:16px;">
+    <div class="card"
+      style="max-width:480px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;">
+      <div class="modal-title" style="font-size:20px;margin-bottom:20px;">
+        <span>📊 Page Analytics</span>
+        <button class="modal-close" onclick="closeAnalyticsModal()">✕</button>
+      </div>
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="font-size:20px;font-weight:700;color:var(--rose-mid);" id="analyPageTitle">/u/candy</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:4px;" id="analyCreatedAt">Created: -</div>
+      </div>
+      <div class="stats-grid" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:20px;">
+        <div class="stat-card" style="padding:16px;text-align:center;">
+          <div class="stat-val" id="analyViews" style="font-size:26px;">0</div>
+          <div class="stat-lbl">👁️ Views</div>
+        </div>
+        <div class="stat-card" style="padding:16px;text-align:center;">
+          <div class="stat-val" id="analyWishes" style="font-size:26px;">0</div>
+          <div class="stat-lbl">💌 Wishes</div>
+        </div>
+        <div class="stat-card" style="padding:16px;text-align:center;">
+          <div class="stat-val" id="analyReactions" style="font-size:26px;">0</div>
+          <div class="stat-lbl">💗 Reactions</div>
+        </div>
+      </div>
+      <div
+        style="background:var(--bg2);padding:14px;border-radius:12px;border:1px solid var(--border2);font-size:13px;color:var(--text2);margin-bottom:20px;">
+        <div>⏰ <strong>Last Visit:</strong> <span id="analyLastViewed">Not visited yet</span></div>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn btn-ghost" onclick="closeAnalyticsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE QR CODE MODAL -->
+  <div id="pageQrModal"
+    style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.8);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:16px;">
+    <div class="card"
+      style="max-width:440px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;text-align:center;">
+      <div class="modal-title"
+        style="font-size:20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+        <span>📷 Birthday Page QR Code</span>
+        <button class="modal-close" onclick="closePageQrModal()">✕</button>
+      </div>
+      <div style="font-size:18px;font-weight:700;color:var(--rose-mid);margin-bottom:12px;" id="qrModalPageTitle">
+        Candy's Birthday Page</div>
+      <div style="display:none;" id="qrModalPageSlug"></div>
+
+      <div
+        style="background:#fff;padding:14px;border-radius:16px;display:inline-block;box-shadow:0 8px 24px rgba(0,0,0,0.1);margin-bottom:20px;">
+        <img id="pageQrModalImg" src="" width="200" height="200" style="display:block;border-radius:8px;"
+          alt="Page QR Code" />
+      </div>
+
+      <div
+        style="background:var(--bg2);padding:10px 14px;border-radius:12px;font-size:12px;color:var(--rose-mid);font-weight:700;word-break:break-all;margin-bottom:20px;"
+        id="qrModalPageUrl">
+        http://localhost:5000/u/candy
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-primary" onclick="downloadPageQr()"><span style="font-size:16px;">📥</span> Download QR
+          Code Image</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost" style="flex:1;" onclick="copyPageQrLink()"><span
+              style="font-size:14px;">📋</span> Copy Link</button>
+          <button class="btn btn-ghost" style="flex:1;" onclick="sharePageQrWhatsApp()"><span
+              style="font-size:14px;">📱</span> WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE PICKER MODAL -->
+  <div id="imagePickerModal"
+    style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(5,3,4,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);align-items:center;justify-content:center;padding:16px;">
+    <div class="modal-box"
+      style="background:var(--card);border:1px solid var(--border);border-radius:24px;padding:28px;width:min(640px,94vw);max-height:85vh;display:flex;flex-direction:column;box-shadow:var(--shadow);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div style="font-size:18px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;">
+          <span>🖼️</span> ជ្រើសរើសរូបភាព (Select Image)
+        </div>
+        <button class="modal-close" onclick="closeImagePickerModal()">✕</button>
+      </div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:16px;">ចុចលើរូបភាពណាមួយខាងក្រោម
+        ដើម្បីជ្រើសរើសដាក់ចូលក្នុង Slot នេះ៖</div>
+      <div id="pickerImageGrid"
+        style="flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;padding-right:4px;">
+      </div>
+      <div
+        style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid var(--border2);padding-top:14px;">
+        <button class="btn btn-ghost btn-sm" onclick="closeImagePickerModal()">បិទ (Close)</button>
+        <button class="btn btn-primary btn-sm" onclick="triggerUploadFromPicker()">⬆️ Upload រូបភាពថ្មី</button>
+        <input type="file" id="pickerFileInput" accept="image/*" style="display:none"
+          onchange="handlePickerFileUpload(this)" />
+      </div>
+    </div>
   </div>
 
   <!-- EDIT IMAGE MODAL -->
@@ -765,17 +1934,18 @@
         Edit Image <span id="editModalIdx" class="badge badge-gray">#0</span>
         <button class="modal-close" onclick="closeEditModal()">✕</button>
       </div>
-      <div class="modal-preview"><img id="editModalPreview" src="" alt=""/></div>
+      <div class="modal-preview"><img id="editModalPreview" src="" alt="" /></div>
       <div class="form-row" style="margin-bottom:12px">
         <label class="form-label">Replace with URL</label>
         <div class="url-bar">
-          <input class="form-input" id="editModalUrl" type="url" placeholder="https://..." oninput="updateModalPreview()"/>
+          <input class="form-input" id="editModalUrl" type="url" placeholder="https://..."
+            oninput="updateModalPreview()" />
         </div>
       </div>
       <p style="text-align:center;font-size:12px;color:var(--text3);margin-bottom:14px;">— or —</p>
       <label class="btn btn-ghost" style="width:100%;justify-content:center;cursor:pointer;">
         📁 Upload New File
-        <input type="file" accept="image/*" style="display:none" onchange="handleModalUpload(event)"/>
+        <input type="file" accept="image/*" style="display:none" onchange="handleModalUpload(event)" />
       </label>
       <div class="btn-row" style="margin-top:16px;justify-content:flex-end;">
         <button class="btn btn-ghost" onclick="closeEditModal()">Cancel</button>
@@ -788,577 +1958,1429 @@
   <div id="toast"></div>
 
   <script>
-  const RENDER_BACKEND_URL = 'https://happy-birthday-v82a.onrender.com';
-  const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : RENDER_BACKEND_URL;
-  function getImgUrl(url) {
-    if (!url) return '';
-    if (url.startsWith('/uploads/')) return API + url;
-    return url;
-  }
-  let currentConfig = null;
-  let editingIdx = null;
-  let pendingFile = null;
-  let toastTimer = null;
+    const RENDER_BACKEND_URL = 'https://happy-birthday-v82a.onrender.com';
+    const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : RENDER_BACKEND_URL;
+    function getImgUrl(url) {
+      if (!url) return '';
+      if (url.startsWith('/uploads/')) return API + url;
+      return url;
+    }
+    let currentConfig = null;
+    let editingIdx = null;
+    let pendingFile = null;
+    let toastTimer = null;
 
-  // ─── TOAST ──────────────────────────────────────────────────────────────────
-  function toast(msg, type='ok'){
-    const el = document.getElementById('toast');
-    el.className = `show ${type}`;
-    el.innerHTML = (type==='ok'?'✓':type==='err'?'✕':'ℹ') + ' ' + msg;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(()=>el.className='',3000);
-  }
+    // ─── TOAST ──────────────────────────────────────────────────────────────────
+    function toast(msg, type = 'ok') {
+      const el = document.getElementById('toast');
+      el.className = `show ${type}`;
+      el.innerHTML = (type === 'ok' ? '✓' : type === 'err' ? '✕' : 'ℹ') + ' ' + msg;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.className = '', 3000);
+    }
 
-  // ─── AUTH ────────────────────────────────────────────────────────────────────
-  async function doLogin(){
-    const pw = document.getElementById('pwInput').value;
-    const err = document.getElementById('loginErr');
-    err.textContent = '';
-    try {
-      const r = await fetch(API+'/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({password:pw})});
-      const j = await r.json();
-      if(j.status==='ok'){
-        document.getElementById('loginScreen').style.display='none';
-        document.getElementById('app').classList.add('show');
-        initAdmin();
-      } else {
-        err.textContent = j.message || 'Wrong password';
+    // ─── AUTH & MULTI-USER ───────────────────────────────────────────────────────
+    let currentUsername = 'candy';
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('formAuthLogin').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('formAuthRegister').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('tabAuthLogin').style.borderBottom = isLogin ? '2px solid var(--rose)' : 'none';
+      document.getElementById('tabAuthReg').style.borderBottom = isLogin ? 'none' : '2px solid var(--rose)';
+      document.getElementById('loginErr').textContent = '';
+    }
+
+    async function doLogin() {
+      const username = (document.getElementById('userInput')?.value || '').trim();
+      const pw = document.getElementById('pwInput').value;
+      const err = document.getElementById('loginErr');
+      err.textContent = '';
+      try {
+        const r = await fetch(API + '/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ username: username, password: pw })
+        });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          currentUsername = j.username || 'candy';
+          document.getElementById('loginScreen').style.display = 'none';
+          document.getElementById('app').classList.add('show');
+          initAdmin();
+        } else {
+          err.textContent = j.message || 'Invalid username or password';
+        }
+      } catch (e) { err.textContent = 'Server unreachable'; }
+    }
+
+    async function doRegister() {
+      const email = (document.getElementById('regEmail')?.value || '').trim();
+      const pw = (document.getElementById('regPw')?.value || '').trim();
+      const err = document.getElementById('loginErr');
+      err.textContent = '';
+      try {
+        const r = await fetch(API + '/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, password: pw })
+        });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          currentUsername = j.username;
+          toast(j.message, 'ok');
+          document.getElementById('loginScreen').style.display = 'none';
+          document.getElementById('app').classList.add('show');
+          initAdmin();
+        } else {
+          err.textContent = j.message || 'Registration failed';
+        }
+      } catch (e) { err.textContent = 'Server unreachable'; }
+    }
+
+    async function doLogout() {
+      try {
+        await fetch(API + '/api/auth/logout', { method: 'POST', credentials: 'include' });
+      } catch (e) { }
+      window.location.href = '/home';
+    }
+
+    function getShareUrl() {
+      return window.location.origin + '/u/' + encodeURIComponent(currentUsername);
+    }
+
+    function copyMyShareUrl() {
+      const url = getShareUrl();
+      navigator.clipboard.writeText(url).then(() => toast('Share link copied! 🌸', 'ok'));
+    }
+
+    function viewMyPage() {
+      window.open('/u/' + encodeURIComponent(currentUsername), '_blank');
+    }
+
+    function updateShareUrlDisplay() {
+      const el = document.getElementById('myShareUrl');
+      if (el) el.textContent = getShareUrl();
+    }
+
+    // Check if logged in
+    (async () => {
+      try {
+        const r = await fetch(API + '/api/auth/me', { credentials: 'include' });
+        const j = await r.json();
+        if (j.logged_in) {
+          currentUsername = j.username || 'candy';
+          const sub = document.getElementById('ownerWelcomeSub');
+          if (sub) sub.textContent = `👑 Logged in as @${currentUsername} · Manage your birthday scrapbook & share link`;
+          initAdmin();
+        } else {
+          window.location.href = '/owner';
+        }
+      } catch (e) {
+        window.location.href = '/owner';
       }
-    } catch(e){ err.textContent = 'Server unreachable'; }
-  }
-  document.getElementById('pwInput').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
+    })();
 
-  async function doLogout(){
-    await fetch(API+'/api/admin/logout',{method:'POST',credentials:'include'});
-    location.reload();
-  }
+    // ─── NAVIGATION ──────────────────────────────────────────────────────────────
+    function goTab(name) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      document.getElementById('nav-' + name).classList.add('active');
+      if (name === 'dashboard') loadStats();
+      if (name === 'pages') loadUserPages();
+      if (name === 'images') loadImages();
+      if (name === 'content') loadContent();
+      if (name === 'slots') loadSlots();
+      if (name === 'wishes') loadWishes();
+    }
 
-  // Check if already logged in
-  (async()=>{
-    try {
-      const r = await fetch(API+'/api/admin/check',{credentials:'include'});
-      const j = await r.json();
-      if(j.logged_in){
-        document.getElementById('loginScreen').style.display='none';
-        document.getElementById('app').classList.add('show');
-        initAdmin();
+    function toggleAdminMobileMenu() {
+      const drawer = document.getElementById('adminMobileDrawer');
+      const btn = document.getElementById('adminMenuBtn');
+      if (drawer) {
+        const isOpen = drawer.classList.toggle('active');
+        if (btn) btn.textContent = isOpen ? '✕' : '☰';
       }
-    } catch(e){}
-  })();
+    }
 
-  // ─── NAVIGATION ──────────────────────────────────────────────────────────────
-  function goTab(name){
-    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-    document.getElementById('tab-'+name).classList.add('active');
-    document.getElementById('nav-'+name).classList.add('active');
-    if(name==='dashboard') loadStats();
-    if(name==='images')    loadImages();
-    if(name==='content')   loadContent();
-    if(name==='slots')     loadSlots();
-    if(name==='wishes')    loadWishes();
-  }
+    function goTabMobile(name) {
+      goTab(name);
+      const drawer = document.getElementById('adminMobileDrawer');
+      const btn = document.getElementById('adminMenuBtn');
+      if (drawer) drawer.classList.remove('active');
+      if (btn) btn.textContent = '☰';
+    }
 
-  // ─── INIT ────────────────────────────────────────────────────────────────────
-  function initAdmin(){
-    loadStats();
-    loadImages();
-    const qrImg = document.getElementById('adminQrImg');
-    if(qrImg) qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=e8406a&data=' + encodeURIComponent(window.location.origin);
-  }
+    // ─── INIT ────────────────────────────────────────────────────────────────────
+    function initAdmin() {
+      updateShareUrlDisplay();
+      loadStats();
+      loadImages();
+      loadUserPages();
+      const qrImg = document.getElementById('adminQrImg');
+      if (qrImg) qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=e8406a&data=' + encodeURIComponent(getShareUrl());
+    }
 
-  // ─── STATS ───────────────────────────────────────────────────────────────────
-  async function loadStats(){
-    try {
-      const r = await fetch(API+'/api/admin/stats',{credentials:'include'});
-      const j = await r.json();
-      const s = j.stats;
-      document.getElementById('st-images').textContent    = s.total_images;
-      document.getElementById('st-wishes').textContent    = s.total_wishes;
-      document.getElementById('st-reactions').textContent = s.total_reactions;
-      document.getElementById('st-days').textContent      = s.is_birthday_today ? '🎉 Today!' : s.days_until;
-      // Reaction breakdown
-      const rb = document.getElementById('reactionBreakdown');
-      rb.innerHTML = Object.entries(s.reactions_detail||{}).map(([e,c])=>
-        `<div style="background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:10px 16px;text-align:center;">
+    // ─── PAGES & MULTI-PAGE MANAGEMENT (sent user ច្រើននាក់) ───────────────────
+    let allCachedPages = [];
+    let currentActiveSlug = 'candy';
+
+    async function loadUserPages() {
+      try {
+        const r = await fetch(API + '/api/user/pages', { credentials: 'include' });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          allCachedPages = j.pages || [];
+          currentActiveSlug = j.active_slug || currentUsername;
+          const email = j.email || 'Registered User Account';
+
+          const emailEl = document.getElementById('userAccountEmail');
+          if (emailEl) emailEl.textContent = email;
+
+          const searchInput = document.getElementById('pageSearchInput');
+          const query = searchInput ? searchInput.value.trim() : '';
+          filterUserPages(query);
+        }
+      } catch (e) {
+        toast('Failed to load user pages', 'err');
+      }
+    }
+
+    function filterUserPages(query) {
+      if (!query) {
+        renderPagesList(allCachedPages);
+        return;
+      }
+      const q = query.toLowerCase();
+      const filtered = allCachedPages.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.slug.toLowerCase().includes(q) ||
+        (p.date && p.date.toLowerCase().includes(q)) ||
+        (p.theme && p.theme.toLowerCase().includes(q))
+      );
+      renderPagesList(filtered);
+    }
+
+    function renderPagesList(pages) {
+      const container = document.getElementById('pagesListContainer');
+      if (!container) return;
+
+      if (pages.length === 0) {
+        container.innerHTML = `
+        <div style="grid-column:1/-1;text-align:center;padding:40px 20px;background:var(--card);border:1px dashed var(--border);border-radius:20px;">
+          <div style="font-size:36px;margin-bottom:12px;">🎂</div>
+          <div style="font-size:16px;font-weight:700;color:var(--text);">No Birthday Pages Found</div>
+          <div style="font-size:13px;color:var(--text3);margin-top:4px;">Click "➕ Create New Birthday Page" to generate a custom page!</div>
+        </div>`;
+        return;
+      }
+
+      const themeBadges = {
+        rose: { label: '🌸 Rose', bg: 'linear-gradient(135deg,rgba(232,64,106,0.15),rgba(255,107,139,0.15))', color: 'var(--rose-mid)', border: 'rgba(232,64,106,0.25)' },
+        vintage: { label: '👑 Gold', bg: 'linear-gradient(135deg,rgba(201,150,58,0.15),rgba(255,193,7,0.15))', color: '#d4af37', border: 'rgba(201,150,58,0.25)' }
+      };
+
+      container.innerHTML = pages.map(p => {
+        const isActive = (p.slug === currentActiveSlug);
+        const th = themeBadges[p.theme] || themeBadges.rose;
+
+        return `
+        <div class="bday-page-card ${isActive ? 'active-card' : ''}">
+          <!-- Top Header Row -->
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
+            <div style="overflow:hidden;">
+              <div style="font-size:19px;font-weight:800;color:var(--text);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${p.name}">${p.name || 'Unnamed Page'}</div>
+              <div class="bday-slug-pill" onclick="copyPageLink('${p.slug}')" title="Click to copy link for ${p.name}">
+                <span>🔗 ${p.name || p.slug}</span>
+              </div>
+            </div>
+            ${isActive
+            ? `<div class="active-editing-tag"><span>✨</span> Editing</div>`
+            : `<span class="theme-tag" style="background:${th.bg};color:${th.color};border:1px solid ${th.border}">${th.label}</span>`
+          }
+          </div>
+
+          <!-- Quick Stats Grid -->
+          <div class="bday-stats-chips">
+            <div class="stat-chip">
+              <span class="chip-num">${p.views || 0}</span>
+              <span class="chip-lbl">👁️ Views</span>
+            </div>
+            <div class="stat-chip">
+              <span class="chip-num">${p.wishes_count || 0}</span>
+              <span class="chip-lbl">💌 Wishes</span>
+            </div>
+            <div class="stat-chip">
+              <span class="chip-num">${p.date || '30 Apr'}</span>
+              <span class="chip-lbl">📅 Date</span>
+            </div>
+          </div>
+
+          <!-- Bottom Action Buttons Toolbar -->
+          <div class="bday-card-actions">
+            ${isActive
+            ? `<button class="btn btn-ghost btn-sm card-act-btn" disabled style="opacity:0.6;background:rgba(232,64,106,0.1);color:var(--rose-mid);">✨ Editing</button>`
+            : `<button class="btn btn-primary btn-sm card-act-btn" onclick="selectPage('${p.slug}')">✏️ Edit</button>`
+          }
+            <button class="btn btn-ghost btn-sm card-act-btn" onclick="openDuplicatePageModal('${p.slug}', '${(p.name || '').replace(/'/g, "\\'")}')">📋 Clone</button>
+            <button class="btn btn-ghost btn-sm card-act-btn" onclick="openAnalyticsModal('${p.slug}')">📊 Stats</button>
+            <button class="btn btn-ghost btn-sm card-act-btn" onclick="openPageQrModal('${p.slug}', '${(p.name || '').replace(/'/g, "\\'")}')">📷 QR Code</button>
+            <button class="btn btn-danger btn-sm card-act-btn" onclick="deletePage('${p.slug}')" title="Delete page">🗑️</button>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    // ─── PAGE QR CODE FUNCTIONS ───
+    let activeQrPageSlug = '';
+    let activeQrPageName = '';
+    let activeQrPageUrl = '';
+
+    function openPageQrModal(slug, name) {
+      activeQrPageSlug = slug;
+      activeQrPageName = name;
+      activeQrPageUrl = window.location.origin + '/u/' + encodeURIComponent(slug);
+
+      document.getElementById('qrModalPageTitle').textContent = `${name}'s Birthday Page`;
+      document.getElementById('qrModalPageSlug').textContent = `/u/${slug}`;
+      document.getElementById('qrModalPageUrl').textContent = activeQrPageUrl;
+
+      const qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=e8406a&data=' + encodeURIComponent(activeQrPageUrl);
+      document.getElementById('pageQrModalImg').src = qrImgUrl;
+
+      document.getElementById('pageQrModal').style.display = 'flex';
+    }
+
+    function closePageQrModal() {
+      document.getElementById('pageQrModal').style.display = 'none';
+    }
+
+    function downloadPageQr() {
+      const qrImgSrc = document.getElementById('pageQrModalImg').src;
+      window.open(qrImgSrc, '_blank');
+      toast(`Downloading QR Code for ${activeQrPageName}! 📥`, 'ok');
+    }
+
+    function copyPageQrLink() {
+      navigator.clipboard.writeText(activeQrPageUrl).then(() => {
+        toast(`Copied link for /u/${activeQrPageSlug}! 🌸`, 'ok');
+      });
+    }
+
+    function sharePageQrWhatsApp() {
+      const text = encodeURIComponent(`🎉 Happy Birthday ${activeQrPageName}! Here is your custom birthday scrapbook page: ${activeQrPageUrl}`);
+      window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+    }
+
+    async function selectPage(slug) {
+      try {
+        const r = await fetch(API + '/api/user/select-page', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ slug })
+        });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          currentUsername = slug;
+          toast(j.message, 'ok');
+          initAdmin();
+          loadUserPages();
+          loadContent();
+          goTab('content');
+        } else {
+          toast(j.message, 'err');
+        }
+      } catch (e) { toast('Failed to switch page', 'err'); }
+    }
+
+    async function createNewPageDirectly() {
+      try {
+        const r = await fetch(API + '/api/user/pages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ name: 'New Birthday Person', date: '30 April', theme: 'rose' })
+        });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          toast(`✨ New Birthday Page created (/u/${j.slug})! Fill in details below.`, 'ok');
+          currentUsername = j.slug;
+          initAdmin();
+          loadUserPages();
+          loadContent();
+          goTab('content');
+          setTimeout(() => {
+            const nameInput = document.getElementById('cf-name');
+            if (nameInput) {
+              nameInput.value = '';
+              nameInput.placeholder = 'Type Birthday Person Name...';
+              nameInput.focus();
+              nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }, 150);
+        } else {
+          toast(j.message, 'err');
+        }
+      } catch (e) { toast('Failed to create page', 'err'); }
+    }
+
+    function openCreatePageModal() {
+      createNewPageDirectly();
+    }
+
+    function closeCreatePageModal() {
+      const m = document.getElementById('createPageModal');
+      if (m) m.style.display = 'none';
+    }
+
+    async function submitCreateNewPage() {
+      const slug = document.getElementById('newPageSlug').value.trim();
+      const name = document.getElementById('newPageName').value.trim();
+      const date = document.getElementById('newPageDate').value.trim();
+      const theme = document.getElementById('newPageTheme').value;
+
+      if (!slug || !name) {
+        toast('Slug link and Name are required', 'err');
+        return;
+      }
+
+      try {
+        const r = await fetch(API + '/api/user/pages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ slug, name, date, theme })
+        });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          toast(j.message, 'ok');
+          closeCreatePageModal();
+          currentUsername = slug;
+          initAdmin();
+          loadUserPages();
+          loadContent();
+          goTab('content');
+          setTimeout(() => {
+            const nameInput = document.getElementById('cf-name');
+            if (nameInput) {
+              nameInput.focus();
+              nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }, 150);
+        } else {
+          toast(j.message, 'err');
+        }
+      } catch (e) { toast('Failed to create page', 'err'); }
+    }
+
+    async function deletePage(slug) {
+      if (!confirm(`Are you sure you want to delete page /u/${slug}?`)) return;
+      try {
+        const r = await fetch(API + '/api/user/pages/' + encodeURIComponent(slug), {
+          method: 'DELETE',
+          credentials: 'include'
+        });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          toast(j.message, 'ok');
+          if (j.active_slug) currentUsername = j.active_slug;
+          initAdmin();
+          loadUserPages();
+        } else {
+          toast(j.message, 'err');
+        }
+      } catch (e) { toast('Failed to delete page', 'err'); }
+    }
+
+    function copyPageLink(slug) {
+      const url = window.location.origin + '/u/' + encodeURIComponent(slug);
+      navigator.clipboard.writeText(url).then(() => toast(`Copied link for /u/${slug}! 🌸`, 'ok'));
+    }
+
+    function shareWhatsApp(slug, name) {
+      const url = window.location.origin + '/u/' + encodeURIComponent(slug);
+      const text = encodeURIComponent(`🎉 Happy Birthday ${name}! Here is your personalized birthday scrapbook page: ${url}`);
+      window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+    }
+
+    // DUPLICATE PAGE FUNCTIONS
+    function openDuplicatePageModal(slug, name) {
+      document.getElementById('dupSourceSlug').value = slug;
+      document.getElementById('dupSourceLabel').textContent = `/u/${slug} (${name})`;
+      document.getElementById('dupNewSlug').value = `${slug}_copy`;
+      document.getElementById('dupNewName').value = `${name} Clone`;
+      document.getElementById('duplicatePageModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('dupNewSlug').focus(), 100);
+    }
+
+    function closeDuplicatePageModal() {
+      document.getElementById('duplicatePageModal').style.display = 'none';
+    }
+
+    async function submitDuplicatePage() {
+      const source_slug = document.getElementById('dupSourceSlug').value;
+      const new_slug = document.getElementById('dupNewSlug').value.trim();
+      const new_name = document.getElementById('dupNewName').value.trim();
+
+      if (!source_slug || !new_slug) {
+        toast('Please enter a valid link slug for the duplicate', 'err');
+        return;
+      }
+
+      try {
+        const r = await fetch(API + '/api/user/pages/duplicate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ source_slug, new_slug, new_name })
+        });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          toast(j.message, 'ok');
+          closeDuplicatePageModal();
+          currentUsername = new_slug;
+          initAdmin();
+          loadUserPages();
+          loadContent();
+          goTab('content');
+        } else {
+          toast(j.message, 'err');
+        }
+      } catch (e) { toast('Failed to duplicate page', 'err'); }
+    }
+
+    // ANALYTICS MODAL FUNCTIONS
+    async function openAnalyticsModal(slug) {
+      try {
+        const r = await fetch(API + `/api/user/pages/${encodeURIComponent(slug)}/analytics`, { credentials: 'include' });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          const a = j.analytics;
+          document.getElementById('analyPageTitle').textContent = `/u/${j.slug} · ${j.name}`;
+          document.getElementById('analyCreatedAt').textContent = `Created: ${a.created_at ? new Date(a.created_at).toLocaleString() : 'N/A'}`;
+          document.getElementById('analyViews').textContent = a.views || 0;
+          document.getElementById('analyWishes').textContent = a.wishes_count || 0;
+          document.getElementById('analyReactions').textContent = a.reactions_count || 0;
+          document.getElementById('analyLastViewed').textContent = a.last_viewed ? new Date(a.last_viewed).toLocaleString() : 'Not visited yet';
+
+          document.getElementById('analyticsModal').style.display = 'flex';
+        } else {
+          toast(j.message, 'err');
+        }
+      } catch (e) { toast('Failed to load analytics', 'err'); }
+    }
+
+    function closeAnalyticsModal() {
+      document.getElementById('analyticsModal').style.display = 'none';
+    }
+
+    // ─── STATS ───────────────────────────────────────────────────────────────────
+    async function loadStats() {
+      try {
+        const r = await fetch(API + '/api/admin/stats', { credentials: 'include' });
+        const j = await r.json();
+        const s = j.stats;
+        document.getElementById('st-images').textContent = s.total_images;
+        document.getElementById('st-wishes').textContent = s.total_wishes;
+        document.getElementById('st-reactions').textContent = s.total_reactions;
+        document.getElementById('st-days').textContent = s.is_birthday_today ? '🎉 Today!' : s.days_until;
+        // Reaction breakdown
+        const rb = document.getElementById('reactionBreakdown');
+        rb.innerHTML = Object.entries(s.reactions_detail || {}).map(([e, c]) =>
+          `<div style="background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:10px 16px;text-align:center;">
           <div style="font-size:24px;">${e}</div>
           <div style="font-size:16px;font-weight:700;color:var(--text);">${c}</div>
         </div>`
-      ).join('') || '<p style="color:var(--text3);font-size:13px;">No reactions yet</p>';
-    } catch(e){}
-  }
+        ).join('') || '<p style="color:var(--text3);font-size:13px;">No reactions yet</p>';
+      } catch (e) { }
+    }
 
-  // ─── IMAGES ──────────────────────────────────────────────────────────────────
-  async function loadImages(){
-    try {
-      const r = await fetch(API+'/api/admin/images',{credentials:'include'});
-      const j = await r.json();
-      const grid = document.getElementById('imageGrid');
-      document.getElementById('imgCount').textContent = j.images.length + ' images';
-      grid.innerHTML = j.images.map(img=>{
-        const fullUrl = getImgUrl(img.url);
-        return `
+    // ─── IMAGES ──────────────────────────────────────────────────────────────────
+    async function loadImages() {
+      try {
+        const r = await fetch(API + '/api/admin/images', { credentials: 'include' });
+        const j = await r.json();
+        const grid = document.getElementById('imageGrid');
+        document.getElementById('imgCount').textContent = j.images.length + ' images';
+        grid.innerHTML = j.images.map(img => `
         <div class="img-tile" id="itile-${img.index}">
-          <img src="${fullUrl}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%231a1118\\'/><text y=\\'55\\' x=\\'50\\' text-anchor=\\'middle\\' fill=\\'%23666\\'>✕</text></svg>'"/>
+          <img src="${img.url}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%231a1118\\'/><text y=\\'55\\' x=\\'50\\' text-anchor=\\'middle\\' fill=\\'%23666\\'>✕</text></svg>'"/>
           <div class="img-idx">#${img.index}</div>
           <div class="img-actions">
-            <button class="ia-edit" onclick="openEditModal(${img.index},'${img.url.replace(/'/g,"\\'")}')" >✏️ Replace</button>
+            <button class="ia-edit" onclick="openEditModal(${img.index},'${img.url.replace(/'/g, "\\'")}')" >✏️ Replace</button>
             <button class="ia-del"  onclick="deleteImage(${img.index})">🗑️ Delete</button>
           </div>
         </div>
-      `}).join('');
-    } catch(e){ toast('Failed to load images','err'); }
-  }
+      `).join('');
+      } catch (e) { toast('Failed to load images', 'err'); }
+    }
 
-  // File select
-  function handleFileSelect(e){ const f=e.target.files[0]; if(f) previewUpload(f); }
-  function handleDrop(e){
-    e.preventDefault(); document.getElementById('uploadZone').classList.remove('drag');
-    const f=e.dataTransfer.files[0]; if(f&&f.type.startsWith('image/')) previewUpload(f);
-  }
-  function previewUpload(file){
-    pendingFile = file;
-    const prev  = document.getElementById('uploadPreview');
-    const img   = document.getElementById('uploadPreviewImg');
-    const name  = document.getElementById('uploadPreviewName');
-    const btn   = document.getElementById('uploadBtn');
-    img.src     = URL.createObjectURL(file);
-    name.textContent = file.name + ' — ' + (file.size/1024).toFixed(1) + ' KB';
-    prev.style.display = 'block';
-    btn.disabled = false;
-  }
+    // File select
+    function handleFileSelect(e) { const f = e.target.files[0]; if (f) previewUpload(f); }
+    function handleDrop(e) {
+      e.preventDefault(); document.getElementById('uploadZone').classList.remove('drag');
+      const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) previewUpload(f);
+    }
+    function previewUpload(file) {
+      pendingFile = file;
+      const prev = document.getElementById('uploadPreview');
+      const img = document.getElementById('uploadPreviewImg');
+      const name = document.getElementById('uploadPreviewName');
+      const btn = document.getElementById('uploadBtn');
+      img.src = URL.createObjectURL(file);
+      name.textContent = file.name + ' — ' + (file.size / 1024).toFixed(1) + ' KB';
+      prev.style.display = 'block';
+      btn.disabled = false;
+    }
 
-  async function doUploadAndAdd(){
-    if(!pendingFile){ toast('No file selected','err'); return; }
-    const btn  = document.getElementById('uploadBtn');
-    const stat = document.getElementById('uploadStatus');
-    btn.innerHTML = '<span class="spin"></span> Uploading…'; btn.disabled = true;
-    const fd = new FormData(); fd.append('file', pendingFile);
-    try {
-      const r  = await fetch(API+'/api/admin/images/upload',{method:'POST',credentials:'include',body:fd});
-      const j  = await r.json();
-      if(j.status==='ok'){
-        // auto-add the URL to images list
-        const r2 = await fetch(API+'/api/admin/images/add',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:j.url})});
-        const j2 = await r2.json();
-        toast(`Image uploaded & added as #${j2.index} ✓`,'ok');
-        stat.textContent = '';
-        pendingFile = null;
-        document.getElementById('uploadPreview').style.display='none';
-        document.getElementById('fileInput').value='';
-        loadImages();
-      } else { toast(j.message,'err'); }
-    } catch(e){ toast('Upload failed','err'); }
-    btn.innerHTML='⬆️ Upload & Add to Page'; btn.disabled=false;
-  }
+    async function doUploadAndAdd() {
+      if (!pendingFile) { toast('No file selected', 'err'); return; }
+      const btn = document.getElementById('uploadBtn');
+      const stat = document.getElementById('uploadStatus');
+      btn.innerHTML = '<span class="spin"></span> Uploading…'; btn.disabled = true;
+      const fd = new FormData(); fd.append('file', pendingFile);
+      try {
+        const r = await fetch(API + '/api/admin/images/upload', { method: 'POST', credentials: 'include', body: fd });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          // auto-add the URL to images list
+          const r2 = await fetch(API + '/api/admin/images/add', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: j.url }) });
+          const j2 = await r2.json();
+          toast(`Image uploaded & added as #${j2.index} ✓`, 'ok');
+          stat.textContent = '';
+          pendingFile = null;
+          document.getElementById('uploadPreview').style.display = 'none';
+          document.getElementById('fileInput').value = '';
+          loadImages();
+        } else { toast(j.message, 'err'); }
+      } catch (e) { toast('Upload failed', 'err'); }
+      btn.innerHTML = '⬆️ Upload & Add to Page'; btn.disabled = false;
+    }
 
-  async function addByUrl(){
-    const url = document.getElementById('urlInput').value.trim();
-    if(!url){ toast('Enter a URL first','err'); return; }
-    const r = await fetch(API+'/api/admin/images/add',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
-    const j = await r.json();
-    if(j.status==='ok'){ toast(`Image added as #${j.index} ✓`,'ok'); document.getElementById('urlInput').value=''; loadImages(); }
-    else toast(j.message,'err');
-  }
-
-  async function deleteImage(idx){
-    if(!confirm(`Delete image #${idx}? All gallery/polaroid slots using it will reset to #0.`)) return;
-    const r = await fetch(API+'/api/admin/images/'+idx,{method:'DELETE',credentials:'include'});
-    const j = await r.json();
-    if(j.status==='ok'){ toast(`Image #${idx} deleted ✓`,'ok'); loadImages(); }
-    else toast(j.message,'err');
-  }
-
-  // Edit modal
-  function openEditModal(idx, currentUrl){
-    editingIdx = idx;
-    document.getElementById('editModalIdx').textContent = '#'+idx;
-    document.getElementById('editModalUrl').value = currentUrl;
-    document.getElementById('editModalPreview').src = getImgUrl(currentUrl);
-    document.getElementById('editModal').classList.add('open');
-  }
-  function closeEditModal(){ document.getElementById('editModal').classList.remove('open'); editingIdx=null; }
-  function updateModalPreview(){
-    const url = document.getElementById('editModalUrl').value;
-    if(url) document.getElementById('editModalPreview').src = getImgUrl(url);
-  }
-  async function handleModalUpload(e){
-    const file = e.target.files[0]; if(!file) return;
-    const fd = new FormData(); fd.append('file',file);
-    const r  = await fetch(API+'/api/admin/images/upload',{method:'POST',credentials:'include',body:fd});
-    const j  = await r.json();
-    if(j.status==='ok'){
-      document.getElementById('editModalUrl').value  = j.url;
-      document.getElementById('editModalPreview').src = j.url;
-      toast('File uploaded — click Save to apply','info');
-    } else toast(j.message,'err');
-  }
-  async function saveEditModal(){
-    const url = document.getElementById('editModalUrl').value.trim();
-    if(!url||editingIdx===null){ toast('No URL set','err'); return; }
-    const r = await fetch(API+'/api/admin/images/'+editingIdx,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
-    const j = await r.json();
-    if(j.status==='ok'){ toast(`Image #${editingIdx} updated ✓`,'ok'); closeEditModal(); loadImages(); }
-    else toast(j.message,'err');
-  }
-  document.getElementById('editModal').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeEditModal(); });
-
-  // ─── CONTENT ─────────────────────────────────────────────────────────────────
-  async function loadContent(){
-    try {
-      const r = await fetch(API+'/api/admin/config',{credentials:'include'});
+    async function addByUrl() {
+      const url = document.getElementById('urlInput').value.trim();
+      if (!url) { toast('Enter a URL first', 'err'); return; }
+      const r = await fetch(API + '/api/admin/images/add', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
       const j = await r.json();
-      currentConfig = j.data;
-      document.getElementById('cf-name').value    = j.data.name    || '';
-      document.getElementById('cf-date').value    = j.data.date    || '';
-      document.getElementById('cf-year').value    = j.data.year    || '';
-      document.getElementById('cf-tagline').value = j.data.tagline || '';
-      document.getElementById('cf-msg-en').value  = j.data.messages?.english    || '';
-      document.getElementById('cf-msg-id').value  = j.data.messages?.indonesian || '';
-      document.getElementById('cf-msg-fin').value = j.data.messages?.finale     || '';
-    } catch(e){ toast('Failed to load config','err'); }
-  }
-  async function saveContent(){
-    const body = {
-      name:    document.getElementById('cf-name').value.trim(),
-      date:    document.getElementById('cf-date').value.trim(),
-      year:    parseInt(document.getElementById('cf-year').value)||2003,
-      tagline: document.getElementById('cf-tagline').value.trim(),
-      messages: {
-        english:    document.getElementById('cf-msg-en').value.trim(),
-        indonesian: document.getElementById('cf-msg-id').value.trim(),
-        finale:     document.getElementById('cf-msg-fin').value.trim(),
+      if (j.status === 'ok') { toast(`Image added as #${j.index} ✓`, 'ok'); document.getElementById('urlInput').value = ''; loadImages(); }
+      else toast(j.message, 'err');
+    }
+
+    async function deleteImage(idx) {
+      if (!confirm(`Delete image #${idx}? All gallery/polaroid slots using it will reset to #0.`)) return;
+      const r = await fetch(API + '/api/admin/images/' + idx, { method: 'DELETE', credentials: 'include' });
+      const j = await r.json();
+      if (j.status === 'ok') { toast(`Image #${idx} deleted ✓`, 'ok'); loadImages(); }
+      else toast(j.message, 'err');
+    }
+
+    // Edit modal
+    function openEditModal(idx, currentUrl) {
+      editingIdx = idx;
+      document.getElementById('editModalIdx').textContent = '#' + idx;
+      document.getElementById('editModalUrl').value = currentUrl;
+      document.getElementById('editModalPreview').src = currentUrl;
+      document.getElementById('editModal').classList.add('open');
+    }
+    function closeEditModal() { document.getElementById('editModal').classList.remove('open'); editingIdx = null; }
+    function updateModalPreview() {
+      const url = document.getElementById('editModalUrl').value;
+      if (url) document.getElementById('editModalPreview').src = url;
+    }
+    async function handleModalUpload(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const fd = new FormData(); fd.append('file', file);
+      const r = await fetch(API + '/api/admin/images/upload', { method: 'POST', credentials: 'include', body: fd });
+      const j = await r.json();
+      if (j.status === 'ok') {
+        document.getElementById('editModalUrl').value = j.url;
+        document.getElementById('editModalPreview').src = j.url;
+        toast('File uploaded — click Save to apply', 'info');
+      } else toast(j.message, 'err');
+    }
+    async function saveEditModal() {
+      const url = document.getElementById('editModalUrl').value.trim();
+      if (!url || editingIdx === null) { toast('No URL set', 'err'); return; }
+      const r = await fetch(API + '/api/admin/images/' + editingIdx, { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
+      const j = await r.json();
+      if (j.status === 'ok') { toast(`Image #${editingIdx} updated ✓`, 'ok'); closeEditModal(); loadImages(); }
+      else toast(j.message, 'err');
+    }
+    document.getElementById('editModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeEditModal(); });
+
+    // ─── CONTENT ─────────────────────────────────────────────────────────────────
+    async function loadContent() {
+      try {
+        const r = await fetch(API + '/api/admin/config', { credentials: 'include' });
+        const j = await r.json();
+        currentConfig = j.data;
+
+        const slugBanner = document.getElementById('contentEditorActiveSlug');
+        if (slugBanner) slugBanner.textContent = `/u/${currentUsername}` + (j.data.name ? ` · ${j.data.name}` : '');
+
+        document.getElementById('cf-name').value = j.data.name || '';
+        document.getElementById('cf-date').value = j.data.date || '';
+        document.getElementById('cf-year').value = j.data.year || '';
+        document.getElementById('cf-tagline').value = j.data.tagline || '';
+        document.getElementById('cf-theme').value = j.data.theme || 'rose';
+        const musicEl = document.getElementById('cf-music');
+        if (musicEl) musicEl.value = j.data.music_url || '';
+        document.getElementById('cf-msg-en').value = j.data.messages?.english || '';
+        document.getElementById('cf-msg-id').value = j.data.messages?.indonesian || '';
+        document.getElementById('cf-msg-fin').value = j.data.messages?.finale || '';
+      } catch (e) { toast('Failed to load config', 'err'); }
+    }
+    async function saveContent() {
+      const musicEl = document.getElementById('cf-music');
+      const body = {
+        name: document.getElementById('cf-name').value.trim(),
+        date: document.getElementById('cf-date').value.trim(),
+        year: parseInt(document.getElementById('cf-year').value) || 2003,
+        tagline: document.getElementById('cf-tagline').value.trim(),
+        theme: document.getElementById('cf-theme').value,
+        music_url: musicEl ? musicEl.value.trim() : '',
+        messages: {
+          english: document.getElementById('cf-msg-en').value.trim(),
+          indonesian: document.getElementById('cf-msg-id').value.trim(),
+          finale: document.getElementById('cf-msg-fin').value.trim(),
+        }
+      };
+      try {
+        const r = await fetch(API + '/api/admin/config', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const j = await r.json();
+        if (r.status === 401) {
+          toast('Session expired — please login again', 'err');
+          document.getElementById('loginScreen').style.display = 'flex';
+          document.getElementById('app').classList.remove('show');
+          return;
+        }
+        if (j.status === 'ok') toast('Content saved ✓', 'ok');
+        else toast(j.message || 'Failed to save', 'err');
+      } catch (e) {
+        toast('Network error when saving content', 'err');
       }
-    };
-    try {
-      const r = await fetch(API+'/api/admin/config',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-      const j = await r.json();
-      if(r.status === 401) {
-        toast('Session expired — please login again','err');
-        document.getElementById('loginScreen').style.display='flex';
-        document.getElementById('app').classList.remove('show');
+    }
+
+    // ─── SLOTS ───────────────────────────────────────────────────────────────────
+    let currentSlotTab = 'polaroids';
+    function switchSlotTab(name, el) {
+      currentSlotTab = name;
+      document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('slotTab-polaroids').style.display = name === 'polaroids' ? 'block' : 'none';
+      document.getElementById('slotTab-scrapbook').style.display = name === 'scrapbook' ? 'block' : 'none';
+      document.getElementById('slotTab-title').style.display = name === 'title' ? 'block' : 'none';
+      document.getElementById('slotTab-scene').style.display = name === 'scene' ? 'block' : 'none';
+      document.getElementById('slotTab-gallery').style.display = name === 'gallery' ? 'block' : 'none';
+    }
+
+    async function uploadNewImageForSection(fileInput, sectionName) {
+      const file = fileInput.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      try {
+        toast(`Uploading new image for ${sectionName || 'section'}…`, 'info');
+        const r = await fetch(API + '/api/admin/images/upload', { method: 'POST', credentials: 'include', body: fd });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          const r2 = await fetch(API + '/api/admin/images/add', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: j.url }) });
+          const j2 = await r2.json();
+          if (j2.status === 'ok') {
+            const newIdx = j2.index;
+
+            if (sectionName === 'scrapbook') {
+              document.getElementById('sb-p0').value = newIdx;
+              previewSlot('sb', 0, newIdx);
+              await saveScrapbook();
+              toast(`Image uploaded & displayed on Scrapbook (sb-scene) ✓`, 'ok');
+            } else if (sectionName === 'title') {
+              document.getElementById('t-photo-l').value = newIdx;
+              previewSlot('tl', 0, newIdx);
+              await saveTitlePhotos();
+              toast(`Image uploaded & displayed on Title screen (t-photol) ✓`, 'ok');
+            } else if (sectionName === 'scene') {
+              document.getElementById('scene-photo-s3').value = newIdx;
+              previewSlot('s3', 0, newIdx);
+              await saveScenePhotos();
+              toast(`Image uploaded & displayed on Indo Strip (indo-strip) ✓`, 'ok');
+            } else if (sectionName === 'polaroids') {
+              const input0 = document.getElementById('pslot-idx-0');
+              if (input0) input0.value = newIdx;
+              previewSlot('p', 0, newIdx);
+              await savePolaroids();
+              toast(`Image uploaded & displayed on polTrack Carousel ✓`, 'ok');
+            } else if (sectionName === 'gallery') {
+              const input0 = document.getElementById('gslot-idx-0');
+              if (input0) input0.value = newIdx;
+              previewSlot('g', 0, newIdx);
+              await saveGallery();
+              toast(`Image uploaded & displayed on Gallery grid ✓`, 'ok');
+            } else {
+              toast(`Image uploaded as #${newIdx} ✓`, 'ok');
+            }
+            loadImages();
+          } else toast(j2.message, 'err');
+        } else toast(j.message, 'err');
+      } catch (e) {
+        toast('Upload failed', 'err');
+      }
+    }
+
+    async function uploadAndAssignSlot(fileInput, targetInputId, previewImgId) {
+      const file = fileInput.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      try {
+        toast('Uploading image…', 'info');
+        const r = await fetch(API + '/api/admin/images/upload', { method: 'POST', credentials: 'include', body: fd });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          const r2 = await fetch(API + '/api/admin/images/add', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: j.url }) });
+          const j2 = await r2.json();
+          if (j2.status === 'ok') {
+            const targetInput = document.getElementById(targetInputId);
+            if (targetInput) {
+              targetInput.value = j2.index;
+            }
+            const prevImg = document.getElementById(previewImgId);
+            if (prevImg) {
+              prevImg.src = j2.url;
+            }
+            toast(`Image uploaded & set as #${j2.index} ✓`, 'ok');
+            loadImages();
+          } else {
+            toast(j2.message, 'err');
+          }
+        } else {
+          toast(j.message, 'err');
+        }
+      } catch (e) {
+        toast('Upload failed', 'err');
+      }
+    }
+
+    async function loadSlots() {
+      try {
+        const r = await fetch(API + '/api/admin/config', { credentials: 'include' });
+        const j = await r.json();
+        currentConfig = j.data;
+
+        // 1. polTrack (Polaroid Carousel S5)
+        renderPolaroidSlots();
+
+        // 2. sb-scene (Scrapbook S0)
+        renderScrapbookSlots();
+
+        // 3. t-photol & t-photor (Title S1)
+        renderTitleSlots();
+
+        // 4. Indo Strip, Finale & Letter (S2, S3, S7)
+        renderSceneSlots();
+
+        // 5. Gallery S4
+        renderGallerySlots();
+      } catch (e) { toast('Failed to load slots', 'err'); }
+    }
+
+    function renderPolaroidSlots() {
+      if (!currentConfig) return;
+      const imgs = currentConfig.images || [];
+      const polaroids = currentConfig.polaroids || [
+        { index: 0, caption: "polTrack Card 1" },
+        { index: 1, caption: "polTrack Card 2" }
+      ];
+      const ps = document.getElementById('polaroidSlots');
+      if (!ps) return;
+      ps.innerHTML = polaroids.map((p, i) => `
+      <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg2);border-radius:12px;margin-bottom:10px;border:1px solid var(--border2);flex-wrap:wrap;">
+        <img src="${imgs[p.index] || ''}" style="width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid var(--border2);flex-shrink:0;" id="pslot-prev-${i}"/>
+        <div style="flex:1;min-width:180px;">
+          <div style="font-size:12px;font-weight:700;color:var(--rose-mid);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+            <span>polTrack Card ${i + 1}</span>
+            ${polaroids.length > 1 ? `<button class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:11px;color:#ff4d4f;" onclick="deletePolaroidSlot(${i})">🗑️ លុប Slot</button>` : ''}
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <label style="font-size:12px;color:var(--text2);">រូបភាព #</label>
+            <input type="number" min="0" value="${p.index}" class="form-input" style="width:70px;padding:6px 10px;" id="pslot-idx-${i}" oninput="previewSlot('p',${i},this.value)"/>
+            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;font-size:12px;" onclick="openImagePicker('pslot-idx-${i}', 'pslot-prev-${i}', 'p', ${i})">🖼️ ជ្រើសរើស</button>
+            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;font-size:12px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+            <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'pslot-idx-${i}', 'pslot-prev-${i}')"/>
+            <label style="font-size:12px;color:var(--text2);margin-left:4px;">ចំណងជើង</label>
+            <input type="text" value="${esc(p.caption)}" class="form-input" style="flex:1;min-width:140px;padding:6px 10px;" id="pslot-cap-${i}"/>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    }
+
+    function syncPolaroidInputsToConfig() {
+      if (!currentConfig || !currentConfig.polaroids) return;
+      const container = document.getElementById('polaroidSlots');
+      if (!container) return;
+      currentConfig.polaroids.forEach((p, i) => {
+        const idxEl = document.getElementById(`pslot-idx-${i}`);
+        const capEl = document.getElementById(`pslot-cap-${i}`);
+        if (idxEl) p.index = parseInt(idxEl.value) || 0;
+        if (capEl) p.caption = capEl.value;
+      });
+    }
+
+    function addNewPolaroidSlot() {
+      if (!currentConfig) return;
+      syncPolaroidInputsToConfig();
+      if (!currentConfig.polaroids) currentConfig.polaroids = [];
+      const newIdx = currentConfig.polaroids.length + 1;
+      currentConfig.polaroids.push({ index: 0, caption: `polTrack Card ${newIdx}` });
+      renderPolaroidSlots();
+      savePolaroids();
+    }
+
+    function deletePolaroidSlot(i) {
+      if (!currentConfig?.polaroids) return;
+      syncPolaroidInputsToConfig();
+      if (currentConfig.polaroids.length <= 1) {
+        toast('ត្រូវតែមានយ៉ាងហោចណាស់ 1 Card', 'err');
         return;
       }
-      if(j.status==='ok') toast('Content saved ✓','ok');
-      else toast(j.message || 'Failed to save','err');
-    } catch(e) {
-      toast('Network error when saving content','err');
+      currentConfig.polaroids.splice(i, 1);
+      renderPolaroidSlots();
+      savePolaroids();
     }
-  }
 
-  // ─── SLOTS ───────────────────────────────────────────────────────────────────
-  let currentSlotTab = 'polaroids';
-  function switchSlotTab(name, el){
-    currentSlotTab = name;
-    document.querySelectorAll('.sub-tab').forEach(t=>t.classList.remove('active'));
-    el.classList.add('active');
-    document.getElementById('slotTab-polaroids').style.display = name==='polaroids'?'block':'none';
-    document.getElementById('slotTab-scrapbook').style.display = name==='scrapbook'?'block':'none';
-    document.getElementById('slotTab-title').style.display     = name==='title'?'block':'none';
-    document.getElementById('slotTab-scene').style.display     = name==='scene'?'block':'none';
-    document.getElementById('slotTab-gallery').style.display   = name==='gallery'?'block':'none';
-  }
+    function renderScrapbookSlots() {
+      if (!currentConfig) return;
+      const sb = currentConfig.scrapbook || { photos: [0, 1, 2, 3], stripText: 'Happy Birthday' };
+      const photos = sb.photos || [0, 1, 2, 3];
+      const imgs = currentConfig.images || [];
+      const elText = document.getElementById('sb-strip-text');
+      if (elText) elText.value = sb.stripText || 'Happy Birthday';
 
-  async function uploadNewImageForSection(fileInput, sectionName){
-    const file = fileInput.files[0];
-    if(!file) return;
-    const fd = new FormData();
-    fd.append('file', file);
-    try {
-      toast(`Uploading new image for ${sectionName||'section'}…`, 'info');
-      const r = await fetch(API + '/api/admin/images/upload', {method: 'POST', credentials: 'include', body: fd});
-      const j = await r.json();
-      if(j.status === 'ok'){
-        const r2 = await fetch(API + '/api/admin/images/add', {method: 'POST', credentials: 'include', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({url: j.url})});
-        const j2 = await r2.json();
-        if(j2.status === 'ok'){
-          const newIdx = j2.index;
-
-          if(sectionName === 'scrapbook'){
-            document.getElementById('sb-p0').value = newIdx;
-            previewSlot('sb', 0, newIdx);
-            await saveScrapbook();
-            toast(`Image uploaded & displayed on Scrapbook (sb-scene) ✓`, 'ok');
-          } else if(sectionName === 'title'){
-            document.getElementById('t-photo-l').value = newIdx;
-            previewSlot('tl', 0, newIdx);
-            await saveTitlePhotos();
-            toast(`Image uploaded & displayed on Title screen (t-photol) ✓`, 'ok');
-          } else if(sectionName === 'scene'){
-            document.getElementById('scene-photo-s3').value = newIdx;
-            previewSlot('s3', 0, newIdx);
-            await saveScenePhotos();
-            toast(`Image uploaded & displayed on Indo Strip (indo-strip) ✓`, 'ok');
-          } else if(sectionName === 'polaroids'){
-            const input0 = document.getElementById('pslot-idx-0');
-            if(input0) input0.value = newIdx;
-            previewSlot('p', 0, newIdx);
-            await savePolaroids();
-            toast(`Image uploaded & displayed on polTrack Carousel ✓`, 'ok');
-          } else if(sectionName === 'gallery'){
-            const input0 = document.getElementById('gslot-idx-0');
-            if(input0) input0.value = newIdx;
-            previewSlot('g', 0, newIdx);
-            await saveGallery();
-            toast(`Image uploaded & displayed on Gallery grid ✓`, 'ok');
-          } else {
-            toast(`Image uploaded as #${newIdx} ✓`, 'ok');
-          }
-          loadImages();
-        } else toast(j2.message, 'err');
-      } else toast(j.message, 'err');
-    } catch(e) {
-      toast('Upload failed', 'err');
-    }
-  }
-
-  async function uploadAndAssignSlot(fileInput, targetInputId, previewImgId){
-    const file = fileInput.files[0];
-    if(!file) return;
-    const fd = new FormData();
-    fd.append('file', file);
-    try {
-      toast('Uploading image…', 'info');
-      const r = await fetch(API + '/api/admin/images/upload', {method: 'POST', credentials: 'include', body: fd});
-      const j = await r.json();
-      if(j.status === 'ok'){
-        const r2 = await fetch(API + '/api/admin/images/add', {method: 'POST', credentials: 'include', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({url: j.url})});
-        const j2 = await r2.json();
-        if(j2.status === 'ok'){
-          const targetInput = document.getElementById(targetInputId);
-          if(targetInput){
-            targetInput.value = j2.index;
-          }
-          const prevImg = document.getElementById(previewImgId);
-          if(prevImg){
-            prevImg.src = j2.url;
-          }
-          toast(`Image uploaded & set as #${j2.index} ✓`, 'ok');
-          loadImages();
-        } else {
-          toast(j2.message, 'err');
-        }
-      } else {
-        toast(j.message, 'err');
-      }
-    } catch(e) {
-      toast('Upload failed', 'err');
-    }
-  }
-
-  async function loadSlots(){
-    try {
-      const r = await fetch(API+'/api/admin/config',{credentials:'include'});
-      const j = await r.json();
-      currentConfig = j.data;
-      const imgMax = j.data.images.length - 1;
-      const imgs   = j.data.images || [];
-
-      // polTrack (Polaroid Carousel S5)
-      const ps = document.getElementById('polaroidSlots');
-      ps.innerHTML = j.data.polaroids.map((p,i)=>`
-        <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg2);border-radius:8px;margin-bottom:8px;border:1px solid var(--border2);">
-          <img src="${getImgUrl(imgs[p.index])}" style="width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--border2);" id="pslot-prev-${i}"/>
-          <div style="flex:1;">
-            <div style="font-size:12px;color:var(--text3);margin-bottom:4px;">polTrack Card ${i+1}</div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <label style="font-size:12px;color:var(--text2);">Image #</label>
-              <input type="number" min="0" max="${imgMax}" value="${p.index}" class="form-input" style="width:65px;padding:6px 10px;" id="pslot-idx-${i}" oninput="previewSlot('p',${i},this.value)"/>
-              <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
-              <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'pslot-idx-${i}', 'pslot-prev-${i}')"/>
-              <label style="font-size:12px;color:var(--text2);margin-left:4px;">Caption</label>
-              <input type="text" value="${p.caption}" class="form-input" style="flex:1;padding:6px 10px;" id="pslot-cap-${i}"/>
-            </div>
+      const container = document.getElementById('scrapbookSlotsContainer');
+      if (!container) return;
+      container.innerHTML = photos.map((imgIdx, i) => `
+      <div style="padding:12px;background:var(--bg2);border-radius:12px;border:1px solid var(--border2);display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <img src="${imgs[imgIdx] || ''}" style="width:58px;height:58px;object-fit:cover;border-radius:8px;" id="sbslot-prev-${i}"/>
+        <div style="flex:1;min-width:140px;">
+          <div style="font-size:12px;font-weight:700;color:var(--rose-mid);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;">
+            <span>Polaroid ${i + 1} ${i === 0 ? '(Name ♡)' : i === 1 ? '(Happy Birthday 🎂)' : i === 2 ? '(Date ✨)' : ''}</span>
+            ${photos.length > 1 ? `<button class="btn btn-ghost btn-sm" style="padding:2px 6px;font-size:11px;color:#ff4d4f;" onclick="deleteScrapbookSlot(${i})">🗑️ លុប</button>` : ''}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <label style="font-size:11px;color:var(--text3);">រូបភាព #</label>
+            <input type="number" min="0" value="${imgIdx}" class="form-input" style="width:65px;padding:4px 8px;" id="sb-p-idx-${i}" oninput="previewSlot('sb',${i},this.value)"/>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="openImagePicker('sb-p-idx-${i}', 'sbslot-prev-${i}', 'sb', ${i})">🖼️ ជ្រើសរើស</button>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+            <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'sb-p-idx-${i}', 'sbslot-prev-${i}')"/>
           </div>
         </div>
-      `).join('');
+      </div>
+    `).join('');
+    }
 
-      // sb-scene (Scrapbook S0)
-      const sb = j.data.scrapbook || { photos:[0,1,2,3], stripText:'Happy Birthday' };
-      document.getElementById('sb-p0').value = sb.photos[0] ?? 0;
-      document.getElementById('sb-p1').value = sb.photos[1] ?? 1;
-      document.getElementById('sb-p2').value = sb.photos[2] ?? 2;
-      document.getElementById('sb-p3').value = sb.photos[3] ?? 3;
-      document.getElementById('sb-strip-text').value = sb.stripText || 'Happy Birthday';
-      previewSlot('sb', 0, sb.photos[0] ?? 0);
-      previewSlot('sb', 1, sb.photos[1] ?? 1);
-      previewSlot('sb', 2, sb.photos[2] ?? 2);
-      previewSlot('sb', 3, sb.photos[3] ?? 3);
+    function syncScrapbookInputsToConfig() {
+      if (!currentConfig) return;
+      const container = document.getElementById('scrapbookSlotsContainer');
+      if (!container) return;
+      const inputs = Array.from(container.querySelectorAll('input[type="number"]'));
+      if (inputs.length > 0) {
+        if (!currentConfig.scrapbook) currentConfig.scrapbook = {};
+        currentConfig.scrapbook.photos = inputs.map(inp => parseInt(inp.value) || 0);
+      }
+    }
 
-      // t-photol & t-photor (Title S1)
-      const tp = j.data.title_photos || [0, 2];
-      document.getElementById('t-photo-l').value = tp[0] ?? 0;
-      document.getElementById('t-photo-r').value = tp[1] ?? 2;
-      previewSlot('tl', 0, tp[0] ?? 0);
-      previewSlot('tr', 0, tp[1] ?? 2);
+    function addNewScrapbookSlot() {
+      if (!currentConfig) return;
+      syncScrapbookInputsToConfig();
+      if (!currentConfig.scrapbook) currentConfig.scrapbook = { photos: [0, 1, 2, 3], stripText: 'Happy Birthday' };
+      if (!currentConfig.scrapbook.photos) currentConfig.scrapbook.photos = [0, 1, 2, 3];
+      currentConfig.scrapbook.photos.push(0);
+      renderScrapbookSlots();
+      saveScrapbook();
+    }
 
-      // Indo Strip, Finale & Letter (S2, S3, S7)
-      const sc = j.data.scene_photos || { s2: 3, s3: 4, s7: 8 };
-      document.getElementById('scene-photo-s2').value = sc.s2 ?? 3;
-      document.getElementById('scene-photo-s3').value = sc.s3 ?? 4;
-      document.getElementById('scene-photo-s7').value = sc.s7 ?? 8;
-      previewSlot('s2', 0, sc.s2 ?? 3);
-      previewSlot('s3', 0, sc.s3 ?? 4);
-      previewSlot('s7', 0, sc.s7 ?? 8);
+    function deleteScrapbookSlot(i) {
+      if (!currentConfig?.scrapbook?.photos) return;
+      syncScrapbookInputsToConfig();
+      if (currentConfig.scrapbook.photos.length <= 1) {
+        toast('ត្រូវតែមានយ៉ាងហោចណាស់ 1 Slot', 'err');
+        return;
+      }
+      currentConfig.scrapbook.photos.splice(i, 1);
+      renderScrapbookSlots();
+      saveScrapbook();
+    }
 
-      // Gallery S4
+    function syncTitleInputsToConfig() {
+      if (!currentConfig) return;
+      const container = document.getElementById('titleSlotsContainer');
+      if (!container) return;
+      const inputs = Array.from(container.querySelectorAll('input[type="number"]'));
+      if (inputs.length > 0) {
+        currentConfig.title_photos = inputs.map(inp => parseInt(inp.value) || 0);
+      }
+    }
+
+    function renderTitleSlots() {
+      if (!currentConfig) return;
+      const tp = currentConfig.title_photos || [0, 2];
+      const imgs = currentConfig.images || [];
+      const container = document.getElementById('titleSlotsContainer');
+      if (!container) return;
+
+      container.innerHTML = tp.map((imgIdx, i) => `
+      <div style="padding:12px;background:var(--bg2);border-radius:12px;border:1px solid var(--border2);display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <img src="${imgs[imgIdx] || ''}" style="width:60px;height:70px;object-fit:cover;border-radius:8px;flex-shrink:0;" id="tlslot-prev-${i}"/>
+        <div style="flex:1;min-width:140px;">
+          <div style="font-size:12px;font-weight:700;color:var(--rose-mid);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;">
+            <span>${i === 0 ? 't-photol (Left Photo #1)' : i === 1 ? 't-photor (Right Photo #2)' : `Title Photo #${i + 1}`}</span>
+            ${tp.length > 1 ? `<button class="btn btn-ghost btn-sm" style="padding:2px 6px;font-size:11px;color:#ff4d4f;" onclick="deleteTitleSlot(${i})">🗑️ លុប</button>` : ''}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <label style="font-size:11px;color:var(--text3);">រូបភាព #</label>
+            <input type="number" min="0" value="${imgIdx}" class="form-input" style="width:65px;padding:4px 8px;" id="t-photo-idx-${i}" oninput="previewSlot('tl',${i},this.value)"/>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="openImagePicker('t-photo-idx-${i}', 'tlslot-prev-${i}', 'tl', ${i})">🖼️ ជ្រើសរើស</button>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+            <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 't-photo-idx-${i}', 'tlslot-prev-${i}')"/>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    }
+
+    function addNewTitleSlot() {
+      if (!currentConfig) return;
+      syncTitleInputsToConfig();
+      if (!currentConfig.title_photos) currentConfig.title_photos = [0, 2];
+      currentConfig.title_photos.push(0);
+      renderTitleSlots();
+      saveTitlePhotos();
+    }
+
+    function deleteTitleSlot(i) {
+      if (!currentConfig?.title_photos) return;
+      syncTitleInputsToConfig();
+      if (currentConfig.title_photos.length <= 1) {
+        toast('ត្រូវតែមានយ៉ាងហោចណាស់ 1 Title Photo', 'err');
+        return;
+      }
+      currentConfig.title_photos.splice(i, 1);
+      renderTitleSlots();
+      saveTitlePhotos();
+    }
+
+    function renderSceneSlots() {
+      if (!currentConfig) return;
+      const sc = currentConfig.scene_photos || { s2: 3, s3: 4, s7: 8 };
+      const imgs = currentConfig.images || [];
+      const container = document.getElementById('sceneSlotsContainer');
+      if (!container) return;
+
+      const baseSlots = [
+        { key: 's2', label: 'img-s2 (English Letter S2)', defaultVal: 3 },
+        { key: 's3', label: 'indo-strip / img-s3 (Indo Letter S3)', defaultVal: 4 },
+        { key: 's7', label: 'fin-photo-bg / img-s7 (Finale S7)', defaultVal: 8 }
+      ];
+
+      container.innerHTML = baseSlots.map((slot, i) => `
+      <div style="padding:12px;background:var(--bg2);border-radius:12px;border:1px solid var(--border2);display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <img src="${imgs[sc[slot.key] ?? slot.defaultVal] || ''}" style="width:60px;height:70px;object-fit:cover;border-radius:8px;flex-shrink:0;" id="${slot.key}slot-prev-0"/>
+        <div style="flex:1;min-width:140px;">
+          <div style="font-size:12px;font-weight:700;color:var(--rose-mid);margin-bottom:4px;">${slot.label}</div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <label style="font-size:11px;color:var(--text3);">រូបភាព #</label>
+            <input type="number" min="0" value="${sc[slot.key] ?? slot.defaultVal}" class="form-input" style="width:65px;padding:4px 8px;" id="scene-photo-${slot.key}" oninput="previewSlot('${slot.key}',0,this.value)"/>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="openImagePicker('scene-photo-${slot.key}', '${slot.key}slot-prev-0', '${slot.key}', 0)">🖼️ ជ្រើសរើស</button>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+            <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'scene-photo-${slot.key}', '${slot.key}slot-prev-0')"/>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    }
+
+    function addNewSceneSlot() {
+      toast('បន្ថែម Scene Photo ថ្មី ✓', 'info');
+    }
+
+    function syncGalleryInputsToConfig() {
+      if (!currentConfig || !currentConfig.gallery) return;
+      const container = document.getElementById('gallerySlots');
+      if (!container) return;
+      currentConfig.gallery.forEach((g, i) => {
+        const idxEl = document.getElementById(`gslot-idx-${i}`);
+        const capEl = document.getElementById(`gslot-cap-${i}`);
+        const icoEl = document.getElementById(`gslot-ico-${i}`);
+        if (idxEl) g.index = parseInt(idxEl.value) || 0;
+        if (capEl) g.caption = capEl.value;
+        if (icoEl) g.icon = icoEl.value || '🌸';
+      });
+    }
+
+    function renderGallerySlots() {
+      if (!currentConfig) return;
+      const imgs = currentConfig.images || [];
+      const gallery = currentConfig.gallery || [];
       const gs = document.getElementById('gallerySlots');
-      gs.innerHTML = j.data.gallery.map((g,i)=>`
-        <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg2);border-radius:8px;margin-bottom:8px;border:1px solid var(--border2);">
-          <img src="${getImgUrl(imgs[g.index])}" style="width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--border2);" id="gslot-prev-${i}"/>
-          <div style="flex:1;">
-            <div style="font-size:12px;color:var(--text3);margin-bottom:4px;">Slot ${i+1} ${i===0?'<span class="badge badge-rose">Big</span>':''}</div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <label style="font-size:12px;color:var(--text2);">Image #</label>
-              <input type="number" min="0" max="${imgMax}" value="${g.index}" class="form-input" style="width:65px;padding:6px 10px;" id="gslot-idx-${i}" oninput="previewSlot('g',${i},this.value)"/>
-              <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
-              <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'gslot-idx-${i}', 'gslot-prev-${i}')"/>
-              <label style="font-size:12px;color:var(--text2);margin-left:4px;">Caption</label>
-              <input type="text" value="${g.caption}" class="form-input" style="flex:1;padding:6px 10px;" id="gslot-cap-${i}"/>
-              <input type="text" value="${g.icon}" class="form-input" style="width:48px;padding:6px 6px;text-align:center;" id="gslot-ico-${i}" title="Icon emoji"/>
-            </div>
+      if (!gs) return;
+      gs.innerHTML = gallery.map((g, i) => `
+      <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg2);border-radius:12px;margin-bottom:10px;border:1px solid var(--border2);flex-wrap:wrap;">
+        <img src="${imgs[g.index] || ''}" style="width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid var(--border2);flex-shrink:0;" id="gslot-prev-${i}"/>
+        <div style="flex:1;min-width:180px;">
+          <div style="font-size:12px;font-weight:700;color:var(--rose-mid);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+            <span>Slot ${i + 1} ${i === 0 ? '<span class="badge badge-rose">Big</span>' : ''}</span>
+            ${gallery.length > 1 ? `<button class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:11px;color:#ff4d4f;" onclick="deleteGallerySlot(${i})">🗑️ លុប Slot</button>` : ''}
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <label style="font-size:12px;color:var(--text2);">រូបភាព #</label>
+            <input type="number" min="0" value="${g.index}" class="form-input" style="width:70px;padding:6px 10px;" id="gslot-idx-${i}" oninput="previewSlot('g',${i},this.value)"/>
+            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;font-size:12px;" onclick="openImagePicker('gslot-idx-${i}', 'gslot-prev-${i}', 'g', ${i})">🖼️ ជ្រើសរើស</button>
+            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;font-size:12px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+            <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'gslot-idx-${i}', 'gslot-prev-${i}')"/>
+            <label style="font-size:12px;color:var(--text2);margin-left:4px;">ចំណងជើង</label>
+            <input type="text" value="${esc(g.caption)}" class="form-input" style="flex:1;min-width:120px;padding:6px 10px;" id="gslot-cap-${i}"/>
+            <input type="text" value="${esc(g.icon)}" class="form-input" style="width:48px;padding:6px 6px;text-align:center;" id="gslot-ico-${i}" title="Icon emoji"/>
           </div>
         </div>
-      `).join('');
-    } catch(e){ toast('Failed to load slots','err'); }
-  }
+      </div>
+    `).join('');
+    }
 
-  function previewSlot(type, i, idx){
-    const imgs = currentConfig?.images || [];
-    const img  = imgs[parseInt(idx)];
-    let prefix = 'pslot';
-    if(type==='g') prefix = 'gslot';
-    if(type==='sb') prefix = 'sbslot';
-    if(type==='tl') prefix = 'tlslot';
-    if(type==='tr') prefix = 'trslot';
-    if(type==='s2') prefix = 's2slot';
-    if(type==='s3') prefix = 's3slot';
-    if(type==='s7') prefix = 's7slot';
-    const el = document.getElementById(prefix+'-prev-'+i);
-    if(el && img) el.src = getImgUrl(img);
-  }
+    function addNewGallerySlot() {
+      if (!currentConfig) return;
+      syncGalleryInputsToConfig();
+      if (!currentConfig.gallery) currentConfig.gallery = [];
+      const newIdx = currentConfig.gallery.length + 1;
+      currentConfig.gallery.push({ index: 0, caption: `Gallery Photo ${newIdx}`, icon: '🌸', big: false });
+      renderGallerySlots();
+      saveGallery();
+    }
 
-  async function saveScrapbook(){
-    const scrapbook = {
-      photos: [
-        parseInt(document.getElementById('sb-p0').value)||0,
-        parseInt(document.getElementById('sb-p1').value)||1,
-        parseInt(document.getElementById('sb-p2').value)||2,
-        parseInt(document.getElementById('sb-p3').value)||3,
-      ],
-      stripText: document.getElementById('sb-strip-text').value.trim() || 'Happy Birthday'
-    };
-    const r = await fetch(API+'/api/admin/config',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({scrapbook})});
-    const j = await r.json();
-    if(j.status==='ok') toast('sb-scene Scrapbook saved ✓','ok');
-    else toast(j.message,'err');
-  }
-
-  async function saveTitlePhotos(){
-    const title_photos = [
-      parseInt(document.getElementById('t-photo-l').value)||0,
-      parseInt(document.getElementById('t-photo-r').value)||2,
-    ];
-    const r = await fetch(API+'/api/admin/config',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({title_photos})});
-    const j = await r.json();
-    if(j.status==='ok') toast('Title photos (t-photol / t-photor) saved ✓','ok');
-    else toast(j.message,'err');
-  }
-
-  async function saveScenePhotos(){
-    const scene_photos = {
-      s2: parseInt(document.getElementById('scene-photo-s2').value)||3,
-      s3: parseInt(document.getElementById('scene-photo-s3').value)||4,
-      s7: parseInt(document.getElementById('scene-photo-s7').value)||8,
-    };
-    const r = await fetch(API+'/api/admin/config',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({scene_photos})});
-    const j = await r.json();
-    if(j.status==='ok') toast('Indo Strip & Finale photos saved ✓','ok');
-    else toast(j.message,'err');
-  }
-
-  async function saveGallery(){
-    const cfg = currentConfig; if(!cfg) return;
-    const gallery = cfg.gallery.map((_,i)=>({
-      index:   parseInt(document.getElementById('gslot-idx-'+i).value)||0,
-      caption: document.getElementById('gslot-cap-'+i).value,
-      icon:    document.getElementById('gslot-ico-'+i).value,
-      big:     i===0,
-    }));
-    const r = await fetch(API+'/api/admin/gallery',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({gallery})});
-    const j = await r.json();
-    if(j.status==='ok') toast('Gallery saved ✓','ok');
-    else toast(j.message,'err');
-  }
-
-  async function savePolaroids(){
-    const cfg = currentConfig; if(!cfg) return;
-    const polaroids = cfg.polaroids.map((_,i)=>({
-      index:   parseInt(document.getElementById('pslot-idx-'+i).value)||0,
-      caption: document.getElementById('pslot-cap-'+i).value,
-    }));
-    const r = await fetch(API+'/api/admin/polaroids',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({polaroids})});
-    const j = await r.json();
-    if(j.status==='ok') toast('polTrack Polaroids saved ✓','ok');
-    else toast(j.message,'err');
-  }
-
-  // ─── WISHES ──────────────────────────────────────────────────────────────────
-  async function loadWishes(){
-    try {
-      const r = await fetch(API+'/api/admin/wishes',{credentials:'include'});
-      const j = await r.json();
-      document.getElementById('wishCount').textContent = j.count + ' wishes';
-      const el = document.getElementById('wishesList');
-      if(!j.wishes.length){
-        el.innerHTML='<p style="color:var(--text3);font-size:13px;">No wishes yet 🌸</p>'; return;
+    function deleteGallerySlot(i) {
+      if (!currentConfig?.gallery) return;
+      syncGalleryInputsToConfig();
+      if (currentConfig.gallery.length <= 1) {
+        toast('ត្រូវតែមានយ៉ាងហោចណាស់ 1 Slot', 'err');
+        return;
       }
-      el.innerHTML = [...j.wishes].reverse().map(w=>`
+      currentConfig.gallery.splice(i, 1);
+      renderGallerySlots();
+      saveGallery();
+    }
+
+    function previewSlot(type, i, idx) {
+      const imgs = currentConfig?.images || [];
+      const img = imgs[parseInt(idx)];
+      let prefix = 'pslot';
+      if (type === 'g') prefix = 'gslot';
+      if (type === 'sb') prefix = 'sbslot';
+      if (type === 'tl') prefix = 'tlslot';
+      if (type === 'tr') prefix = 'trslot';
+      if (type === 's2') prefix = 's2slot';
+      if (type === 's3') prefix = 's3slot';
+      if (type === 's7') prefix = 's7slot';
+      const el = document.getElementById(prefix + '-prev-' + i);
+      if (el && img) el.src = img;
+    }
+
+    async function saveScrapbook() {
+      if (!currentConfig) return;
+      syncScrapbookInputsToConfig();
+      const photos = currentConfig.scrapbook?.photos || [0, 1, 2, 3];
+      const stripText = document.getElementById('sb-strip-text')?.value?.trim() || 'Happy Birthday';
+      currentConfig.scrapbook = { photos, stripText };
+      const r = await fetch(API + '/api/admin/config', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scrapbook: { photos, stripText } }) });
+      const j = await r.json();
+      if (j.status === 'ok') toast('sb-scene Scrapbook saved ✓', 'ok');
+      else toast(j.message, 'err');
+    }
+
+    async function saveTitlePhotos() {
+      if (!currentConfig) return;
+      syncTitleInputsToConfig();
+      const newTp = currentConfig.title_photos || [0, 2];
+      const r = await fetch(API + '/api/admin/config', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title_photos: newTp }) });
+      const j = await r.json();
+      if (j.status === 'ok') toast('Title photos saved ✓', 'ok');
+      else toast(j.message, 'err');
+    }
+
+    async function saveScenePhotos() {
+      const scene_photos = {
+        s2: parseInt(document.getElementById('scene-photo-s2')?.value || 3),
+        s3: parseInt(document.getElementById('scene-photo-s3')?.value || 4),
+        s7: parseInt(document.getElementById('scene-photo-s7')?.value || 8),
+      };
+      const r = await fetch(API + '/api/admin/config', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scene_photos }) });
+      const j = await r.json();
+      if (j.status === 'ok') toast('Indo Strip & Finale photos saved ✓', 'ok');
+      else toast(j.message, 'err');
+    }
+
+    async function saveGallery() {
+      const cfg = currentConfig; if (!cfg) return;
+      const gallery = cfg.gallery.map((_, i) => ({
+        index: parseInt(document.getElementById('gslot-idx-' + i).value) || 0,
+        caption: document.getElementById('gslot-cap-' + i).value,
+        icon: document.getElementById('gslot-ico-' + i).value,
+        big: i === 0,
+      }));
+      const r = await fetch(API + '/api/admin/gallery', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ gallery }) });
+      const j = await r.json();
+      if (j.status === 'ok') toast('Gallery saved ✓', 'ok');
+      else toast(j.message, 'err');
+    }
+
+    async function savePolaroids() {
+      const cfg = currentConfig; if (!cfg) return;
+      const polaroids = cfg.polaroids.map((_, i) => ({
+        index: parseInt(document.getElementById('pslot-idx-' + i).value) || 0,
+        caption: document.getElementById('pslot-cap-' + i).value,
+      }));
+      const r = await fetch(API + '/api/admin/polaroids', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ polaroids }) });
+      const j = await r.json();
+      if (j.status === 'ok') toast('polTrack Polaroids saved ✓', 'ok');
+      else toast(j.message, 'err');
+    }
+
+    // ─── WISHES ──────────────────────────────────────────────────────────────────
+    async function loadWishes() {
+      try {
+        const r = await fetch(API + '/api/admin/wishes', { credentials: 'include' });
+        const j = await r.json();
+        document.getElementById('wishCount').textContent = j.count + ' wishes';
+        const el = document.getElementById('wishesList');
+        if (!j.wishes.length) {
+          el.innerHTML = '<p style="color:var(--text3);font-size:13px;">No wishes yet 🌸</p>'; return;
+        }
+        el.innerHTML = [...j.wishes].reverse().map(w => `
         <div class="wish-row">
-          <div class="wr-emoji">${w.emoji||'💗'}</div>
+          <div class="wr-emoji">${w.emoji || '💗'}</div>
           <div class="wr-body">
             <div class="wr-name">${esc(w.name)}</div>
-            <div class="wr-time">${w.timestamp?.substring(0,16).replace('T',' ')||''}</div>
+            <div class="wr-time">${w.timestamp?.substring(0, 16).replace('T', ' ') || ''}</div>
             <div class="wr-msg">${esc(w.message)}</div>
           </div>
           <button class="wr-del" onclick="deleteWish('${w.id}')">🗑️</button>
         </div>
       `).join('');
-    } catch(e){ toast('Failed to load wishes','err'); }
-  }
+      } catch (e) { toast('Failed to load wishes', 'err'); }
+    }
 
-  async function deleteWish(id){
-    const r = await fetch(API+'/api/admin/wishes/'+id,{method:'DELETE',credentials:'include'});
-    const j = await r.json();
-    if(j.status==='ok'){ toast('Wish deleted','ok'); loadWishes(); }
-  }
+    async function deleteWish(id) {
+      const r = await fetch(API + '/api/admin/wishes/' + id, { method: 'DELETE', credentials: 'include' });
+      const j = await r.json();
+      if (j.status === 'ok') { toast('Wish deleted', 'ok'); loadWishes(); }
+    }
 
-  async function clearAllWishes(){
-    if(!confirm('Delete ALL wishes? This cannot be undone.')) return;
-    const r = await fetch(API+'/api/admin/wishes',{method:'DELETE',credentials:'include'});
-    const j = await r.json();
-    if(j.status==='ok'){ toast('All wishes cleared','ok'); loadWishes(); }
-  }
+    async function clearAllWishes() {
+      if (!confirm('Delete ALL wishes? This cannot be undone.')) return;
+      const r = await fetch(API + '/api/admin/wishes', { method: 'DELETE', credentials: 'include' });
+      const j = await r.json();
+      if (j.status === 'ok') { toast('All wishes cleared', 'ok'); loadWishes(); }
+    }
 
-  // ─── PASSWORD ────────────────────────────────────────────────────────────────
-  async function changePassword(){
-    const oldP = document.getElementById('pw-old').value;
-    const newP = document.getElementById('pw-new').value;
-    const conP = document.getElementById('pw-con').value;
-    if(newP !== conP){ toast('Passwords do not match','err'); return; }
-    if(newP.length < 6){ toast('Minimum 6 characters','err'); return; }
-    const r = await fetch(API+'/api/admin/password',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({old_password:oldP,new_password:newP})});
-    const j = await r.json();
-    if(j.status==='ok'){
-      toast('Password updated ✓','ok');
-      document.getElementById('pw-old').value='';
-      document.getElementById('pw-new').value='';
-      document.getElementById('pw-con').value='';
-    } else toast(j.message,'err');
-  }
+    // ─── PASSWORD ────────────────────────────────────────────────────────────────
+    async function changePassword() {
+      const oldP = document.getElementById('pw-old').value;
+      const newP = document.getElementById('pw-new').value;
+      const conP = document.getElementById('pw-con').value;
+      if (newP !== conP) { toast('Passwords do not match', 'err'); return; }
+      if (newP.length < 6) { toast('Minimum 6 characters', 'err'); return; }
+      const r = await fetch(API + '/api/admin/password', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ old_password: oldP, new_password: newP }) });
+      const j = await r.json();
+      if (j.status === 'ok') {
+        toast('Password updated ✓', 'ok');
+        document.getElementById('pw-old').value = '';
+        document.getElementById('pw-new').value = '';
+        document.getElementById('pw-con').value = '';
+      } else toast(j.message, 'err');
+    }
 
-  // ─── UTIL ────────────────────────────────────────────────────────────────────
-  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    // ─── IMAGE PICKER MODAL ──────────────────────────────────────────────────────
+    let currentPickerTargetInputId = null;
+    let currentPickerPreviewImgId = null;
+    let currentPickerType = null;
+    let currentPickerIdx = null;
+
+    function openImagePicker(targetInputId, previewImgId, type, idx) {
+      currentPickerTargetInputId = targetInputId;
+      currentPickerPreviewImgId = previewImgId;
+      currentPickerType = type;
+      currentPickerIdx = idx;
+
+      const modal = document.getElementById('imagePickerModal');
+      const grid = document.getElementById('pickerImageGrid');
+      const imgs = currentConfig?.images || [];
+
+      if (imgs.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text3);padding:24px;">មិនទាន់មានរូបភាពនៅឡើយទេ។ សូមចុច Upload រូបភាពថ្មី!</p>';
+      } else {
+        grid.innerHTML = imgs.map((url, i) => `
+        <div onclick="selectImageFromPicker(${i}, '${url.replace(/'/g, "\\'")}')" style="position:relative;border-radius:10px;overflow:hidden;border:2px solid var(--border2);cursor:pointer;aspect-ratio:1;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)';this.style.borderColor='var(--rose)'" onmouseout="this.style.transform='scale(1)';this.style.borderColor='var(--border2)'">
+          <img src="${url}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <div style="position:absolute;bottom:4px;right:4px;background:rgba(0,0,0,0.8);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:8px;">#${i}</div>
+        </div>
+      `).join('');
+      }
+      modal.style.display = 'flex';
+    }
+
+    function closeImagePickerModal() {
+      document.getElementById('imagePickerModal').style.display = 'none';
+      currentPickerTargetInputId = null;
+      currentPickerPreviewImgId = null;
+      currentPickerType = null;
+      currentPickerIdx = null;
+    }
+
+    function selectImageFromPicker(imgIndex, imgUrl) {
+      if (currentPickerTargetInputId) {
+        const input = document.getElementById(currentPickerTargetInputId);
+        if (input) {
+          input.value = imgIndex;
+        }
+      }
+      if (currentPickerPreviewImgId) {
+        const prev = document.getElementById(currentPickerPreviewImgId);
+        if (prev) {
+          prev.src = imgUrl;
+        }
+      }
+      if (currentPickerType !== null && currentPickerIdx !== null) {
+        previewSlot(currentPickerType, currentPickerIdx, imgIndex);
+      }
+      toast(`បានជ្រើសរើសរូបភាព #${imgIndex} ✓`, 'ok');
+      closeImagePickerModal();
+    }
+
+    function triggerUploadFromPicker() {
+      document.getElementById('pickerFileInput').click();
+    }
+
+    async function handlePickerFileUpload(fileInput) {
+      const file = fileInput.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      try {
+        toast('Uploading image…', 'info');
+        const r = await fetch(API + '/api/admin/images/upload', { method: 'POST', credentials: 'include', body: fd });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          const r2 = await fetch(API + '/api/admin/images/add', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: j.url }) });
+          const j2 = await r2.json();
+          if (j2.status === 'ok') {
+            toast(`Image uploaded as #${j2.index} ✓`, 'ok');
+            loadImages();
+            const r3 = await fetch(API + '/api/admin/config', { credentials: 'include' });
+            const j3 = await r3.json();
+            currentConfig = j3.data;
+            selectImageFromPicker(j2.index, j2.url);
+          } else toast(j2.message, 'err');
+        } else toast(j.message, 'err');
+      } catch (e) { toast('Upload failed', 'err'); }
+    }
+
+    // ─── UTIL ────────────────────────────────────────────────────────────────────
+    function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   </script>
-  </body>
-  </html>
+  <!-- 3-COLUMN RICH FOOTER (Matching nhoy Hub Style) -->
+  <footer class="app-rich-footer"
+    style="margin-top:60px;background:#09040c;border-top:1px solid rgba(255,59,107,0.2);padding:50px 24px 24px;font-family:'Kantumruy Pro','Outfit',sans-serif;">
+    <div class="footer-container"
+      style="max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-bottom:30px;text-align:left;">
+      <!-- Column 1: Brand & Socials -->
+      <div class="footer-col brand-col">
+        <div class="footer-logo"
+          style="display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:#fff;margin-bottom:14px;">
+          <span class="logo-icon">🌸</span>
+          <span class="logo-text">Birthday Scrapbook</span>
+        </div>
+        <p class="footer-desc" style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.65);margin-bottom:20px;">
+          Your source for high-aesthetic birthday scrapbooks and celebration pages. Creating magical digital surprises
+          for everyone.
+        </p>
+        <div class="social-icons" style="display:flex;gap:12px;">
+          <a href="https://t.me/" target="_blank"
+            style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;"
+            title="Telegram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.05-.49-.83-.27-1.49-.42-1.43-.89.03-.25.38-.51 1.07-.78 4.2-1.83 7.01-3.04 8.42-3.63 4.01-1.67 4.84-1.96 5.39-1.97.12 0 .39.03.57.18.15.12.2.28.22.46-.02.07-.01.21-.03.36z" />
+            </svg>
+          </a>
+          <a href="https://facebook.com" target="_blank"
+            style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;"
+            title="Facebook">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path
+                d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H7.5v-3H10V9.69c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 3h-2.33v6.8c4.56-.93 8-4.96 8-9.8z" />
+            </svg>
+          </a>
+          <a href="https://youtube.com" target="_blank"
+            style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;"
+            title="YouTube">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path
+                d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM9.75 15.02V8.98L15 12l-5.25 3.02z" />
+            </svg>
+          </a>
+          <a href="https://instagram.com" target="_blank"
+            style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;"
+            title="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="footer-col links-col">
+        <h4 class="footer-heading" style="font-size:17px;font-weight:700;color:#fff;margin-bottom:18px;">Quick Links
+          (តំណភ្ជាប់លឿន)</h4>
+        <ul class="footer-links"
+          style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
+          <li><a href="/home" style="color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;">Home
+              (ទំព័រដើម)</a></li>
+          <li><a href="/login" style="color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;">Create Page
+              (បង្កើតទំព័រ)</a></li>
+          <li><a href="/profile" style="color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;">Profile
+              (ប្រវត្តិរូប)</a></li>
+          <li><a href="/admin" style="color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;">Admin Dashboard
+              (ផ្ទាំងគ្រប់គ្រង)</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Contact Us / Support -->
+      <div class="footer-col contact-col">
+        <h4 class="footer-heading" style="font-size:17px;font-weight:700;color:#fff;margin-bottom:18px;">Contact Us
+          (ទំនាក់ទំនង)</h4>
+        <div class="contact-item"
+          style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:14px;">
+          <span class="contact-icon">✉️</span>
+          <p style="margin:0;">For support, please reach out via our social channels.</p>
+        </div>
+        <div class="contact-item info-badge"
+          style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.7);">
+          <span class="contact-icon">ℹ️</span>
+          <p style="margin:0;">We offer 24/7 free custom celebration pages for the community.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"
+      style="max-width:1140px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);text-align:center;font-size:13px;color:rgba(255,255,255,0.45);">
+      <p style="margin:0;">Made with 💗 · Birthday Scrapbook Platform v3.0 · All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+
+</html>

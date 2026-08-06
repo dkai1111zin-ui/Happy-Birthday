@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Profile — Birthday App 🌸</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👤</text></svg>" />
 
   <!-- Open Graph / Social Share Meta Tags (dynamic via JS) -->
   <meta property="og:type" content="website" />
@@ -14,8 +15,12 @@
   <meta property="og:url" id="og-url" content="" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <!-- Flaticon UIcons & FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300..700;1,300..700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap"
     rel="stylesheet" />
 
   <style>
@@ -45,7 +50,7 @@
 
     html,
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Kantumruy Pro', 'DM Sans', sans-serif;
       background: var(--cream);
       color: var(--text);
       min-height: 100vh;
@@ -137,6 +142,21 @@
     .topnav-links a:hover {
       background: var(--rose-light);
       color: var(--rose);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: rgba(232, 64, 106, 0.08);
+      border: 1px solid rgba(232, 64, 106, 0.25);
+      border-radius: 10px;
+      color: var(--rose);
+      font-size: 18px;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
     }
 
     .topnav-links .btn-nav {
@@ -1171,6 +1191,26 @@
       .topnav {
         padding: 14px 18px;
       }
+      .mobile-menu-toggle {
+        display: flex;
+      }
+      .topnav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(253, 248, 240, 0.98);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(232, 64, 106, 0.15);
+        padding: 16px 20px;
+        flex-direction: column;
+        gap: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+      .topnav-links.active {
+        display: flex;
+      }
       .profile-hero {
         padding: 40px 16px 36px;
       }
@@ -1217,11 +1257,13 @@
 
   <!-- NAV -->
   <nav class="topnav">
-    <a href="/" class="topnav-logo">🌸 Birthday Celebration</a>
-    <div class="topnav-links">
-      <a href="/">Home</a>
-      <a href="/admin" style="display:none;">Admin</a>
-      <a href="/" class="btn-nav">View Celebration 🎉</a>
+    <a href="/home" class="topnav-logo">🌸 Birthday Celebration</a>
+    <button class="mobile-menu-toggle" id="profileMenuBtn" onclick="toggleProfileMenu()" aria-label="Toggle Menu">☰</button>
+    <div class="topnav-links" id="profileNavLinks">
+      <a href="/home">Home</a>
+      <a href="/admin" class="owner-only-inline" style="display:none;">👑 Admin Dashboard</a>
+      <a href="#" onclick="doLogoutUser(event)" class="owner-only-inline" style="display:none;color:#e8406a;font-weight:600;">↩ Logout</a>
+      <a href="/" id="topNavViewPageBtn" class="btn-nav">View Celebration 🎉</a>
     </div>
   </nav>
 
@@ -1231,27 +1273,44 @@
       <div class="avatar-wrap">
         <div class="avatar-ring">
           <img id="heroAvatar" src="https://i.pinimg.com/736x/0f/86/82/0f8682ae3227fe1ac08660d37698c986.jpg"
-            alt="Birthday Person" />
+            alt="Birthday Profile" />
         </div>
-        <div class="avatar-badge">🎂</div>
+        <div class="avatar-badge" title="Birthday Person">🌸</div>
       </div>
 
       <h1 class="profile-name" id="heroName">Loading…</h1>
-      <p class="profile-handle" id="heroHandle">@birthday · Birthday Person 🌸</p>
-      <p class="profile-bio" id="heroBio">Every moment with you is a treasure ♡<br />Celebrating a beautiful soul on
-        their special day.</p>
+      <p class="profile-handle" id="heroHandle">@birthday · Birthday Celebration 🌸</p>
+      <p class="profile-bio" id="heroBio">Every moment with you is a treasure ♡<br />Celebrating a beautiful soul on their special day.</p>
 
       <div class="profile-tags">
+        <span class="ptag" id="ownerBadgeTag" style="display:none;background:#ffe6ee;color:#b81a42;font-weight:700;">👑 Platform Owner</span>
+        <span class="ptag" id="heroOwnerEmail" style="display:none;">✉️ Owner Account</span>
         <span class="ptag" id="heroTagDate">🎂 30 April</span>
-        <span class="ptag">🌸 Birthday Girl</span>
+        <span class="ptag">🌸 Birthday Celebration</span>
         <span class="ptag">💗 Loved & Celebrated</span>
-        <span class="ptag">✨ Special Day</span>
+      </div>
+
+      <!-- OWNER CONTROL BUTTONS (only visible for logged-in owner) -->
+      <div id="ownerControls" style="display:none;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px;">
+        <a href="/admin" style="padding:11px 22px;border-radius:14px;background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;text-decoration:none;font-weight:700;box-shadow:0 6px 20px rgba(232,64,106,0.35);display:inline-flex;align-items:center;gap:8px;">
+          <span>👑 ផ្ទាំងគ្រប់គ្រង Edit Page</span>
+        </a>
+        <a href="/" id="ownerViewPublicBtn" target="_blank" style="padding:11px 22px;border-radius:14px;background:#fff;border:1.5px solid var(--card-border);color:var(--text);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:8px;">
+          <span>🌐 មើលទំព័រសកម្ម</span>
+        </a>
+      </div>
+
+      <!-- VISITOR CONTROL BUTTONS (visible for public visitors) -->
+      <div id="visitorControls" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px;">
+        <a href="/" id="visitorOpenPageBtn" style="padding:11px 22px;border-radius:14px;background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;text-decoration:none;font-weight:700;box-shadow:0 6px 20px rgba(232,64,106,0.35);display:inline-flex;align-items:center;gap:8px;">
+          <span>🎉 ចូលមើលទំព័រថ្ងៃកំណើត (View Celebration)</span>
+        </a>
       </div>
 
       <div class="profile-stats">
         <div class="pstat">
           <div class="pstat-val" id="heroWishes">0</div>
-          <div class="pstat-lbl">Wishes</div>
+          <div class="pstat-lbl">Wishes Received</div>
         </div>
         <div class="pstat">
           <div class="pstat-val" id="heroReactions">0</div>
@@ -1456,14 +1515,54 @@
     let CFG = null;
     let msgEdited = false;   // true when user has manually edited the message
 
-    // ─── INIT ─────────────────────────────────────────────────────────────────────
-    async function init() {
+    function getUserParam(defaultUser) {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('user')) return params.get('user');
+      if (params.has('u')) return params.get('u');
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      if (parts.length >= 2 && parts[0] === 'u') {
+        return parts[1];
+      }
+      return defaultUser || 'candy';
+    }
+
+    async function doLogoutUser(e) {
+      if (e) e.preventDefault();
       try {
-        const r = await fetch(API + '/api/config');
-        CFG = (await r.json()).data;
+        await fetch(API + '/api/auth/logout', { method: 'POST', credentials: 'include' });
+      } catch (err) {}
+      window.location.href = '/home';
+    }
+
+    let isOwner = false;
+
+    // ─── INIT PROFILE (Dynamic Owner vs Visitor View) ─────────────────────────────
+    async function init() {
+      let loggedInUser = null;
+      let loggedInEmail = '';
+      try {
+        const meRes = await fetch(API + '/api/auth/me', { credentials: 'include' });
+        const meJson = await meRes.json();
+        if (meJson.status === 'ok' && meJson.logged_in) {
+          loggedInUser = meJson.username;
+          loggedInEmail = meJson.email || (meJson.username + '@gmail.com');
+        }
+      } catch (e) {}
+
+      const user = getUserParam(loggedInUser);
+      isOwner = !!(loggedInUser && loggedInUser.toLowerCase() === user.toLowerCase());
+
+      try {
+        const r = await fetch(API + '/api/config?user=' + encodeURIComponent(user));
+        const res = await r.json();
+        CFG = res.data;
+        CFG.username = res.user || user;
+        CFG.email = loggedInEmail;
       } catch (e) {
         CFG = {
-          name: 'Anita', date: '30 April', year: 2003,
+          username: user,
+          email: loggedInEmail,
+          name: 'Birthday Person', date: '30 April', year: 2003,
           tagline: 'Every moment with you is a treasure ♡',
           images: ['https://i.pinimg.com/736x/0f/86/82/0f8682ae3227fe1ac08660d37698c986.jpg'],
         };
@@ -1473,30 +1572,81 @@
       setAutoLink();
       liveUpdate();
       buildInviteLink();
-      // Show native share button if supported
       if (navigator.share) document.getElementById('nativeShareBtn').style.display = 'flex';
     }
 
     function applyProfile() {
       const name = CFG.name || 'Birthday Person';
       const date = CFG.date || '30 April';
+      const username = CFG.username || getUserParam();
+      const email = CFG.email || (username + '@gmail.com');
+      
       document.getElementById('heroName').textContent = name;
-      document.getElementById('heroHandle').textContent = '@' + name.toLowerCase().replace(/\s/g, '_') + ' · Birthday Person 🌸';
-      document.getElementById('heroBio').innerHTML = escHtml(CFG.tagline) + '<br/>Celebrating a beautiful soul on their special day.';
+      
+      const publicUrl = '/u/' + encodeURIComponent(username);
+      
+      if (isOwner) {
+        // Logged-in Owner View: Show Owner Buttons
+        document.getElementById('heroHandle').textContent = `👑 @${username} · ${email} · Platform Owner 🌸`;
+        document.getElementById('heroBio').innerHTML = escHtml(CFG.tagline) + '<br/>👑 Owner Dashboard & Birthday Page Hub';
+        
+        document.querySelectorAll('.owner-only-inline').forEach(el => el.style.display = 'inline-block');
+        const ownerCtrl = document.getElementById('ownerControls');
+        if (ownerCtrl) ownerCtrl.style.display = 'flex';
+        const visCtrl = document.getElementById('visitorControls');
+        if (visCtrl) visCtrl.style.display = 'none';
+        
+        const ownerBadge = document.getElementById('ownerBadgeTag');
+        if (ownerBadge) ownerBadge.style.display = 'inline-block';
+        const emailEl = document.getElementById('heroOwnerEmail');
+        if (emailEl) {
+          emailEl.textContent = '✉️ ' + email;
+          emailEl.style.display = 'inline-block';
+        }
+        document.title = `Owner Profile Hub — @${username} 👑`;
+      } else {
+        // Public Visitor View: Hide Important Owner Buttons
+        document.getElementById('heroHandle').textContent = `@${username} · Birthday Celebration 🌸`;
+        document.getElementById('heroBio').innerHTML = escHtml(CFG.tagline) + '<br/>Celebrating a beautiful soul on their special day.';
+        
+        document.querySelectorAll('.owner-only-inline').forEach(el => el.style.display = 'none');
+        const ownerCtrl = document.getElementById('ownerControls');
+        if (ownerCtrl) ownerCtrl.style.display = 'none';
+        const visCtrl = document.getElementById('visitorControls');
+        if (visCtrl) visCtrl.style.display = 'flex';
+        
+        const ownerBadge = document.getElementById('ownerBadgeTag');
+        if (ownerBadge) ownerBadge.style.display = 'none';
+        const emailEl = document.getElementById('heroOwnerEmail');
+        if (emailEl) emailEl.style.display = 'none';
+        document.title = `Happy Birthday ${name} 🌸`;
+      }
+
       const tagDate = document.getElementById('heroTagDate');
       if (tagDate) tagDate.textContent = '🎂 ' + date;
+      
       const img = CFG.images?.[0];
       if (img) { document.getElementById('heroAvatar').src = img; document.getElementById('ogPreviewImg').src = img; }
-      document.title = `Happy Birthday ${name} 🌸`;
+      
       document.getElementById('ogPreviewTitle').textContent = `🎂 Happy Birthday, ${name}!`;
       document.getElementById('ogPreviewDesc').textContent = CFG.tagline;
       document.getElementById('ogPreviewDomain').textContent = window.location.hostname || 'localhost:5000';
+      
+      const topBtn = document.getElementById('topNavViewPageBtn');
+      if (topBtn) topBtn.href = publicUrl;
+      const publicBtn = document.getElementById('ownerViewPublicBtn');
+      if (publicBtn) publicBtn.href = publicUrl;
+      const visitorBtn = document.getElementById('visitorOpenPageBtn');
+      if (visitorBtn) visitorBtn.href = publicUrl;
     }
 
     async function loadStats() {
       try {
+        const user = getUserParam();
         const [cr, wr, cd] = await Promise.all([
-          fetch(API + '/api/reactions'), fetch(API + '/api/wishes'), fetch(API + '/api/countdown')
+          fetch(API + '/api/reactions?user=' + encodeURIComponent(user)),
+          fetch(API + '/api/wishes?user=' + encodeURIComponent(user)),
+          fetch(API + '/api/countdown?user=' + encodeURIComponent(user))
         ]);
         const reactions = await cr.json();
         const wishes = await wr.json();
@@ -1510,8 +1660,8 @@
 
     // ─── AUTO LINK (no input needed) ──────────────────────────────────────────────
     function getBaseUrl() {
-      // Always use window.location.origin + '/' — fully automatic
-      return window.location.origin + '/';
+      const user = CFG?.username || getUserParam();
+      return window.location.origin + '/u/' + encodeURIComponent(user);
     }
 
     function setAutoLink() {
@@ -1681,10 +1831,73 @@
       toastTimer = setTimeout(() => el.className = '', 2800);
     }
 
-    function escHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function toggleProfileMenu() {
+      const links = document.getElementById('profileNavLinks');
+      const btn = document.getElementById('profileMenuBtn');
+      if (links) {
+        const isOpen = links.classList.toggle('active');
+        if (btn) btn.textContent = isOpen ? '✕' : '☰';
+      }
+    }
 
     init();
   </script>
+  <!-- 3-COLUMN RICH FOOTER (Matching nhoy Hub Style) -->
+  <footer class="app-rich-footer" style="margin-top:60px;background:#09040c;border-top:1px solid rgba(255,59,107,0.2);padding:50px 24px 24px;">
+    <div class="footer-container" style="max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-bottom:30px;text-align:left;">
+      <!-- Column 1: Brand & Socials -->
+      <div class="footer-col brand-col">
+        <div class="footer-logo" style="display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:#fff;margin-bottom:14px;">
+          <span class="logo-icon">🌸</span>
+          <span class="logo-text">Birthday Scrapbook</span>
+        </div>
+        <p class="footer-desc" style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.65);margin-bottom:20px;">
+          Your source for high-aesthetic birthday scrapbooks and celebration pages. Creating magical digital surprises for everyone.
+        </p>
+        <div class="social-icons" style="display:flex;gap:12px;">
+          <a href="https://t.me/" target="_blank" style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;" title="Telegram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.05-.49-.83-.27-1.49-.42-1.43-.89.03-.25.38-.51 1.07-.78 4.2-1.83 7.01-3.04 8.42-3.63 4.01-1.67 4.84-1.96 5.39-1.97.12 0 .39.03.57.18.15.12.2.28.22.46-.02.07-.01.21-.03.36z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;" title="Facebook">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H7.5v-3H10V9.69c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 3h-2.33v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;" title="YouTube">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM9.75 15.02V8.98L15 12l-5.25 3.02z"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;" title="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="footer-col links-col">
+        <h4 class="footer-heading" style="font-size:17px;font-weight:700;color:#fff;margin-bottom:18px;">Quick Links (តំណភ្ជាប់លឿន)</h4>
+        <ul class="footer-links" style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
+          <li><a href="/home" style="color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;">Home (ទំព័រដើម)</a></li>
+          <li><a href="/login" style="color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;">Create Page (បង្កើតទំព័រ)</a></li>
+          <li><a href="/profile" style="color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;">Profile (ប្រវត្តិរូប)</a></li>
+          <li><a href="/admin" style="color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;">Admin Dashboard (ផ្ទាំងគ្រប់គ្រង)</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Contact Us / Support -->
+      <div class="footer-col contact-col">
+        <h4 class="footer-heading" style="font-size:17px;font-weight:700;color:#fff;margin-bottom:18px;">Contact Us (ទំនាក់ទំនង)</h4>
+        <div class="contact-item" style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:14px;">
+          <span class="contact-icon">✉️</span>
+          <p style="margin:0;">For support, please reach out via our social channels.</p>
+        </div>
+        <div class="contact-item info-badge" style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.7);">
+          <span class="contact-icon">ℹ️</span>
+          <p style="margin:0;">We offer 24/7 free custom celebration pages for the community.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom" style="max-width:1140px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);text-align:center;font-size:13px;color:rgba(255,255,255,0.45);">
+      <p style="margin:0;">Made with 💗 · Birthday Scrapbook Platform v3.0 · All rights reserved.</p>
+    </div>
+  </footer>
 </body>
 
 </html>

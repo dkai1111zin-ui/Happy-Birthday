@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Owner Login & Creator Hub — Birthday Scrapbook Platform</title>
+  <!-- Flaticon UIcons & FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300..700;1,300..700&family=Dancing+Script:wght@700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose: #e8406a;
+      --rose-dark: #b81a42;
+      --rose-light: #f7a8c0;
+      --rose-pale: #fff0f5;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --dark-bg: #0f0710;
+      --card-bg: rgba(22, 10, 20, 0.82);
+      --glass-border: rgba(232, 64, 106, 0.3);
+      --input-bg: rgba(255, 255, 255, 0.06);
+      --input-border: rgba(255, 255, 255, 0.14);
+      --text-white: #ffffff;
+      --text-soft: #d8c2cf;
+      --text-muted: #a08898;
+      --radius: 28px;
+      --radius-sm: 14px;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
+      background-color: var(--dark-bg);
+      color: var(--text-white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+      padding: 40px 16px;
+    }
+
+    /* BACKGROUND CANVAS FOR FLOATING SAKURA PARTICLES */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* AMBIENT BACKGROUND GLOW ORBS */
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.55;
+      animation: pulseGlow 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      top: -15%;
+      left: -10%;
+      width: 55vw;
+      height: 55vw;
+      background: radial-gradient(circle, #e8406a, #690a29);
+    }
+
+    .orb-2 {
+      bottom: -15%;
+      right: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, #d4af37, #5c4100);
+      animation-delay: -6s;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.15) translate(30px, 20px); }
+    }
+
+    /* MAIN CONTAINER CARD */
+    .auth-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 42px 36px;
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* HEADER */
+    .auth-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .auth-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: floatAnim 3s ease-in-out infinite;
+    }
+
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .auth-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .auth-sub {
+      font-size: 13px;
+      color: var(--text-soft);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* TAB SWITCHER */
+    .tab-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 5px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 26px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-soft);
+      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(232, 64, 106, 0.4);
+    }
+
+    /* FORM ELEMENTS */
+    .form-group {
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      font-size: 16px;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 13px 16px 13px 44px;
+      border-radius: var(--radius-sm);
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-white);
+      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-input:focus {
+      border-color: var(--rose);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 0 4px rgba(232, 64, 106, 0.2);
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      color: var(--text-soft);
+      cursor: pointer;
+      font-size: 14px;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .toggle-pw:hover {
+      opacity: 1;
+    }
+
+    /* BUTTONS */
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: linear-gradient(135deg, var(--rose), #ff5c8a);
+      color: #ffffff;
+      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(232, 64, 106, 0.4);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(232, 64, 106, 0.55);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ERROR / STATUS MSG */
+    .status-msg {
+      margin-top: 14px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 20px;
+      font-weight: 500;
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: none;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: rgba(244, 67, 54, 0.15);
+      border: 1px solid rgba(244, 67, 54, 0.3);
+      color: #ff6b6b;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: rgba(76, 175, 80, 0.15);
+      border: 1px solid rgba(76, 175, 80, 0.3);
+      color: #81c784;
+    }
+
+    /* FOOTER LINKS */
+    .auth-footer {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .auth-link {
+      color: var(--rose-light);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .auth-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* SPINNER */
+    .spin {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* TOAST NOTIFICATION */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 9999;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      max-width: 360px;
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    #toast.ok {
+      background: #112818;
+      border: 1px solid rgba(76, 175, 80, 0.4);
+      color: #a5d6a7;
+    }
+
+    #toast.err {
+      background: #2a1015;
+      border: 1px solid rgba(244, 67, 54, 0.4);
+      color: #ef9a9a;
+    }
+
+    @media (max-width: 480px) {
+      .auth-card {
+        padding: 32px 22px;
+      }
+      .auth-title {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND CANVAS PARTICLES -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- AMBIENT GLOW ORBS -->
+  <div class="glow-bg">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <!-- AUTH CARD CONTAINER -->
+  <div class="auth-card">
+    
+    <div class="auth-header">
+      <span class="auth-icon">🌸</span>
+      <div class="auth-title">អ្នកគ្រប់គ្រង និងអ្នកបង្កើតទំព័រ</div>
+      <div class="auth-sub">បង្កើត និងគ្រប់គ្រងទំព័រថ្ងៃកំណើតផ្ទាល់ខ្លួន 💗</div>
+    </div>
+
+    <!-- TAB SWITCHER -->
+    <div class="tab-switcher">
+      <button class="tab-btn active" id="tabLoginBtn" onclick="switchTab('login')">🔑 ចូលគណនី</button>
+      <button class="tab-btn" id="tabRegBtn" onclick="switchTab('register')">✨ ចុះឈ្មោះទំព័រថ្មី</button>
+    </div>
+
+    <!-- FORM: LOGIN -->
+    <form id="formLogin" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label" for="loginUser">Gmail / ឈ្មោះគណនី</label>
+        <div class="input-wrapper">
+          <span class="input-icon">👤</span>
+          <input class="form-input" id="loginUser" type="text" placeholder="Gmail / ឈ្មោះគណនី (ឧទាហរណ៍ candy)" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="loginPw">ពាក្យសម្ងាត់</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input class="form-input" id="loginPw" type="password" placeholder="ពាក្យសម្ងាត់" required />
+          <button type="button" class="toggle-pw" onclick="togglePasswordVisibility('loginPw', this)">👁️</button>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="loginSubmitBtn">
+        <span>ចូលគណនី →</span>
+      </button>
+    </form>
+
+    <!-- FORM: REGISTER -->
+    <form id="formRegister" style="display: none;" onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label class="form-label" for="regEmail">Gmail / អ៊ីមែល</label>
+        <div class="input-wrapper">
+          <span class="input-icon">✉️</span>
+          <input class="form-input" id="regEmail" type="email" placeholder="Gmail / អ៊ីមែល (ឧទាហរណ៍ user@gmail.com)" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="regPw">ពាក្យសម្ងាត់</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔑</span>
+          <input class="form-input" id="regPw" type="password" placeholder="ពាក្យសម្ងាត់ (យ៉ាងហោចណាស់ ៤ តួ)" minlength="4" required />
+          <button type="button" class="toggle-pw" onclick="togglePasswordVisibility('regPw', this)">👁️</button>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="regSubmitBtn">
+        <span>បង្កើតទំព័រថ្ងៃកំណើតរបស់ខ្ញុំ ✨</span>
+      </button>
+    </form>
+
+    <!-- STATUS MSG -->
+    <div class="status-msg" id="statusMsg"></div>
+
+    <!-- FOOTER NAV LINKS -->
+    <div class="auth-footer">
+      <a href="/home" class="auth-link">🏠 ទំព័រដើម</a>
+      <a href="/admin" class="auth-link">👑 ផ្ទាំងគ្រប់គ្រង Admin</a>
+    </div>
+
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast"></div>
+
+  <script>
+    const API = window.location.origin;
+
+    // ─── TAB SWITCHING ───
+    function switchTab(tab) {
+      const loginForm = document.getElementById('formLogin');
+      const regForm = document.getElementById('formRegister');
+      const loginBtn = document.getElementById('tabLoginBtn');
+      const regBtn = document.getElementById('tabRegBtn');
+      const statusMsg = document.getElementById('statusMsg');
+
+      statusMsg.className = 'status-msg';
+      statusMsg.style.display = 'none';
+
+      if (tab === 'login') {
+        loginForm.style.display = 'block';
+        regForm.style.display = 'none';
+        loginBtn.classList.add('active');
+        regBtn.classList.remove('active');
+      } else {
+        loginForm.style.display = 'none';
+        regForm.style.display = 'block';
+        regBtn.classList.add('active');
+        loginBtn.classList.remove('active');
+      }
+    }
+
+    // ─── TOGGLE PASSWORD VISIBILITY ───
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    // ─── TOAST MESSAGES ───
+    function showToast(msg, type = 'ok') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `show ${type}`;
+      setTimeout(() => { t.className = ''; }, 3500);
+    }
+
+    function showStatus(msg, isError = true) {
+      const s = document.getElementById('statusMsg');
+      s.textContent = msg;
+      s.className = `status-msg ${isError ? 'error' : 'success'}`;
+    }
+
+    // ─── LOGIN HANDLER ───
+    async function handleLogin(e) {
+      e.preventDefault();
+      const userVal = document.getElementById('loginUser').value.trim();
+      const pwVal = document.getElementById('loginPw').value;
+      const btn = document.getElementById('loginSubmitBtn');
+
+      if (!userVal || !pwVal) {
+        showStatus('សូមបញ្ចូល Gmail/ឈ្មោះគណនី និងពាក្យសម្ងាត់');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spin"></span> <span>កំពុងពិនិត្យ...</span>';
+      showStatus('', false);
+
+      try {
+        const res = await fetch(`${API}/api/auth/login`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: userVal, password: pwVal })
+        });
+        const data = await res.json();
+
+        if (data.status === 'ok') {
+          showToast(`សូមស្វាគមន៍! ចូលគណនីជា ${data.username} ✓`, 'ok');
+          setTimeout(() => {
+            window.location.href = '/admin';
+          }, 800);
+        } else {
+          showStatus(data.message || 'គណនី ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវឡើយ');
+        }
+      } catch (err) {
+        showStatus('មានបញ្ហាក្នុងការភ្ជាប់ទៅកាន់ Server');
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = '<span>ចូលគណនី →</span>';
+    }
+
+    // ─── REGISTER HANDLER ───
+    async function handleRegister(e) {
+      e.preventDefault();
+      const emailVal = document.getElementById('regEmail').value.trim();
+      const pwVal = document.getElementById('regPw').value;
+      const btn = document.getElementById('regSubmitBtn');
+
+      if (!emailVal || !pwVal) {
+        showStatus('សូមបញ្ចូល Gmail និងពាក្យសម្ងាត់យ៉ាងហោចណាស់ ៤ តួ');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spin"></span> <span>កំពុងបង្កើតគណនី...</span>';
+      showStatus('', false);
+
+      try {
+        const res = await fetch(`${API}/api/auth/register`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: emailVal, password: pwVal })
+        });
+        const data = await res.json();
+
+        if (data.status === 'ok') {
+          showToast(`បានបង្កើតគណនីជោគជ័យ! 🎉`, 'ok');
+          setTimeout(() => {
+            window.location.href = '/admin';
+          }, 900);
+        } else {
+          showStatus(data.message || 'ការចុះឈ្មោះមិនបានជោគជ័យឡើយ');
+        }
+      } catch (err) {
+        showStatus('មានបញ្ហាក្នុងការភ្ជាប់ទៅកាន់ Server');
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = '<span>បង្កើតទំព័រថ្ងៃកំណើតរបស់ខ្ញុំ ✨</span>';
+    }
+
+    // ─── CHECK ACTIVE SESSION ON LOAD — AUTO REDIRECT TO ADMIN ───
+    async function checkActiveSession() {
+      try {
+        const res = await fetch(`${API}/api/auth/me`, { credentials: 'include' });
+        const data = await res.json();
+        if (data.status === 'ok' && data.logged_in) {
+          showToast(`អ្នកបានចូលគណនីរួចហើយ! កំពុងបញ្ជូនទៅកាន់ Admin...`, 'ok');
+          setTimeout(() => {
+            window.location.href = '/admin';
+          }, 400);
+        }
+      } catch (e) {}
+    }
+    checkActiveSession();
+
+    // ─── BACKGROUND SAKURA CANVAS PARTICLES ───
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.5 + 0.8;
+        this.alpha = Math.random() * 0.7 + 0.2;
+        this.speedY = -(Math.random() * 0.4 + 0.15);
+        this.speedX = (Math.random() - 0.5) * 0.3;
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        if (this.y < 0) this.reset();
+      }
+      draw() {
+        ctx.fillStyle = `rgba(247, 168, 192, ${this.alpha})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 45; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>

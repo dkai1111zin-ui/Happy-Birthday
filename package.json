@@ -1,0 +1,9 @@
+{
+  "name": "happy-birthday",
+  "private": true,
+  "version": "4.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "python backend/main.py"
+  }
+}

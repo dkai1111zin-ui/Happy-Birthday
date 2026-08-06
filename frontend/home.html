@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>បង្កើតទំព័រ Scrapbook ថ្ងៃកំណើត — Happy Birthday Celebration Platform 🌸</title>
+  <meta name="description" content="បង្កើតទំព័រ Scrapbook ថ្ងៃកំណើតដ៏ស្រស់ស្អាតសម្រាប់មនុស្សជាទីស្រឡាញ់ មានអាល់ប៊ុមរូបភាព សារជូនពរ នាឡិការាប់ថយក្រោយ និងតំណភ្ជាប់ផ្ទាល់ខ្លួន /u/yourname" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+  
+  <!-- Flaticon UIcons & FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300..700;1,300..700&family=Moul&family=Battambang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --rose-primary: #ff3b6b;
+      --rose-dark: #d61f4c;
+      --rose-light: #ff85a2;
+      --rose-pale: #fff0f3;
+      --rose-glow: rgba(255, 59, 107, 0.35);
+
+      --gold-primary: #f59e0b;
+      --gold-light: #fef3c7;
+      --gold-dark: #b45309;
+
+      --purple-primary: #a855f7;
+      --purple-dark: #7e22ce;
+      
+      --dark-bg: #0d0711;
+      --surface-dark: rgba(22, 13, 29, 0.75);
+      --surface-card: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.3);
+      --glass-border-dark: rgba(255, 255, 255, 0.1);
+
+      --text-main: #1e1322;
+      --text-muted: #6b5a74;
+      --text-light: #f5f0f8;
+      
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
+      background: #fdf8fa;
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* BACKGROUND ANIMATED CANVAS & GLOW ORBS */
+    #sparkleCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ambient-glows {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.5;
+      animation: floatGlow 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      top: -15%;
+      left: -10%;
+      width: 55vw;
+      height: 55vw;
+      background: radial-gradient(circle, #ff85a2, #ff3b6b);
+    }
+
+    .orb-2 {
+      bottom: 5%;
+      right: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, #fde68a, #f59e0b);
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      top: 40%;
+      left: 30%;
+      width: 40vw;
+      height: 40vw;
+      background: radial-gradient(circle, #e9d5ff, #a855f7);
+      animation-delay: -9s;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    /* NAVIGATION HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 16px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 59, 107, 0.12);
+      transition: var(--transition);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--rose-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      background: var(--rose-pale);
+      border: 1px solid rgba(255, 59, 107, 0.2);
+      color: var(--rose-dark);
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 15px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--rose-primary);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--rose-primary);
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-login {
+      text-decoration: none;
+      color: var(--rose-dark);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 18px;
+      border-radius: 20px;
+      transition: var(--transition);
+    }
+
+    .btn-login:hover {
+      background: var(--rose-pale);
+    }
+
+    .btn-primary {
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--rose-primary), var(--rose-dark));
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 8px 25px var(--rose-glow);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(255, 59, 107, 0.45);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: rgba(255, 59, 107, 0.08);
+      border: 1px solid rgba(255, 59, 107, 0.25);
+      border-radius: 12px;
+      color: var(--rose-dark);
+      font-size: 20px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .mobile-menu-toggle:hover {
+      background: rgba(255, 59, 107, 0.15);
+      transform: scale(1.05);
+    }
+
+    /* RESPONSIVE HEADER MEDIA QUERIES */
+    @media (max-width: 900px) {
+      header {
+        padding: 12px 20px;
+      }
+      .mobile-menu-toggle {
+        display: flex;
+      }
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border-bottom: 1px solid rgba(255, 59, 107, 0.15);
+        padding: 20px 24px;
+        flex-direction: column;
+        gap: 12px;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
+      }
+      .nav-menu.active {
+        display: flex;
+        animation: menuSlideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .nav-menu li {
+        width: 100%;
+      }
+      .nav-menu .nav-link {
+        display: block;
+        padding: 10px 14px;
+        font-size: 15px;
+        border-radius: 10px;
+      }
+      .nav-menu .nav-link:hover {
+        background: var(--rose-pale);
+      }
+    }
+
+    @keyframes menuSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 10px 14px;
+      }
+      .logo {
+        font-size: 18px;
+      }
+      .logo-badge {
+        font-size: 10px;
+        padding: 2px 6px;
+      }
+      .nav-btns {
+        gap: 6px;
+      }
+      .btn-login {
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+      header .btn-primary {
+        display: none !important;
+      }
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      position: relative;
+      z-index: 10;
+      padding: 140px 24px 70px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      background: rgba(255, 59, 107, 0.08);
+      border: 1px solid rgba(255, 59, 107, 0.25);
+      border-radius: 30px;
+      color: var(--rose-dark);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 15px rgba(255, 59, 107, 0.05);
+      animation: pulseBadge 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseBadge {
+      0% { border-color: rgba(255, 59, 107, 0.25); box-shadow: 0 0 0 rgba(255, 59, 107, 0); }
+      100% { border-color: rgba(255, 59, 107, 0.6); box-shadow: 0 0 20px rgba(255, 59, 107, 0.2); }
+    }
+
+    .hero-title {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    .hero-title span.gradient-text {
+      background: linear-gradient(135deg, var(--rose-dark), var(--rose-primary), var(--gold-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-family: 'Moul', 'Dancing Script', cursive;
+      font-size: 52px;
+      display: inline-block;
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0 auto 36px;
+      font-weight: 500;
+      line-height: 1.7;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      background: #fff;
+      color: var(--text-main);
+      border: 1.5px solid rgba(255, 59, 107, 0.2);
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--rose-pale);
+      border-color: var(--rose-primary);
+      transform: translateY(-2px);
+    }
+
+    /* METRICS STRIP */
+    .metrics-bar {
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .metric-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 12px 24px;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 59, 107, 0.15);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    .metric-number {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--rose-dark);
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* INTERACTIVE SANDBOX PREVIEW WINDOW */
+    .sandbox-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 59, 107, 0.2);
+      box-shadow: 0 25px 60px rgba(139, 26, 58, 0.12);
+      overflow: hidden;
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .sandbox-header {
+      background: #f8f1f4;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 59, 107, 0.1);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sandbox-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+
+    .sandbox-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 6px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 59, 107, 0.2);
+      background: #fff;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--rose-primary);
+      color: #fff;
+      border-color: var(--rose-primary);
+    }
+
+    .sandbox-body {
+      padding: 36px;
+      min-height: 320px;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sandbox-theme-rose {
+      background: radial-gradient(circle at center, #fff5f8 0%, #ffe3ec 100%);
+    }
+
+    .sandbox-theme-vintage {
+      background: radial-gradient(circle at center, #2c1421 0%, #0f070c 100%);
+      color: #fff;
+    }
+
+    .sandbox-card-preview {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(255, 59, 107, 0.15);
+      transition: var(--transition);
+    }
+
+    .sandbox-theme-vintage .sandbox-card-preview {
+      background: rgba(35, 18, 28, 0.92);
+      border-color: rgba(201, 150, 58, 0.3);
+      color: #fff;
+    }
+
+    .preview-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .preview-name {
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--rose-dark);
+    }
+
+    .sandbox-theme-vintage .preview-name {
+      color: #f59e0b;
+    }
+
+    .preview-date-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      background: var(--rose-pale);
+      color: var(--rose-dark);
+      border-radius: 12px;
+    }
+
+    .sandbox-theme-vintage .preview-date-badge {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fef3c7;
+    }
+
+    .preview-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .preview-photo-item {
+      height: 110px;
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .preview-tagline {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .sandbox-theme-vintage .preview-tagline {
+      color: #d1c4d7;
+    }
+
+    /* SECTION HEADERS */
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-header h2 {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* STYLES SHOWCASE SECTION */
+    .section-showcase {
+      position: relative;
+      z-index: 10;
+      padding: 90px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .style-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(255, 59, 107, 0.15);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .style-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 45px rgba(255, 59, 107, 0.18);
+    }
+
+    .card-banner {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .bg-rose-theme {
+      background: linear-gradient(135deg, #ff85a2, #ff3b6b, #d61f4c);
+    }
+
+    .bg-vintage-theme {
+      background: linear-gradient(135deg, #2c1421, #4a1d35, #b45309);
+    }
+
+    .card-content {
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .style-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .badge-rose-style {
+      background: var(--rose-pale);
+      color: var(--rose-dark);
+    }
+
+    .badge-vintage-style {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .style-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .style-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .tag-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tag-chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      background: #f5f0f4;
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-demo-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--rose-dark);
+      transition: var(--transition);
+    }
+
+    .btn-demo-link:hover {
+      text-decoration: underline;
+    }
+
+    /* FEATURES GRID SECTION */
+    .section-features {
+      position: relative;
+      z-index: 10;
+      padding: 90px 24px;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: #fff;
+      padding: 32px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 59, 107, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--rose-primary), var(--gold-primary));
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(255, 59, 107, 0.12);
+      border-color: var(--rose-primary);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-icon-wrapper {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: var(--rose-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: var(--rose-dark);
+    }
+
+    .feature-card h4 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* TESTIMONIAL / LIVE WISH TICKER */
+    .section-wishes {
+      position: relative;
+      z-index: 10;
+      padding: 90px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .wishes-ticker-container {
+      display: flex;
+      gap: 24px;
+      animation: scrollTicker 30s linear infinite;
+      width: max-content;
+    }
+
+    .wishes-ticker-container:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .wish-chip-card {
+      width: 320px;
+      background: #fff;
+      padding: 20px 24px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 59, 107, 0.15);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      flex-shrink: 0;
+    }
+
+    .wish-chip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .wish-author {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--rose-dark);
+    }
+
+    .wish-emoji {
+      font-size: 20px;
+    }
+
+    .wish-msg {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* HOW IT WORKS SECTION */
+    .section-steps {
+      position: relative;
+      z-index: 10;
+      padding: 90px 24px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 50px;
+    }
+
+    .step-card {
+      position: relative;
+      background: #fff;
+      padding: 36px 28px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.04);
+      transition: var(--transition);
+    }
+
+    .step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 45px rgba(255, 59, 107, 0.12);
+    }
+
+    .step-number {
+      position: absolute;
+      top: -20px;
+      left: 28px;
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--rose-primary), var(--rose-dark));
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 6px 18px var(--rose-glow);
+    }
+
+    .step-card h4 {
+      font-size: 19px;
+      margin-top: 14px;
+      margin-bottom: 10px;
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* FAQ ACCORDION SECTION */
+    .section-faq {
+      position: relative;
+      z-index: 10;
+      padding: 90px 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: #fff;
+      border: 1px solid rgba(255, 59, 107, 0.15);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .faq-question {
+      padding: 22px 28px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .faq-question:hover {
+      color: var(--rose-primary);
+    }
+
+    .faq-icon {
+      font-size: 20px;
+      transition: var(--transition);
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+      color: var(--rose-primary);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 28px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      transition: all 0.35s cubic-bezier(0, 1, 0, 1);
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding-bottom: 24px;
+      transition: all 0.35s cubic-bezier(1, 0, 1, 0);
+    }
+
+    /* CTA BANNER SECTION */
+    .section-cta {
+      position: relative;
+      z-index: 10;
+      padding: 90px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #3d0716, #80132b, #b81a42, #ff3b6b);
+      color: #fff;
+      padding: 60px 32px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 30px 70px rgba(128, 19, 43, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box h2 {
+      font-size: 38px;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .cta-box p {
+      font-size: 17px;
+      opacity: 0.92;
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+
+    .btn-cta-large {
+      text-decoration: none;
+      background: #fff;
+      color: var(--rose-dark) !important;
+      padding: 16px 42px;
+      border-radius: 40px;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-cta-large:hover {
+      transform: scale(1.06);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      background: var(--rose-pale);
+    }
+
+    /* 3-COLUMN RICH FOOTER (Matching nhoy Hub Style) */
+    .app-rich-footer {
+      position: relative;
+      z-index: 10;
+      background: #09040c;
+      color: rgba(255, 255, 255, 0.8);
+      padding: 60px 24px 24px;
+      border-top: 1px solid rgba(255, 59, 107, 0.2);
+      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
+    }
+    .footer-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 40px;
+      text-align: left;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .footer-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 20px;
+      max-width: 380px;
+    }
+    .social-icons {
+      display: flex;
+      gap: 12px;
+    }
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .social-btn:hover {
+      background: #ff3b6b;
+      border-color: #ff3b6b;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(255, 59, 107, 0.4);
+    }
+    .footer-heading {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 18px;
+      position: relative;
+      display: inline-block;
+    }
+    .footer-heading::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 32px;
+      height: 2px;
+      background: #ff3b6b;
+      border-radius: 2px;
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.65);
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.25s ease;
+    }
+    .footer-links a:hover {
+      color: #ff85a2;
+      padding-left: 4px;
+    }
+    .contact-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .contact-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    @media(max-width: 768px) {
+      .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    /* RESPONSIVE DESIGN FOR PC AND MOBILE */
+    @media (max-width: 900px) {
+      .hero-section { padding: 120px 20px 50px; }
+      .hero-title { font-size: 38px; }
+      .hero-title span.gradient-text { font-size: 42px; }
+      .hero-subtitle { font-size: 15px; }
+      .section-header h2 { font-size: 30px; }
+      .sandbox-body { padding: 20px; }
+      .preview-photos-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .hero-section { padding: 100px 16px 40px; }
+      .hero-title { font-size: 28px; }
+      .hero-title span.gradient-text { font-size: 34px; }
+      .hero-ctas { flex-direction: column; width: 100%; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+      .metrics-bar { gap: 12px; flex-direction: column; }
+      .styles-grid { grid-template-columns: 1fr; }
+      .cta-box { padding: 40px 20px; }
+      .cta-box h2 { font-size: 26px; }
+      .preview-photos-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND SPARKLE CANVAS -->
+  <canvas id="sparkleCanvas"></canvas>
+
+  <!-- AMBIENT GLOW ORBS -->
+  <div class="ambient-glows">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header id="mainHeader">
+    <a href="/" class="logo">
+      <span>🌸 BirthdayScrapbook</span>
+      <span class="logo-badge">v3.0</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#styles" class="nav-link">ទម្រង់ម៉ូដ (Styles)</a></li>
+      <li><a href="#features" class="nav-link">លក្ខណៈពិសេស (Features)</a></li>
+      <li><a href="#how-it-works" class="nav-link">របៀបបង្កើត (How It Works)</a></li>
+      <li><a href="#faq" class="nav-link">សំណួរញឹកញាប់ (FAQ)</a></li>
+    </ul>
+    <div class="nav-btns">
+      <a href="/login" class="btn-login">ចូលប្រើ (Sign In)</a>
+      <button class="mobile-menu-toggle" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+      <a href="/login" class="btn-primary">✨ បង្កើតទំព័រឥតគិតថ្លៃ</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-badge">
+      <span>🎂 វេទិការបង្កើតទំព័រថ្ងៃកំណើតជំនាន់ថ្មី</span>
+      <span>•</span>
+      <span>Custom URLs សម្រាប់គ្រប់គ្នា</span>
+    </div>
+    
+    <h1 class="hero-title">
+      បង្កើតទំព័រ <span class="gradient-text">Scrapbook ថ្ងៃកំណើត</span><br />ដ៏ស្រស់ស្អាតសម្រាប់មនុស្សជាទីស្រឡាញ់
+    </h1>
+    
+    <p class="hero-subtitle">
+      បង្កើតវេបសាយអបអរថ្ងៃកំណើតកម្រិតខ្ពស់ មានទាំងអាល់ប៊ុមរូបភាព, ចម្រៀង, នាឡិការាប់ថយក្រោយ, និងប្រអប់ផ្ញើសារជូនពរ។ ចែករំលែកតំណភ្ជាប់ផ្ទាល់ខ្លួន <code style="background:rgba(255,59,107,0.1);padding:2px 8px;border-radius:6px;color:var(--rose-dark);">/u/yourname</code> ក្នុងពេលតែប៉ុន្មានវិនាទី!
+    </p>
+    
+    <div class="hero-ctas">
+      <a href="/login" class="btn-primary" style="padding: 15px 36px; font-size: 16px;">
+        ✨ បង្កើតទំព័រថ្ងៃកំណើតឥតគិតថ្លៃ
+      </a>
+      <a href="#styles" class="btn-secondary">
+        🎨 មើលទម្រង់ម៉ូដ (Styles)
+      </a>
+      <a href="/admin" class="btn-secondary">
+        🔑 ផ្ទាំងគ្រប់គ្រង (Dashboard)
+      </a>
+    </div>
+
+    <!-- METRICS STRIP -->
+    <div class="metrics-bar">
+      <div class="metric-item">
+        <span class="metric-number">10,000+</span>
+        <span class="metric-label">ទំព័រថ្ងៃកំណើតត្រូវបង្កើត</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-number">ទម្រង់ម៉ូដ</span>
+        <span class="metric-label">ម៉ូដ Premium ស្តង់ដារ</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-number">100% ឥតគិតថ្លៃ</span>
+        <span class="metric-label">តំណភ្ជាប់ Share ផ្ទាល់ខ្លួន</span>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE SANDBOX PREVIEW WINDOW -->
+    <div class="sandbox-container">
+      <div class="sandbox-header">
+        <div class="sandbox-dots">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+        </div>
+        <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">🎮 ផ្ទាំងមើលគំរូទម្រង់ម៉ូដទូទៅ (Live Interactive Preview)</span>
+        <div class="sandbox-tabs">
+          <button class="tab-btn active" onclick="switchSandboxTheme('rose')">🌸 Rose</button>
+          <button class="tab-btn" onclick="switchSandboxTheme('vintage')">👑 Vintage</button>
+        </div>
+      </div>
+      
+      <div class="sandbox-body sandbox-theme-rose" id="sandboxPreviewBody">
+        <div class="sandbox-card-preview" id="sandboxCard">
+          <div class="preview-header-bar">
+            <span class="preview-name" id="sandboxName">Candy's Birthday 🎉</span>
+            <span class="preview-date-badge" id="sandboxDate">30 April • 18d 04h left</span>
+          </div>
+          <div class="preview-photos-grid">
+            <div class="preview-photo-item" id="sandboxImg1" style="background-image: url('https://i.pinimg.com/736x/0f/86/82/0f8682ae3227fe1ac08660d37698c986.jpg');"></div>
+            <div class="preview-photo-item" id="sandboxImg2" style="background-image: url('https://i.pinimg.com/736x/5b/9c/62/5b9c6206363712e227ba01749dfd0d5a.jpg');"></div>
+            <div class="preview-photo-item" id="sandboxImg3" style="background-image: url('https://i.pinimg.com/736x/02/4a/12/024a1262af19b75161ed997e413a4333.jpg');"></div>
+          </div>
+          <div class="preview-tagline" id="sandboxTagline">
+            "Every moment with you is a treasure ♡ Thank you for bringing endless joy!"
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CELEBRATION STYLES SHOWCASE -->
+  <section class="section-showcase" id="styles">
+    <div class="section-header">
+      <h2>ទម្រង់ម៉ូដទាន់សម័យ (Signature Styles)</h2>
+      <p>ជ្រើសរើសម៉ូដដែលស័ក្តិសមបំផុតសម្រាប់មិត្តភក្តិ គូស្នេហ៍ ឬគ្រួសាររបស់អ្នក</p>
+    </div>
+
+    <div class="styles-grid">
+
+      <!-- STYLE 1: ROSE & SAKURA -->
+      <div class="style-card">
+        <div class="card-banner bg-rose-theme">
+          <div style="text-align: center; color: #fff;">
+            <span style="font-size: 42px;">🌸</span>
+            <h4 style="font-size: 24px;">Rose & Sakura</h4>
+          </div>
+        </div>
+        <div class="card-content">
+          <span class="style-badge badge-rose-style">Style 1 • Romantic & Soft</span>
+          <h3>Romantic Rose & Sakura</h3>
+          <p>ស្ទីលពណ៌ផ្កាឈូកស្រទន់ មានចលនាធ្លាក់ផ្កាសាកុរ៉ា, Polaroid ជញ្ជាំង Scrapbook, សំបុត្រស្នេហ៍ និងបេះដូងអណ្តែត។</p>
+          <div class="tag-list">
+            <span class="tag-chip">ផ្កាសាកុរ៉ាធ្លាក់</span>
+            <span class="tag-chip">Polaroids 3D</span>
+            <span class="tag-chip">សំបុត្រជូនពរ</span>
+          </div>
+          <div class="card-actions">
+            <a href="/u/candy" class="btn-demo-link" target="_blank">👁️ មើលគំរូ (/u/candy)</a>
+            <a href="/login" class="btn-primary" style="padding: 10px 18px; font-size: 13px;">ជ្រើសរើសម៉ូដនេះ</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- STYLE 2: VINTAGE & GOLD -->
+      <div class="style-card">
+        <div class="card-banner bg-vintage-theme">
+          <div style="text-align: center; color: #fff;">
+            <span style="font-size: 42px;">👑</span>
+            <h4 style="font-size: 24px;">Vintage & Gold</h4>
+          </div>
+        </div>
+        <div class="card-content">
+          <span class="style-badge badge-vintage-style">Style 2 • Luxury & Vintage</span>
+          <h3>Elegant Vintage & Gold</h3>
+          <p>ស្ទីលពណ៌ក្រហមទំពាំងបាយជូរ និងពណ៌មាសប្រណីត មានស៊ុមរូបថតបែប Luxury និងស្លាយចងចាំយ៉ាងមានអត្ថន័យ។</p>
+          <div class="tag-list">
+            <span class="tag-chip">ពណ៌មាស Luxury</span>
+            <span class="tag-chip">ស៊ុមរូបថតប្រណីត</span>
+            <span class="tag-chip">ចងចាំអតីតកាល</span>
+          </div>
+          <div class="card-actions">
+            <a href="/u/sophia" class="btn-demo-link" target="_blank">👁️ មើលគំរូ (/u/sophia)</a>
+            <a href="/login" class="btn-primary" style="padding: 10px 18px; font-size: 13px;">ជ្រើសរើសម៉ូដនេះ</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES BREAKDOWN -->
+  <section class="section-features" id="features">
+    <div class="section-header">
+      <h2>លក្ខណៈពិសេសសម្បូរបែប (Features)</h2>
+      <p>គ្រប់យ៉ាងដែលអ្នកត្រូវការ ដើម្បីបង្កើតការភ្ញាក់ផ្អើលដ៏អស្ចារ្យ</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">🔗</div>
+        <h4>តំណភ្ជាប់ផ្ទាល់ខ្លួន (Custom URL)</h4>
+        <p>ទទួលបាន Link ស្អាតភ្លាមៗដូចជា <code>/u/yourname</code> សម្រាប់ផ្ញើតាម Telegram, Instagram, WhatsApp។</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">💌</div>
+        <h4>ប្រអប់ផ្ញើសារជូនពរ & Reactions</h4>
+        <p>អ្នកចូលមើលអាចសរសេរសារជូនពរថ្ងៃកំណើត និងចុច Emoji Heart/Cake Reactions បាន។</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">📸</div>
+        <h4>3D Polaroid Scrapbook</h4>
+        <p>អាល់ប៊ុមរូបភាព 3D Polaroid មានចលនាបង្វិល និងចំណងជើងរូបភាពយ៉ាងរស់រវើក។</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">⏱️</div>
+        <h4>នាឡិការាប់ថយក្រោយ (Live Countdown)</h4>
+        <p>នាឡិការាប់ថយក្រោយថ្ងៃ ម៉ោង នាទី វិនាទី ដល់ថ្ងៃកំណើតពិតប្រាកដ។</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">🎵</div>
+        <h4>ម៉ាស៊ីនចាក់ចម្រៀង Background</h4>
+        <p>ដាក់ចម្រៀង MP3 ផ្ទៃក្រោយពេលមិត្តភក្តិបើកមើលទំព័រថ្ងៃកំណើត។</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">⚡</div>
+        <h4>Dashboard គ្រប់គ្រងងាយស្រួល</h4>
+        <p>កែសម្រួលរូបភាព កាលបរិច្ឆេទ សារ និងមើលសារជូនពរបានគ្រប់ពេលវេលា ដោយមិនបាច់ចេះសរសេរ Code។</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE WISH STREAM / TESTIMONIAL TICKER -->
+  <section class="section-wishes">
+    <div class="section-header">
+      <h2>សារជូនពរពីមិត្តភក្តិ (Friend Wishes)</h2>
+      <p>សារជូនពរថ្ងៃកំណើតពិតប្រាកដដែលផ្ញើដោយមិត្តភក្តិ</p>
+    </div>
+
+    <div class="wishes-ticker-container">
+      <div class="wish-chip-card">
+        <div class="wish-chip-header">
+          <span class="wish-author">Sam ជូនពរ Alex</span>
+          <span class="wish-emoji">🎉</span>
+        </div>
+        <p class="wish-msg">"Happy Birthday Alex! សូមឲ្យឆ្នាំនេះពោរពេញដោយភាពរីករាយ និងជោគជ័យ!"</p>
+      </div>
+
+      <div class="wish-chip-card">
+        <div class="wish-chip-header">
+          <span class="wish-author">Elena ជូនពរ Sophia</span>
+          <span class="wish-emoji">🥂</span>
+        </div>
+        <p class="wish-msg">"ជូនពរថ្ងៃកំណើតរីករាយ Sophia! សូមឲ្យសម្រស់ និងស្នាមញញឹមស្រស់ស្អាតជានិច្ច!"</p>
+      </div>
+
+      <div class="wish-chip-card">
+        <div class="wish-chip-header">
+          <span class="wish-author">Jessica ជូនពរ Candy</span>
+          <span class="wish-emoji">💗</span>
+        </div>
+        <p class="wish-msg">"Happy Birthday sweetie! អរគុណសម្រាប់ការនៅក្បែរ និងស្រឡាញ់គ្នារហូតមក!"</p>
+      </div>
+
+      <div class="wish-chip-card">
+        <div class="wish-chip-header">
+          <span class="wish-author">David ជូនពរ Alex</span>
+          <span class="wish-emoji">🔥</span>
+        </div>
+        <p class="wish-msg">"ទំព័រថ្ងៃកំណើតស្អាតខ្លាំងណាស់! រីករាយថ្ងៃកំណើតមិត្តសម្លាញ់!"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section-steps" id="how-it-works">
+    <div class="section-header">
+      <h2>របៀបបង្កើតក្នុង ៣ ជំហានងាយៗ</h2>
+      <p>បង្កើតទំព័រថ្ងៃកំណើតផ្ទាល់ខ្លួនរបស់អ្នក ក្នុងពេលមិនដល់ ២ នាទី</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h4>ចុះឈ្មោះ & យក Link</h4>
+        <p>ចុះឈ្មោះបង្កើតគណនី និងយក URL ផ្ទាល់ខ្លួនដូចជា <code>/u/yourname</code>។</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h4>រៀបចំ & ដាក់រូបភាព</h4>
+        <p>ជ្រើសរើសម៉ូដដែលចូលចិត្ត ដាក់រូបភាព ថ្ងៃខែឆ្នាំកំណើត និងសរសេរសារជូនពរ។</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h4>ចែករំលែក & អបអរ</h4>
+        <p>ផ្ញើ Link ទៅកាន់មិត្តភក្តិ ឬ Chat ក្រុមដើម្បីផ្ញើការភ្ញាក់ផ្អើលដ៏រំភើប!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="section-faq" id="faq">
+    <div class="section-header">
+      <h2>សំណួរញឹកញាប់ (FAQ)</h2>
+      <p>រាល់ព័ត៌មានដែលអ្នកត្រូវដឹង អំពីការបង្កើតទំព័រ Scrapbook ថ្ងៃកំណើត</p>
+    </div>
+
+    <div class="faq-accordion">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          តើការបង្កើតទំព័រ Scrapbook ថ្ងៃកំណើតនេះឥតគិតថ្លៃមែនទេ?
+          <span class="faq-icon">▾</span>
+        </div>
+        <div class="faq-answer">
+          ពិតប្រាកដណាស់! ការបង្កើតទំព័រថ្ងៃកំណើត និងការទទួលបាន Link ផ្ទាល់ខ្លួន <code>/u/username</code> គឺឥតគិតថ្លៃ 100% ដោយមិនមានការទារប្រាក់បន្ថែមឡើយ។
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          តើអ្នកចូលមើលអាចផ្ញើសារជូនពរដោយរបៀបណា?
+          <span class="faq-icon">▾</span>
+        </div>
+        <div class="faq-answer">
+          គ្រប់ទំព័រថ្ងៃកំណើតទាំងអស់ មានប្រអប់ផ្ញើសារជូនពរ។ អ្នកចូលមើលគ្រាន់តែវាយឈ្មោះ សារ និងជ្រើសរើស Emoji នោះសារនឹងផ្ញើទៅកាន់ផ្ទាំង Creator Dashboard របស់អ្នកភ្លាមៗ។
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          តើខ្ញុំអាចប្តូររូបភាព និងសារក្រោយពេលផ្ញើ Link ហើយបានទេ?
+          <span class="faq-icon">▾</span>
+        </div>
+        <div class="faq-answer">
+          បានយ៉ាងងាយស្រួល! អ្នកអាចចូលទៅកាន់ Creator Dashboard គ្រប់ពេលវេលា ដើម្បីបន្ថែមរូបភាពថ្មី ប្តូរសារ ឬប្តូរទម្រង់ម៉ូដ ដោយតំណភ្ជាប់ (Link) នៅដដែល។
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          តើមានទម្រង់ម៉ូដអ្វីខ្លះ?
+          <span class="faq-icon">▾</span>
+        </div>
+        <div class="faq-answer">
+          យើងមានម៉ូដ Premium ពីរ ៖ <strong>Romantic Rose & Sakura</strong> (បែបផ្កាសាកុរ៉ាផ្កាឈូក) និង <strong>Elegant Vintage & Gold</strong> (បែបពណ៌មាស Luxury)។
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION BANNER -->
+  <section class="section-cta">
+    <div class="cta-box">
+      <h2>ត្រៀមខ្លួនបង្កើតការភ្ញាក់ផ្អើលសម្រាប់មនុស្សពិសេសហើយឬនៅ?</h2>
+      <p>ចាប់ផ្តើមបង្កើតទំព័រ Scrapbook ថ្ងៃកំណើតផ្ទាល់ខ្លួនឥឡូវនេះ — ដោយសេរី ងាយស្រួល និងចងចាំជានិច្ច</p>
+      <a href="/login" class="btn-cta-large">
+        ✨ បង្កើតទំព័ររបស់អ្នកឥតគិតថ្លៃ
+      </a>
+    </div>
+  </section>
+
+  <!-- 3-COLUMN RICH FOOTER (Matching nhoy Hub Style) -->
+  <footer class="app-rich-footer">
+    <div class="footer-container">
+      <!-- Column 1: Brand & Socials -->
+      <div class="footer-col brand-col">
+        <div class="footer-logo">
+          <span class="logo-icon">🌸</span>
+          <span class="logo-text">Birthday Scrapbook</span>
+        </div>
+        <p class="footer-desc">
+          Your source for high-aesthetic birthday scrapbooks and celebration pages. Creating magical digital surprises for everyone.
+        </p>
+        <div class="social-icons">
+          <a href="https://t.me/" target="_blank" class="social-btn" title="Telegram" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.05-.49-.83-.27-1.49-.42-1.43-.89.03-.25.38-.51 1.07-.78 4.2-1.83 7.01-3.04 8.42-3.63 4.01-1.67 4.84-1.96 5.39-1.97.12 0 .39.03.57.18.15.12.2.28.22.46-.02.07-.01.21-.03.36z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" class="social-btn" title="Facebook" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H7.5v-3H10V9.69c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 3h-2.33v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" class="social-btn" title="YouTube" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM9.75 15.02V8.98L15 12l-5.25 3.02z"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" class="social-btn" title="Instagram" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="footer-col links-col">
+        <h4 class="footer-heading">Quick Links (តំណភ្ជាប់លឿន)</h4>
+        <ul class="footer-links">
+          <li><a href="/home">Home (ទំព័រដើម)</a></li>
+          <li><a href="/login">Create Page (បង្កើតទំព័រ)</a></li>
+          <li><a href="/profile">Profile (ប្រវត្តិរូប)</a></li>
+          <li><a href="/admin">Admin Dashboard (ផ្ទាំងគ្រប់គ្រង)</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Contact Us / Support -->
+      <div class="footer-col contact-col">
+        <h4 class="footer-heading">Contact Us (ទំនាក់ទំនង)</h4>
+        <div class="contact-item">
+          <span class="contact-icon">✉️</span>
+          <p>For support, please reach out via our social channels.</p>
+        </div>
+        <div class="contact-item info-badge">
+          <span class="contact-icon">ℹ️</span>
+          <p>We offer 24/7 free custom celebration pages for the community.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Made with 💗 · Birthday Scrapbook Platform v3.0 · All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT ENGINE -->
+  <script>
+    /* 1. BACKGROUND SPARKLE CANVAS */
+    const canvas = document.getElementById('sparkleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.alpha = Math.random() * 0.8 + 0.2;
+        this.speedY = -(Math.random() * 0.4 + 0.1);
+        this.speedX = (Math.random() - 0.5) * 0.3;
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        if (this.y < 0) this.reset();
+      }
+      draw() {
+        ctx.fillStyle = `rgba(255, 133, 162, ${this.alpha})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 45; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /* 2. INTERACTIVE SANDBOX THEME SWITCHER */
+    const sandboxData = {
+      rose: {
+        themeClass: 'sandbox-theme-rose',
+        name: 'Candy\'s Birthday 🌸',
+        date: '30 April • 18d 04h left',
+        img1: 'https://i.pinimg.com/736x/0f/86/82/0f8682ae3227fe1ac08660d37698c986.jpg',
+        img2: 'https://i.pinimg.com/736x/5b/9c/62/5b9c6206363712e227ba01749dfd0d5a.jpg',
+        img3: 'https://i.pinimg.com/736x/02/4a/12/024a1262af19b75161ed997e413a4333.jpg',
+        tagline: '"Every moment with you is a treasure ♡ Thank you for bringing endless joy!"'
+      },
+      vintage: {
+        themeClass: 'sandbox-theme-vintage',
+        name: 'Sophia\'s Memories 🍷',
+        date: '12 December • Golden Era',
+        img1: 'https://i.pinimg.com/736x/83/f4/8b/83f48bc19ae41e68ea69ac909ee2c0ca.jpg',
+        img2: 'https://i.pinimg.com/736x/d5/52/35/d55235a106f1dc49902cef739c3bb810.jpg',
+        img3: 'https://i.pinimg.com/736x/ef/13/5b/ef135b75d17c3b55abccf241e06df349.jpg',
+        tagline: '"Golden moments & timeless friendship. Wishing you grace and everlasting happiness." 🥂'
+      }
+    };
+
+    function switchSandboxTheme(themeKey) {
+      const body = document.getElementById('sandboxPreviewBody');
+      const data = sandboxData[themeKey];
+      if (!data) return;
+
+      // Update tab active state
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      // Update background class
+      body.className = 'sandbox-body ' + data.themeClass;
+
+      // Update content
+      document.getElementById('sandboxName').textContent = data.name;
+      document.getElementById('sandboxDate').textContent = data.date;
+      document.getElementById('sandboxImg1').style.backgroundImage = `url('${data.img1}')`;
+      document.getElementById('sandboxImg2').style.backgroundImage = `url('${data.img2}')`;
+      document.getElementById('sandboxImg3').style.backgroundImage = `url('${data.img3}')`;
+      document.getElementById('sandboxTagline').textContent = data.tagline;
+    }
+
+    /* 3. FAQ ACCORDION TOGGLE */
+    function toggleFaq(element) {
+      const item = element.parentElement;
+      const isActive = item.classList.contains('active');
+      
+      // Close all other items
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      
+      if (!isActive) {
+        item.classList.add('active');
+      }
+    }
+
+    /* 4. MOBILE HAMBURGER MENU TOGGLE */
+    function toggleMobileMenu() {
+      const menu = document.querySelector('.nav-menu');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (menu) {
+        const isOpen = menu.classList.toggle('active');
+        if (btn) btn.textContent = isOpen ? '✕' : '☰';
+      }
+    }
+
+    // Auto-close menu when clicking links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const menu = document.querySelector('.nav-menu');
+        const btn = document.getElementById('mobileMenuBtn');
+        if (menu && menu.classList.contains('active')) {
+          menu.classList.remove('active');
+          if (btn) btn.textContent = '☰';
+        }
+      });
+    });
+
+    /* 5. CHECK AUTH STATE & UPDATE HEADER FOR LOGGED IN USER */
+    (async () => {
+      try {
+        const res = await fetch('/api/auth/me', { credentials: 'include' });
+        const data = await res.json();
+        if (data.logged_in) {
+          const username = data.username || 'owner';
+
+          // Show Owner Profile button in top header (left of mobile menu icon)
+          document.querySelectorAll('.btn-login').forEach(btn => {
+            btn.href = '/profile';
+            btn.innerHTML = `👑 គណនីម្ចាស់ (Owner Profile)`;
+          });
+
+          // Show Admin Dashboard link inside the menu bar drawer list
+          const navMenu = document.querySelector('.nav-menu');
+          if (navMenu && !document.getElementById('mobileAdminNav')) {
+            const li = document.createElement('li');
+            li.id = 'mobileAdminNav';
+            li.innerHTML = `<a href="/admin" class="nav-link" style="color:var(--rose-primary);font-weight:700;">🔑 ផ្ទាំងគ្រប់គ្រង (Admin)</a>`;
+            navMenu.appendChild(li);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+
+</html>

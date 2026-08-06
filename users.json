@@ -1,0 +1,659 @@
+{
+  "users": {
+    "alex": {
+      "username": "alex",
+      "password": "password123",
+      "config": {
+        "name": "Alex",
+        "date": "15 August",
+        "year": 2003,
+        "tagline": "Let's celebrate big and shine forever ✨",
+        "music_url": "",
+        "background_style": "default",
+        "analytics": {
+          "views": 0,
+          "created_at": "2026-08-06T22:08:14.910355",
+          "last_viewed": null
+        },
+        "messages": {
+          "english": "Happy Birthday Alex! You bring so much energy, laughter, and joy into everyone's life! Let's party and make tonight unforgettable! 🎆",
+          "khmer": "រីករាយថ្ងៃកំណើត! ថ្ងៃនេះជាថ្ងៃពិសេសរបស់អ្នក — ថ្ងៃដែលធ្វើឲ្យពិភពលោកនេះប្រែជាស្រស់ស្អាតនិងមានន័យជាងមុន។ សូមឲ្យវ័យថ្មីនេះនាំមកនូវសេចក្តីសុខ និងភ័ព្វសំណាងឥតដែនកំណត់។",
+          "indonesian": "Selamat ulang tahun, sayang. Hari ini adalah harimu — hari yang membuat dunia ini menjadi tempat yang jauh lebih indah. Semoga usiamu yang baru ini membawa kebahagiaan yang tak terbatas.",
+          "finale": "May your year ahead be as bright and explosive as fireworks! 🎉✨"
+        },
+        "images": [
+          "https://i.pinimg.com/736x/0f/86/82/0f8682ae3227fe1ac08660d37698c986.jpg",
+          "https://i.pinimg.com/1200x/f5/b6/60/f5b660c6e56895c750b2150b78a518a2.jpg",
+          "https://i.pinimg.com/736x/5b/9c/62/5b9c6206363712e227ba01749dfd0d5a.jpg",
+          "https://i.pinimg.com/736x/02/4a/12/024a1262af19b75161ed997e413a4333.jpg",
+          "https://i.pinimg.com/736x/50/dd/98/50dd9845d32d3f3ab08e56d5099253f2.jpg",
+          "https://i.pinimg.com/736x/30/38/12/303812cabfce80fdf4bf7b530aa4b70f.jpg",
+          "https://i.pinimg.com/736x/ab/7b/18/ab7b18819fcfc853a3a6b5b14b39ae12.jpg",
+          "https://i.pinimg.com/736x/11/01/1f/11011f41aaa5f00aaf999b117d450593.jpg",
+          "https://i.pinimg.com/736x/83/f4/8b/83f48bc19ae41e68ea69ac909ee2c0ca.jpg",
+          "https://i.pinimg.com/736x/d5/52/35/d55235a106f1dc49902cef739c3bb810.jpg",
+          "https://i.pinimg.com/736x/ef/13/5b/ef135b75d17c3b55abccf241e06df349.jpg",
+          "https://i.pinimg.com/736x/71/a3/d3/71a3d3d8019cd36efd037025f6356a9b.jpg",
+          "https://i.pinimg.com/736x/36/4a/29/364a29bdaf21a32b207cff193478948b.jpg"
+        ],
+        "gallery": [
+          {
+            "index": 1,
+            "caption": "Golden moments",
+            "big": true,
+            "icon": "🌹"
+          },
+          {
+            "index": 0,
+            "caption": "Sweet Moments",
+            "big": false,
+            "icon": "🌸"
+          },
+          {
+            "index": 2,
+            "caption": "Celebrate life",
+            "big": false,
+            "icon": "🎉"
+          },
+          {
+            "index": 5,
+            "caption": "Joy & laughter",
+            "big": false,
+            "icon": "✨"
+          },
+          {
+            "index": 6,
+            "caption": "Party vibes",
+            "big": false,
+            "icon": "🎊"
+          }
+        ],
+        "polaroids": [
+          {
+            "index": 9,
+            "caption": "Best friends forever 💕"
+          },
+          {
+            "index": 10,
+            "caption": "Adventures together 🌟"
+          },
+          {
+            "index": 11,
+            "caption": "Laughing all day 😂"
+          },
+          {
+            "index": 12,
+            "caption": "Our secret place 🌸"
+          },
+          {
+            "index": 7,
+            "caption": "Dream big 🌟"
+          },
+          {
+            "index": 3,
+            "caption": "Sweet moments 🍰"
+          },
+          {
+            "index": 4,
+            "caption": "Together always 💗"
+          },
+          {
+            "index": 8,
+            "caption": "Beautiful soul 💜"
+          }
+        ],
+        "sequence": [
+          {
+            "id": "s0",
+            "duration": 4500,
+            "label": "Opening"
+          },
+          {
+            "id": "s1",
+            "duration": 5000,
+            "label": "Title"
+          },
+          {
+            "id": "s2",
+            "duration": 7500,
+            "label": "Birthday Card"
+          },
+          {
+            "id": "s3",
+            "duration": 7000,
+            "label": "Letter"
+          },
+          {
+            "id": "s4",
+            "duration": 5500,
+            "label": "Gallery"
+          },
+          {
+            "id": "s5",
+            "duration": 8000,
+            "label": "Memories"
+          },
+          {
+            "id": "s6",
+            "duration": 5500,
+            "label": "Celebrate ✨"
+          },
+          {
+            "id": "s7",
+            "duration": 9000,
+            "label": "Finale 💗"
+          }
+        ],
+        "scene_photos": {
+          "s2": 3,
+          "s3": 4,
+          "s7": 8
+        },
+        "theme": "rose"
+      },
+      "wishes": [
+        {
+          "id": "w1",
+          "name": "Sam",
+          "message": "Happy Birthday Alex! Party hard! 🎉",
+          "emoji": "🎉",
+          "timestamp": "2026-08-01T12:00:00"
+        }
+      ],
+      "reactions": {
+        "🔥": 12,
+        "✨": 8,
+        "🎉": 15
+      }
+    },
+    "sophia": {
+      "username": "sophia",
+      "password": "password123",
+      "config": {
+        "name": "Sophia",
+        "date": "12 December",
+        "year": 2003,
+        "tagline": "Golden moments & timeless friendship 🍷",
+        "music_url": "",
+        "background_style": "default",
+        "analytics": {
+          "views": 0,
+          "created_at": "2026-08-06T22:08:14.910355",
+          "last_viewed": null
+        },
+        "messages": {
+          "english": "To dearest Sophia, on your special day. May your life be filled with golden memories, classic elegance, and everlasting peace. 🥂",
+          "khmer": "រីករាយថ្ងៃកំណើត! ថ្ងៃនេះជាថ្ងៃពិសេសរបស់អ្នក — ថ្ងៃដែលធ្វើឲ្យពិភពលោកនេះប្រែជាស្រស់ស្អាតនិងមានន័យជាងមុន។ សូមឲ្យវ័យថ្មីនេះនាំមកនូវសេចក្តីសុខ និងភ័ព្វសំណាងឥតដែនកំណត់។",
+          "indonesian": "Selamat ulang tahun, sayang. Hari ini adalah harimu — hari yang membuat dunia ini menjadi tempat yang jauh lebih indah. Semoga usiamu yang baru ini membawa kebahagiaan yang tak terbatas.",
+          "finale": "Wishing you grace, happiness, and timeless beauty today and always. 🍷✨"
+        },
+        "images": [
+          "https://i.pinimg.com/736x/0f/86/82/0f8682ae3227fe1ac08660d37698c986.jpg",
+          "https://i.pinimg.com/1200x/f5/b6/60/f5b660c6e56895c750b2150b78a518a2.jpg",
+          "https://i.pinimg.com/736x/5b/9c/62/5b9c6206363712e227ba01749dfd0d5a.jpg",
+          "https://i.pinimg.com/736x/02/4a/12/024a1262af19b75161ed997e413a4333.jpg",
+          "https://i.pinimg.com/736x/50/dd/98/50dd9845d32d3f3ab08e56d5099253f2.jpg",
+          "https://i.pinimg.com/736x/30/38/12/303812cabfce80fdf4bf7b530aa4b70f.jpg",
+          "https://i.pinimg.com/736x/ab/7b/18/ab7b18819fcfc853a3a6b5b14b39ae12.jpg",
+          "https://i.pinimg.com/736x/11/01/1f/11011f41aaa5f00aaf999b117d450593.jpg",
+          "https://i.pinimg.com/736x/83/f4/8b/83f48bc19ae41e68ea69ac909ee2c0ca.jpg",
+          "https://i.pinimg.com/736x/d5/52/35/d55235a106f1dc49902cef739c3bb810.jpg",
+          "https://i.pinimg.com/736x/ef/13/5b/ef135b75d17c3b55abccf241e06df349.jpg",
+          "https://i.pinimg.com/736x/71/a3/d3/71a3d3d8019cd36efd037025f6356a9b.jpg",
+          "https://i.pinimg.com/736x/36/4a/29/364a29bdaf21a32b207cff193478948b.jpg"
+        ],
+        "gallery": [
+          {
+            "index": 1,
+            "caption": "Golden moments",
+            "big": true,
+            "icon": "🌹"
+          },
+          {
+            "index": 0,
+            "caption": "Sweet Moments",
+            "big": false,
+            "icon": "🌸"
+          },
+          {
+            "index": 2,
+            "caption": "Celebrate life",
+            "big": false,
+            "icon": "🎉"
+          },
+          {
+            "index": 5,
+            "caption": "Joy & laughter",
+            "big": false,
+            "icon": "✨"
+          },
+          {
+            "index": 6,
+            "caption": "Party vibes",
+            "big": false,
+            "icon": "🎊"
+          }
+        ],
+        "polaroids": [
+          {
+            "index": 9,
+            "caption": "Best friends forever 💕"
+          },
+          {
+            "index": 10,
+            "caption": "Adventures together 🌟"
+          },
+          {
+            "index": 11,
+            "caption": "Laughing all day 😂"
+          },
+          {
+            "index": 12,
+            "caption": "Our secret place 🌸"
+          },
+          {
+            "index": 7,
+            "caption": "Dream big 🌟"
+          },
+          {
+            "index": 3,
+            "caption": "Sweet moments 🍰"
+          },
+          {
+            "index": 4,
+            "caption": "Together always 💗"
+          },
+          {
+            "index": 8,
+            "caption": "Beautiful soul 💜"
+          }
+        ],
+        "sequence": [
+          {
+            "id": "s0",
+            "duration": 4500,
+            "label": "Opening"
+          },
+          {
+            "id": "s1",
+            "duration": 5000,
+            "label": "Title"
+          },
+          {
+            "id": "s2",
+            "duration": 7500,
+            "label": "Birthday Card"
+          },
+          {
+            "id": "s3",
+            "duration": 7000,
+            "label": "Letter"
+          },
+          {
+            "id": "s4",
+            "duration": 5500,
+            "label": "Gallery"
+          },
+          {
+            "id": "s5",
+            "duration": 8000,
+            "label": "Memories"
+          },
+          {
+            "id": "s6",
+            "duration": 5500,
+            "label": "Celebrate ✨"
+          },
+          {
+            "id": "s7",
+            "duration": 9000,
+            "label": "Finale 💗"
+          }
+        ],
+        "scene_photos": {
+          "s2": 3,
+          "s3": 4,
+          "s7": 8
+        },
+        "theme": "vintage"
+      },
+      "wishes": [
+        {
+          "id": "w2",
+          "name": "Elena",
+          "message": "Happy Birthday Sophia! Stay elegant and blessed! 🥂",
+          "emoji": "💗",
+          "timestamp": "2026-08-02T14:30:00"
+        }
+      ],
+      "reactions": {
+        "👑": 9,
+        "🍷": 14,
+        "💗": 10
+      }
+    },
+    "thoeurnpanha141": {
+      "username": "thoeurnpanha141",
+      "email": "thoeurnpanha141@gmail.com",
+      "password": "admin",
+      "config": {
+        "name": "Thoeurn Panha",
+        "date": "30 April",
+        "year": 2003,
+        "tagline": "Every moment with you is a treasure ♡",
+        "music_url": "",
+        "background_style": "default",
+        "analytics": {
+          "views": 0,
+          "created_at": "2026-08-06T22:08:14.910355",
+          "last_viewed": null
+        },
+        "messages": {
+          "english": "អ្នកមិនត្រឹមតែជាមិត្ត — អ្នកគឺជាកន្លែងដែលមានសុវត្ថិភាពបំផុត ជាអ្នកគាំទ្រដ៏ធំបំផុត និងជាមនុស្សដែលខ្ញុំស្រឡាញ់បំផុត។ អរគុណសម្រាប់រាល់សំណើច ការសម្ងាត់ និងការចងចាំល្អៗដែលយើងបានចែករំលែក។ សូមឲ្យរាល់ក្តីស្រមៃរបស់អ្នកក្លាយជាការពិត 🌙",
+          "khmer": "រីករាយថ្ងៃកំណើត! ថ្ងៃនេះជាថ្ងៃពិសេសរបស់អ្នក — ថ្ងៃដែលធ្វើឲ្យពិភពលោកនេះប្រែជាស្រស់ស្អាតនិងមានន័យជាងមុន។ សូមឲ្យវ័យថ្មីនេះនាំមកនូវសេចក្តីសុខ និងភ័ព្វសំណាងឥតដែនកំណត់។",
+          "indonesian": "Selamat ulang tahun, sayang. Hari ini adalah harimu — hari yang membuat dunia ini menjadi tempat yang jauh lebih indah. Semoga usiamu yang baru ini membawa kebahagiaan yang tak terbatas.",
+          "finale": "សូមឲ្យគ្រប់ក្តីស្រមៃទាំងអស់របស់អ្នកក្លាយជាការពិត।<br/>អ្នកទទួលបានសេចក្តីស្រឡាញ់យ៉ាងជ្រាលជ្រៅ — ថ្ងៃនេះនិងជារៀងរហូត។ 💗"
+        },
+        "images": [
+          "https://i.pinimg.com/736x/0f/86/82/0f8682ae3227fe1ac08660d37698c986.jpg",
+          "https://i.pinimg.com/1200x/f5/b6/60/f5b660c6e56895c750b2150b78a518a2.jpg",
+          "https://i.pinimg.com/736x/5b/9c/62/5b9c6206363712e227ba01749dfd0d5a.jpg",
+          "https://i.pinimg.com/736x/02/4a/12/024a1262af19b75161ed997e413a4333.jpg",
+          "https://i.pinimg.com/736x/50/dd/98/50dd9845d32d3f3ab08e56d5099253f2.jpg",
+          "https://i.pinimg.com/736x/30/38/12/303812cabfce80fdf4bf7b530aa4b70f.jpg",
+          "https://i.pinimg.com/736x/ab/7b/18/ab7b18819fcfc853a3a6b5b14b39ae12.jpg",
+          "https://i.pinimg.com/736x/11/01/1f/11011f41aaa5f00aaf999b117d450593.jpg",
+          "https://i.pinimg.com/736x/83/f4/8b/83f48bc19ae41e68ea69ac909ee2c0ca.jpg",
+          "https://i.pinimg.com/736x/d5/52/35/d55235a106f1dc49902cef739c3bb810.jpg",
+          "https://i.pinimg.com/736x/ef/13/5b/ef135b75d17c3b55abccf241e06df349.jpg",
+          "https://i.pinimg.com/736x/71/a3/d3/71a3d3d8019cd36efd037025f6356a9b.jpg",
+          "https://i.pinimg.com/736x/36/4a/29/364a29bdaf21a32b207cff193478948b.jpg"
+        ],
+        "gallery": [
+          {
+            "index": 1,
+            "caption": "Golden moments",
+            "big": true,
+            "icon": "🌹"
+          },
+          {
+            "index": 0,
+            "caption": "Sweet Moments",
+            "big": false,
+            "icon": "🌸"
+          },
+          {
+            "index": 2,
+            "caption": "Celebrate life",
+            "big": false,
+            "icon": "🎉"
+          },
+          {
+            "index": 5,
+            "caption": "Joy & laughter",
+            "big": false,
+            "icon": "✨"
+          },
+          {
+            "index": 6,
+            "caption": "Party vibes",
+            "big": false,
+            "icon": "🎊"
+          }
+        ],
+        "polaroids": [
+          {
+            "index": 9,
+            "caption": "Best friends forever 💕"
+          },
+          {
+            "index": 10,
+            "caption": "Adventures together 🌟"
+          },
+          {
+            "index": 11,
+            "caption": "Laughing all day 😂"
+          },
+          {
+            "index": 12,
+            "caption": "Our secret place 🌸"
+          },
+          {
+            "index": 7,
+            "caption": "Dream big 🌟"
+          },
+          {
+            "index": 3,
+            "caption": "Sweet moments 🍰"
+          },
+          {
+            "index": 4,
+            "caption": "Together always 💗"
+          },
+          {
+            "index": 8,
+            "caption": "Beautiful soul 💜"
+          }
+        ],
+        "sequence": [
+          {
+            "id": "s0",
+            "duration": 4500,
+            "label": "Opening"
+          },
+          {
+            "id": "s1",
+            "duration": 5000,
+            "label": "Title"
+          },
+          {
+            "id": "s2",
+            "duration": 7500,
+            "label": "Birthday Card"
+          },
+          {
+            "id": "s3",
+            "duration": 7000,
+            "label": "Letter"
+          },
+          {
+            "id": "s4",
+            "duration": 5500,
+            "label": "Gallery"
+          },
+          {
+            "id": "s5",
+            "duration": 8000,
+            "label": "Memories"
+          },
+          {
+            "id": "s6",
+            "duration": 5500,
+            "label": "Celebrate ✨"
+          },
+          {
+            "id": "s7",
+            "duration": 9000,
+            "label": "Finale 💗"
+          }
+        ],
+        "scene_photos": {
+          "s2": 3,
+          "s3": 4,
+          "s7": 8
+        }
+      },
+      "wishes": [],
+      "reactions": {}
+    },
+    "candy": {
+      "username": "candy",
+      "password": "admin",
+      "config": {
+        "name": "nhoy",
+        "date": "03 August",
+        "year": 2009,
+        "tagline": "Some people make the world brighter just by being in it. 🤍",
+        "messages": {
+          "english": "Happy Birthday, Candy! 🎂🤍\n\nToday is your special day, and I just want to remind you how wonderful you are. Thank you for being someone who brings kindness, laughter, and happiness wherever you go.\n\nI hope this new year of your life is filled with beautiful moments, exciting adventures, and dreams that come true. Never stop smiling, because your smile has a way of making everyone's day a little brighter.\n\nWishing you a birthday filled with love, joy, and unforgettable memories. You truly deserve the very best. ✨",
+          "indonesian": "Dear Candy,\n\nHappy Birthday! 💖\n\nOn this special day, I just want to say thank you for being such an amazing person. Your kindness, your smile, and your beautiful heart make the world a better place.\n\nI hope this year brings you endless happiness, good health, exciting opportunities, and every success you've been dreaming of. No matter where life takes you, I hope you always find reasons to smile and people who truly appreciate you.\n\nAlways believe in yourself, because you are stronger, kinder, and more incredible than you realize.\n\nThank you for simply being you. I hope today is as beautiful and unforgettable as you are.\n\nHappy Birthday once again, Candy. May your heart always be filled with happiness. 🤍✨",
+          "finale": "May every wish you make today find its way into your future.\n\nKeep smiling, keep shining, and never forget how special you are.\n\nWishing you endless happiness, beautiful memories, and a lifetime of love.\n\nHappy Birthday, Candy! 🤍🎂✨"
+        },
+        "images": [
+          "https://i.pinimg.com/736x/0f/86/82/0f8682ae3227fe1ac08660d37698c986.jpg",
+          "https://i.pinimg.com/1200x/f5/b6/60/f5b660c6e56895c750b2150b78a518a2.jpg",
+          "https://i.pinimg.com/736x/5b/9c/62/5b9c6206363712e227ba01749dfd0d5a.jpg",
+          "https://i.pinimg.com/736x/02/4a/12/024a1262af19b75161ed997e413a4333.jpg",
+          "https://i.pinimg.com/736x/50/dd/98/50dd9845d32d3f3ab08e56d5099253f2.jpg",
+          "https://i.pinimg.com/736x/30/38/12/303812cabfce80fdf4bf7b530aa4b70f.jpg",
+          "https://i.pinimg.com/736x/ab/7b/18/ab7b18819fcfc853a3a6b5b14b39ae12.jpg",
+          "https://i.pinimg.com/736x/11/01/1f/11011f41aaa5f00aaf999b117d450593.jpg",
+          "https://i.pinimg.com/736x/83/f4/8b/83f48bc19ae41e68ea69ac909ee2c0ca.jpg",
+          "https://i.pinimg.com/736x/d5/52/35/d55235a106f1dc49902cef739c3bb810.jpg",
+          "https://i.pinimg.com/736x/ef/13/5b/ef135b75d17c3b55abccf241e06df349.jpg",
+          "https://i.pinimg.com/736x/71/a3/d3/71a3d3d8019cd36efd037025f6356a9b.jpg",
+          "https://i.pinimg.com/736x/36/4a/29/364a29bdaf21a32b207cff193478948b.jpg",
+          "/uploads/505717d7baa24810bc46bd291b772547.png",
+          "/uploads/cdd5dbba6b0e45658e9e841b5aecee38.jpg",
+          "/uploads/aef37fa3493f454f8bc3a1ac19982ba2.jpg",
+          "/uploads/bde682cb6b4447389f9919b4353f4990.jpg",
+          "/uploads/6be5cb4b09ce46cc8787499cfd8df047.jpg"
+        ],
+        "gallery": [
+          {
+            "index": 1,
+            "caption": "Golden moments",
+            "icon": "🌹",
+            "big": true
+          },
+          {
+            "index": 0,
+            "caption": "Sweet Moments",
+            "icon": "🌸",
+            "big": false
+          },
+          {
+            "index": 3,
+            "caption": "Celebrate life",
+            "icon": "🎉",
+            "big": false
+          },
+          {
+            "index": 7,
+            "caption": "Joy & laughter",
+            "icon": "✨",
+            "big": false
+          },
+          {
+            "index": 5,
+            "caption": "Party vibes",
+            "icon": "🎊",
+            "big": false
+          }
+        ],
+        "polaroids": [
+          {
+            "index": 0,
+            "caption": "Best friends forever 💕"
+          },
+          {
+            "index": 1,
+            "caption": "Adventures together 🌟"
+          },
+          {
+            "index": 2,
+            "caption": "Laughing all day 😂"
+          },
+          {
+            "index": 3,
+            "caption": "Our secret place 🌸"
+          },
+          {
+            "index": 4,
+            "caption": "Dream big 🌟"
+          },
+          {
+            "index": 5,
+            "caption": "Sweet moments 🍰"
+          },
+          {
+            "index": 6,
+            "caption": "Together always 💗"
+          },
+          {
+            "index": 7,
+            "caption": "Beautiful soul 💜"
+          }
+        ],
+        "sequence": [
+          {
+            "id": "s0",
+            "duration": 4500,
+            "label": "Opening"
+          },
+          {
+            "id": "s1",
+            "duration": 5000,
+            "label": "Title"
+          },
+          {
+            "id": "s2",
+            "duration": 7500,
+            "label": "Birthday Card"
+          },
+          {
+            "id": "s3",
+            "duration": 7000,
+            "label": "Letter"
+          },
+          {
+            "id": "s4",
+            "duration": 5500,
+            "label": "Gallery"
+          },
+          {
+            "id": "s5",
+            "duration": 8000,
+            "label": "Memories"
+          },
+          {
+            "id": "s6",
+            "duration": 5500,
+            "label": "Celebrate ✨"
+          },
+          {
+            "id": "s7",
+            "duration": 9000,
+            "label": "Finale 💗"
+          }
+        ],
+        "title_photos": [
+          12,
+          5
+        ],
+        "scrapbook": {
+          "photos": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "stripText": "Happy Birthday"
+        },
+        "scene_photos": {
+          "s2": 9,
+          "s3": 1,
+          "s7": 3
+        },
+        "theme": "rose",
+        "analytics": {
+          "views": 2,
+          "last_viewed": "2026-08-06T22:13:28.928938",
+          "created_at": "2026-08-06T22:13:23.499323"
+        }
+      },
+      "wishes": [],
+      "reactions": {}
+    }
+  }
+}

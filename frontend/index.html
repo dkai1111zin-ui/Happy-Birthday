@@ -4,7 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
-  <title>Happy Birthday 🌸</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+  <!-- Flaticon UIcons & FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=Outfit:wght@200;300;400;500;600&display=swap"
     rel="stylesheet" />
@@ -2097,6 +2101,19 @@
     const RENDER_BACKEND_URL = 'https://happy-birthday-v82a.onrender.com';
     const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : RENDER_BACKEND_URL;
 
+    // ─── TARGET USER DETECTION ──────────────────────────────────────────────────
+    function getTargetUser() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('u')) return params.get('u');
+      if (params.get('user')) return params.get('user');
+      if (params.get('username')) return params.get('username');
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      if (parts[0] === 'u' && parts[1]) {
+        return parts[1];
+      }
+      return 'candy';
+    }
+
     // ─── STATE ──────────────────────────────────────────────────────────────────
     let CFG = null;
     let step = 0, playing = false, seqT = null, elapsed = 0, polI = 0, polDX = null;
@@ -2112,16 +2129,17 @@
       }
     }
 
-
     // ─── FETCH CONFIG FROM BACKEND ──────────────────────────────────────────────
     async function loadConfig() {
       const dot = document.getElementById('apiDot');
+      const targetUser = getTargetUser();
       try {
-        const r = await fetch(API + '/api/config');
+        const r = await fetch(API + '/api/config?u=' + encodeURIComponent(targetUser));
         if (!r.ok) throw new Error('bad status');
         const j = await r.json();
         CFG = j.data;
         dot.className = 'ok';
+        dot.title = 'Backend Connected (' + (j.user || targetUser) + ')';
         applyConfig();
       } catch (e) {
         dot.className = 'err';
@@ -2245,8 +2263,9 @@
 
     // ─── COUNTDOWN BAR (from backend) ───────────────────────────────────────────
     async function loadCountdown() {
+      const targetUser = getTargetUser();
       try {
-        const r = await fetch(API + '/api/countdown');
+        const r = await fetch(API + '/api/countdown?u=' + encodeURIComponent(targetUser));
         const j = await r.json();
         document.getElementById('cdBar').textContent = j.message;
         if (j.is_birthday) document.getElementById('cdBar').style.color = 'var(--rose)';

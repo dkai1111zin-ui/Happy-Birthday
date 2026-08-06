@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Sign In & Register — Birthday Scrapbook Creator</title>
+  <!-- Flaticon UIcons & FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300..700;1,300..700&family=Dancing+Script:wght@700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose: #e8406a;
+      --rose-dark: #b81a42;
+      --rose-light: #f7a8c0;
+      --rose-pale: #fff0f5;
+      --gold: #d4af37;
+      --dark-bg: #110712;
+      --card-bg: rgba(22, 10, 20, 0.85);
+      --glass-border: rgba(232, 64, 106, 0.25);
+      --input-bg: rgba(255, 255, 255, 0.07);
+      --input-border: rgba(255, 255, 255, 0.15);
+      --text-white: #ffffff;
+      --text-soft: #d5b8ca;
+      --radius: 24px;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
+      background-color: var(--dark-bg);
+      color: var(--text-white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    .auth-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 100px 20px 50px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* AMBIENT BACKGROUND GLOW ORBS */
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.5;
+      animation: pulseGlow 10s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      top: -15%;
+      left: -10%;
+      width: 55vw;
+      height: 55vw;
+      background: radial-gradient(circle, #e8406a, #781030);
+    }
+
+    .orb-2 {
+      bottom: -15%;
+      right: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, #d4af37, #664400);
+      animation-delay: -5s;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.15) translate(30px, 20px); }
+    }
+
+    /* AUTH CONTAINER CARD */
+    .auth-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .auth-logo {
+      font-family: 'Dancing Script', cursive;
+      font-size: 34px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--rose-light), var(--rose), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .auth-sub {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    /* TAB SWITCHER */
+    .tab-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 5px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-soft);
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(232, 64, 106, 0.35);
+    }
+
+    /* FORM ELEMENTS */
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      font-size: 16px;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-white);
+      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-input:focus {
+      border-color: var(--rose);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 0 3px rgba(232, 64, 106, 0.2);
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      color: var(--text-soft);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      color: #fff;
+      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(232, 64, 106, 0.4);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(232, 64, 106, 0.55);
+    }
+
+    /* ALERT BANNERS */
+    .alert-box {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 20px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .alert-error {
+      background: rgba(244, 67, 54, 0.15);
+      border: 1px solid rgba(244, 67, 54, 0.4);
+      color: #ff8a80;
+    }
+
+    .alert-success {
+      background: rgba(76, 175, 80, 0.15);
+      border: 1px solid rgba(76, 175, 80, 0.4);
+      color: #b9f6ca;
+    }
+
+    .auth-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .auth-footer a {
+      color: var(--rose-light);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .topnav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(17, 7, 18, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(232, 64, 106, 0.15);
+    }
+    .topnav-logo {
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px;
+      color: var(--rose-light);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .topnav-links {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .topnav-links a {
+      color: var(--text-soft);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: var(--transition);
+    }
+    .topnav-links a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* 3-COLUMN FOOTER STYLING */
+    .app-rich-footer {
+      width: 100%;
+      background: #09040c;
+      border-top: 1px solid rgba(255,59,107,0.2);
+      padding: 40px 24px 20px;
+      font-family: 'Kantumruy Pro','Outfit',sans-serif;
+      position: relative;
+      z-index: 10;
+    }
+    .footer-container {
+      max-width: 1140px;
+      margin: 0 auto 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+    }
+    .footer-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.65);
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .footer-links a:hover {
+      color: var(--rose-light);
+    }
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP NAVIGATION HEADER -->
+  <nav class="topnav">
+    <a href="/home" class="topnav-logo">🌸 BirthdayScrapbook</a>
+    <div class="topnav-links">
+      <a href="/home">ទំព័រដើម</a>
+      <a href="/admin">ផ្ទាំងគ្រប់គ្រង</a>
+    </div>
+  </nav>
+
+  <!-- BACKGROUND AMBIENT ORBS -->
+  <div class="glow-bg">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <!-- AUTH CONTAINER CARD WRAPPER -->
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <a href="/home" style="text-decoration:none;">
+          <span class="auth-logo">🌸 BirthdayScrapbook</span>
+        </a>
+        <p class="auth-sub" id="authSub">ចូលគណនីដើម្បីគ្រប់គ្រងទំព័រថ្ងៃកំណើតរបស់អ្នក</p>
+      </div>
+
+      <!-- ALERT BANNER -->
+      <div class="alert-box" id="alertBox"></div>
+
+      <!-- TAB SWITCHER -->
+      <div class="tab-switcher">
+        <button class="tab-btn active" id="btnTabLogin" onclick="switchMode('login')">🔑 ចូលគណនី</button>
+        <button class="tab-btn" id="btnTabRegister" onclick="switchMode('register')">✨ បង្កើតគណនី</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="formLogin" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Gmail / ឈ្មោះគណនី</label>
+          <div class="input-wrapper">
+            <span class="input-icon">📧</span>
+            <input type="text" class="form-input" id="loginId" placeholder="user@gmail.com ឬ ឈ្មោះគណនី" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ពាក្យសម្ងាត់</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" class="form-input" id="loginPw" placeholder="បញ្ចូលពាក្យសម្ងាត់" required />
+            <button type="button" class="toggle-pw" onclick="togglePw('loginPw', this)">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btnSubmitLogin">
+          <span>ចូលគណនី →</span>
+        </button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="formRegister" style="display:none;" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label class="form-label">Gmail / អាសយដ្ឋានអ៊ីមែល</label>
+          <div class="input-wrapper">
+            <span class="input-icon">📧</span>
+            <input type="email" class="form-input" id="regEmail" placeholder="yourname@gmail.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ពាក្យសម្ងាត់</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" class="form-input" id="regPw" placeholder="យ៉ាងហោចណាស់ ៤ តួអក្សរ" minlength="4" required />
+            <button type="button" class="toggle-pw" onclick="togglePw('regPw', this)">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btnSubmitRegister">
+          <span>បង្កើតទំព័រថ្ងៃកំណើតរបស់ខ្ញុំ ✨</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p><a href="/home">← ត្រឡប់ទៅទំព័រដើម</a> · <a href="/admin">ផ្ទាំងគ្រប់គ្រង</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const API = window.location.origin;
+
+    function switchMode(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('formLogin').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('formRegister').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('btnTabLogin').classList.toggle('active', isLogin);
+      document.getElementById('btnTabRegister').classList.toggle('active', !isLogin);
+      document.getElementById('authSub').textContent = isLogin ? 'ចូលគណនីដើម្បីគ្រប់គ្រងទំព័រថ្ងៃកំណើតរបស់អ្នក' : 'ចុះឈ្មោះគណនីឥតគិតថ្លៃ និងតំណភ្ជាប់ផ្ទាល់ខ្លួន';
+      document.getElementById('alertBox').style.display = 'none';
+    }
+
+    function togglePw(id, btn) {
+      const el = document.getElementById(id);
+      if (el.type === 'password') { el.type = 'text'; btn.textContent = '🙈'; }
+      else { el.type = 'password'; btn.textContent = '👁️'; }
+    }
+
+    function showAlert(msg, type = 'error') {
+      const box = document.getElementById('alertBox');
+      box.textContent = msg;
+      box.className = `alert-box alert-${type}`;
+      box.style.display = 'flex';
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginId').value.trim();
+      const p = document.getElementById('loginPw').value;
+      const btn = document.getElementById('btnSubmitLogin');
+
+      if (!u || !p) { showAlert('សូមបញ្ចូល Gmail/ឈ្មោះគណនី និងពាក្យសម្ងាត់'); return; }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>កំពុងចូលគណនី...</span>';
+
+      try {
+        const r = await fetch(`${API}/api/auth/login`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: u, password: p })
+        });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          showAlert(`សូមស្វាគមន៍! ចូលគណនីជា @${j.username} ✓`, 'success');
+          setTimeout(() => { window.location.href = '/admin'; }, 700);
+        } else {
+          showAlert(j.message || 'គណនី ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវឡើយ');
+        }
+      } catch (err) {
+        showAlert('មិនអាចភ្ជាប់ទៅកាន់ Server ឡើយ');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>ចូលគណនី →</span>';
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const email = document.getElementById('regEmail').value.trim();
+      const pw = document.getElementById('regPw').value;
+      const btn = document.getElementById('btnSubmitRegister');
+
+      if (!email || !pw) { showAlert('សូមបញ្ចូល Gmail និងពាក្យសម្ងាត់យ៉ាងហោចណាស់ ៤ តួ'); return; }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>កំពុងបង្កើតគណនី...</span>';
+
+      try {
+        const r = await fetch(`${API}/api/auth/register`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: pw })
+        });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          showAlert(`បានបង្កើតគណនីជោគជ័យ! 🎉`, 'success');
+          setTimeout(() => { window.location.href = '/admin'; }, 900);
+        } else {
+          showAlert(j.message || 'ការចុះឈ្មោះមិនបានជោគជ័យឡើយ');
+        }
+      } catch (err) {
+        showAlert('មិនអាចភ្ជាប់ទៅកាន់ Server ឡើយ');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>បង្កើតទំព័រថ្ងៃកំណើតរបស់ខ្ញុំ ✨</span>';
+      }
+    }
+
+    // Auto-redirect if already logged in
+    (async () => {
+      try {
+        const res = await fetch(`${API}/api/auth/me`, { credentials: 'include' });
+        const data = await res.json();
+        if (data.status === 'ok' && data.logged_in) {
+          showAlert(`អ្នកបានចូលគណនីរួចហើយ! កំពុងបញ្ជូនទៅកាន់ Admin...`, 'success');
+          setTimeout(() => { window.location.href = '/admin'; }, 400);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- 3-COLUMN RICH FOOTER -->
+  <footer class="app-rich-footer">
+    <div class="footer-container">
+      <div class="footer-col brand-col">
+        <div class="footer-logo" style="display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#fff;margin-bottom:12px;">
+          <span>🌸</span>
+          <span>Birthday Scrapbook</span>
+        </div>
+        <p style="font-size:13px;line-height:1.6;color:rgba(255,255,255,0.65);margin-bottom:16px;">
+          Your source for high-aesthetic birthday scrapbooks and celebration pages. Creating magical digital surprises for everyone.
+        </p>
+      </div>
+
+      <div class="footer-col links-col">
+        <h4 class="footer-heading">Quick Links (តំណភ្ជាប់លឿន)</h4>
+        <ul class="footer-links">
+          <li><a href="/home">Home (ទំព័រដើម)</a></li>
+          <li><a href="/login">Create Page (បង្កើតទំព័រ)</a></li>
+          <li><a href="/profile">Profile (ប្រវត្តិរូប)</a></li>
+          <li><a href="/admin">Admin Dashboard (ផ្ទាំងគ្រប់គ្រង)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col contact-col">
+        <h4 class="footer-heading">Contact Us (ទំនាក់ទំនង)</h4>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:10px;display:flex;gap:8px;">
+          <span>✉️</span>
+          <span>For support, please reach out via our social channels.</span>
+        </div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);display:flex;gap:8px;">
+          <span>ℹ️</span>
+          <span>We offer 24/7 free custom celebration pages for the community.</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Made with 💗 · Birthday Scrapbook Platform v3.0 · All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
