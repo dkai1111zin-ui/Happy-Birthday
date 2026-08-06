@@ -1960,6 +1960,22 @@
   <script>
     const RENDER_BACKEND_URL = 'https://happy-birthday-v82a.onrender.com';
     const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : RENDER_BACKEND_URL;
+
+    function apiFetch(url, options = {}) {
+      options.credentials = 'include';
+      const token = localStorage.getItem('auth_token');
+      if (token) {
+        options.headers = options.headers || {};
+        if (options.headers instanceof Headers) {
+          options.headers.append('Authorization', 'Bearer ' + token);
+          options.headers.append('X-Auth-Token', token);
+        } else {
+          options.headers['Authorization'] = 'Bearer ' + token;
+          options.headers['X-Auth-Token'] = token;
+        }
+      }
+      return fetch(url, options);
+    }
     function getImgUrl(url) {
       if (!url) return '';
       if (url.startsWith('/uploads/')) return API + url;
@@ -2006,6 +2022,7 @@
         const j = await r.json();
         if (j.status === 'ok') {
           currentUsername = j.username || 'candy';
+          if (j.username) localStorage.setItem('auth_token', j.username);
           document.getElementById('loginScreen').style.display = 'none';
           document.getElementById('app').classList.add('show');
           initAdmin();
@@ -2030,6 +2047,7 @@
         const j = await r.json();
         if (j.status === 'ok') {
           currentUsername = j.username;
+          if (j.username) localStorage.setItem('auth_token', j.username);
           toast(j.message, 'ok');
           document.getElementById('loginScreen').style.display = 'none';
           document.getElementById('app').classList.add('show');
@@ -2042,7 +2060,8 @@
 
     async function doLogout() {
       try {
-        await fetch(API + '/api/auth/logout', { method: 'POST', credentials: 'include' });
+        localStorage.removeItem('auth_token');
+        await apiFetch(API + '/api/auth/logout', { method: 'POST' });
       } catch (e) { }
       window.location.href = '/';
     }
@@ -2068,10 +2087,11 @@
     // Check if logged in
     (async () => {
       try {
-        const r = await fetch(API + '/api/auth/me', { credentials: 'include' });
+        const r = await apiFetch(API + '/api/auth/me');
         const j = await r.json();
         if (j.logged_in) {
           currentUsername = j.username || 'candy';
+          if (j.username) localStorage.setItem('auth_token', j.username);
           const sub = document.getElementById('ownerWelcomeSub');
           if (sub) sub.textContent = `👑 Logged in as @${currentUsername} · Manage your birthday scrapbook & share link`;
           initAdmin();

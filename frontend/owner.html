@@ -562,6 +562,7 @@
         const data = await res.json();
 
         if (data.status === 'ok') {
+          if (data.username) localStorage.setItem('auth_token', data.username);
           showToast(`សូមស្វាគមន៍! ចូលគណនីជា ${data.username} ✓`, 'ok');
           setTimeout(() => {
             window.location.href = '/admin';
@@ -603,6 +604,7 @@
         const data = await res.json();
 
         if (data.status === 'ok') {
+          if (data.username) localStorage.setItem('auth_token', data.username);
           showToast(`បានបង្កើតគណនីជោគជ័យ! 🎉`, 'ok');
           setTimeout(() => {
             window.location.href = '/admin';
@@ -621,7 +623,9 @@
     // ─── CHECK ACTIVE SESSION ON LOAD — AUTO REDIRECT TO ADMIN ───
     async function checkActiveSession() {
       try {
-        const res = await fetch(`${API}/api/auth/me`, { credentials: 'include' });
+        const token = localStorage.getItem('auth_token');
+        const headers = token ? { 'Authorization': 'Bearer ' + token, 'X-Auth-Token': token } : {};
+        const res = await fetch(`${API}/api/auth/me`, { credentials: 'include', headers });
         const data = await res.json();
         if (data.status === 'ok' && data.logged_in) {
           showToast(`អ្នកបានចូលគណនីរួចហើយ! កំពុងបញ្ជូនទៅកាន់ Admin...`, 'ok');

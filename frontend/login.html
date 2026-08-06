@@ -512,6 +512,7 @@
         });
         const j = await r.json();
         if (j.status === 'ok') {
+          if (j.username) localStorage.setItem('auth_token', j.username);
           showAlert(`សូមស្វាគមន៍! ចូលគណនីជា @${j.username} ✓`, 'success');
           setTimeout(() => { window.location.href = '/admin'; }, 700);
         } else {
@@ -545,6 +546,7 @@
         });
         const j = await r.json();
         if (j.status === 'ok') {
+          if (j.username) localStorage.setItem('auth_token', j.username);
           showAlert(`បានបង្កើតគណនីជោគជ័យ! 🎉`, 'success');
           setTimeout(() => { window.location.href = '/admin'; }, 900);
         } else {
@@ -561,7 +563,9 @@
     // Auto-redirect if already logged in
     (async () => {
       try {
-        const res = await fetch(`${API}/api/auth/me`, { credentials: 'include' });
+        const token = localStorage.getItem('auth_token');
+        const headers = token ? { 'Authorization': 'Bearer ' + token, 'X-Auth-Token': token } : {};
+        const res = await fetch(`${API}/api/auth/me`, { credentials: 'include', headers });
         const data = await res.json();
         if (data.status === 'ok' && data.logged_in) {
           showAlert(`អ្នកបានចូលគណនីរួចហើយ! កំពុងបញ្ជូនទៅកាន់ Admin...`, 'success');

@@ -1529,6 +1529,7 @@
     async function doLogoutUser(e) {
       if (e) e.preventDefault();
       try {
+        localStorage.removeItem('auth_token');
         await fetch(API + '/api/auth/logout', { method: 'POST', credentials: 'include' });
       } catch (err) {}
       window.location.href = '/';
@@ -1541,11 +1542,14 @@
       let loggedInUser = null;
       let loggedInEmail = '';
       try {
-        const meRes = await fetch(API + '/api/auth/me', { credentials: 'include' });
+        const token = localStorage.getItem('auth_token');
+        const headers = token ? { 'Authorization': 'Bearer ' + token, 'X-Auth-Token': token } : {};
+        const meRes = await fetch(API + '/api/auth/me', { credentials: 'include', headers });
         const meJson = await meRes.json();
         if (meJson.status === 'ok' && meJson.logged_in) {
           loggedInUser = meJson.username;
           loggedInEmail = meJson.email || (meJson.username + '@gmail.com');
+          if (meJson.username) localStorage.setItem('auth_token', meJson.username);
         }
       } catch (e) {}
 

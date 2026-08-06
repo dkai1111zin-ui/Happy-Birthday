@@ -284,16 +284,33 @@ def save_user(username, user_data):
         except Exception as e:
             print(f"[!] MongoDB Save Error: {e}")
 
+def get_current_user_from_req():
+    if session.get("username"):
+        return session.get("username")
+    
+    auth_header = request.headers.get("Authorization") or ""
+    if auth_header.startswith("Bearer "):
+        token = auth_header.replace("Bearer ", "").strip()
+        if token:
+            return token
+            
+    token_header = request.headers.get("X-Auth-Token") or request.args.get("auth_token") or request.args.get("token")
+    if token_header:
+        return token_header.strip()
+        
+    return None
+
 def auth_required(f):
     @wraps(f)
     def decorated(*args, **kwargs):
-        if not session.get("username") and not session.get("admin_logged_in"):
+        user = get_current_user_from_req()
+        if not user and not session.get("admin_logged_in"):
             return jsonify({"status": "error", "message": "Unauthorized — please login"}), 401
         return f(*args, **kwargs)
     return decorated
 
 def get_current_username():
-    return session.get("username") or "candy"
+    return get_current_user_from_req() or "candy"
 
 # Initialize users database on startup
 init_users_db()
@@ -546,6 +563,7 @@ def auth_register():
         "message": f"Account created for '{username}'! 🎉",
         "username": username,
         "email": email,
+        "auth_token": username,
         "share_url": f"/u/{username}"
     }), 201
 
@@ -590,6 +608,7 @@ def auth_login():
         "message": f"Welcome back, {username}! 🌸",
         "username": username,
         "email": user_email,
+        "auth_token": username,
         "share_url": f"/u/{username}"
     })
 
@@ -602,9 +621,10 @@ def auth_logout():
 @app.route("/api/auth/me")
 @app.route("/api/admin/check")
 def auth_me():
-    username = session.get("username")
+    user_req = get_current_user_from_req()
+    username = user_req or session.get("username")
     email = session.get("email")
-    is_logged = bool(username or session.get("admin_logged_in"))
+    is_logged = bool(user_req or session.get("username") or session.get("admin_logged_in"))
     current_user = username or "candy"
     target_user = get_user(current_user)
     user_email = email or target_user.get("email") or target_user.get("owner_email") or ""
