@@ -1239,6 +1239,12 @@
       .admin-top-header {
         display: flex;
       }
+      .main {
+        padding-top: 68px !important;
+      }
+      .sidebar {
+        display: none !important;
+      }
     }
   </style>
 </head>
@@ -1961,21 +1967,26 @@
     const RENDER_BACKEND_URL = 'https://happy-birthday-v82a.onrender.com';
     const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : RENDER_BACKEND_URL;
 
-    function apiFetch(url, options = {}) {
-      options.credentials = 'include';
-      const token = localStorage.getItem('auth_token');
-      if (token) {
-        options.headers = options.headers || {};
-        if (options.headers instanceof Headers) {
-          options.headers.append('Authorization', 'Bearer ' + token);
-          options.headers.append('X-Auth-Token', token);
-        } else {
-          options.headers['Authorization'] = 'Bearer ' + token;
-          options.headers['X-Auth-Token'] = token;
+    // Global Fetch Interceptor for Mobile Auth (Safari/iOS token attachment)
+    (function() {
+      const origFetch = window.fetch;
+      window.fetch = function(url, options = {}) {
+        options = options || {};
+        options.credentials = 'include';
+        const token = localStorage.getItem('auth_token');
+        if (token && typeof url === 'string' && (url.includes('/api/') || url.startsWith('http'))) {
+          options.headers = options.headers || {};
+          if (options.headers instanceof Headers) {
+            if (!options.headers.has('Authorization')) options.headers.append('Authorization', 'Bearer ' + token);
+            if (!options.headers.has('X-Auth-Token')) options.headers.append('X-Auth-Token', token);
+          } else {
+            if (!options.headers['Authorization']) options.headers['Authorization'] = 'Bearer ' + token;
+            if (!options.headers['X-Auth-Token']) options.headers['X-Auth-Token'] = token;
+          }
         }
-      }
-      return fetch(url, options);
-    }
+        return origFetch.call(this, url, options);
+      };
+    })();
     function getImgUrl(url) {
       if (!url) return '';
       if (url.startsWith('/uploads/')) return API + url;
