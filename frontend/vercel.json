@@ -1,12 +1,13 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/u/:path*", "destination": "/celebration.html" },
+    { "source": "/u/(.*)", "destination": "/celebration.html" },
+    { "source": "/u", "destination": "/celebration.html" },
     { "source": "/admin", "destination": "/admin.html" },
     { "source": "/dashboard", "destination": "/admin.html" },
     { "source": "/login", "destination": "/login.html" },
     { "source": "/profile", "destination": "/profile.html" },
-    { "source": "/api/:path*", "destination": "https://happy-birthday-v82a.onrender.com/api/:path*" },
-    { "source": "/uploads/:path*", "destination": "https://happy-birthday-v82a.onrender.com/uploads/:path*" }
+    { "source": "/api/(.*)", "destination": "https://happy-birthday-v82a.onrender.com/api/$1" },
+    { "source": "/uploads/(.*)", "destination": "https://happy-birthday-v82a.onrender.com/uploads/$1" }
   ]
 }
