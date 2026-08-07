@@ -1,8 +1,0 @@
-{
-  "cleanUrls": true,
-  "rewrites": [
-    { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/profile", "destination": "/profile.html" },
-    { "source": "/uploads/:path*", "destination": "https://happy-birthday-v82a.onrender.com/uploads/:path*" }
-  ]
-}

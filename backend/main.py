@@ -1179,12 +1179,25 @@ def serve_owner():
 def catch_all(path):
     if path.startswith("api/") or path.startswith("uploads/"):
         return jsonify({"status": "error", "message": "API endpoint not found"}), 404
-    
+
+    if path in ["admin", "dashboard"]:
+        return send_from_directory(FRONTEND_DIR, "admin.html")
+    if path == "login":
+        return send_from_directory(FRONTEND_DIR, "login.html")
+    if path == "profile":
+        return send_from_directory(FRONTEND_DIR, "profile.html")
+    if path == "owner":
+        return send_from_directory(FRONTEND_DIR, "owner.html")
+
     # Serve static files from frontend/ directory
     file_path = os.path.join(FRONTEND_DIR, path)
     if path and os.path.exists(file_path) and os.path.isfile(file_path):
         return send_from_directory(FRONTEND_DIR, path)
-        
+
+    file_path_html = file_path + ".html"
+    if path and os.path.exists(file_path_html) and os.path.isfile(file_path_html):
+        return send_from_directory(FRONTEND_DIR, path + ".html")
+
     return serve_index_with_og(path)
 
 if __name__ == "__main__":
