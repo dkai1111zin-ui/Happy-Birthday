@@ -484,7 +484,38 @@
 
   <script>
     const RENDER_BACKEND_URL = 'https://happy-birthday-v82a.onrender.com';
-    const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : RENDER_BACKEND_URL;
+    const isLocal = (
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1' ||
+      window.location.hostname === '0.0.0.0' ||
+      window.location.hostname.endsWith('.local') ||
+      /^192\.168\.\d+\.\d+$/.test(window.location.hostname) ||
+      /^10\.\d+\.\d+\.\d+$/.test(window.location.hostname) ||
+      /^172\.(1[6-9]|2[0-9]|3[0-1])\.\d+\.\d+$/.test(window.location.hostname) ||
+      Boolean(window.location.port)
+    );
+    const API = isLocal ? '' : RENDER_BACKEND_URL;
+
+    // Mobile fetch interceptor for token attachment
+    (function() {
+      const origFetch = window.fetch;
+      window.fetch = function(url, options = {}) {
+        options = options || {};
+        options.credentials = 'include';
+        const token = localStorage.getItem('auth_token');
+        if (token && typeof url === 'string' && (url.includes('/api/') || url.startsWith('http'))) {
+          options.headers = options.headers || {};
+          if (options.headers instanceof Headers) {
+            if (!options.headers.has('Authorization')) options.headers.append('Authorization', 'Bearer ' + token);
+            if (!options.headers.has('X-Auth-Token')) options.headers.append('X-Auth-Token', token);
+          } else {
+            if (!options.headers['Authorization']) options.headers['Authorization'] = 'Bearer ' + token;
+            if (!options.headers['X-Auth-Token']) options.headers['X-Auth-Token'] = token;
+          }
+        }
+        return origFetch.call(this, url, options);
+      };
+    })();
 
     // ─── TAB SWITCHING ───
     function switchTab(tab) {

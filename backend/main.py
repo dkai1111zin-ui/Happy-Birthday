@@ -25,11 +25,12 @@ os.makedirs(UPLOADS_DIR, exist_ok=True)
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY", "bday-secret-xk9q-2026-multiuser")
 
-# Enable CORS for localhost, Vercel deployments, and custom FRONTEND_URL
+# Enable CORS for localhost, LAN IPs, Vercel deployments, and custom FRONTEND_URL
 CORS(app, supports_credentials=True, origins=[
     "http://localhost:5000",
     "http://127.0.0.1:5000",
     "http://localhost:3000",
+    re.compile(r"http://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2[0-9]|3[0-1])\.\d+\.\d+)(:\d+)?"),
     re.compile(r"https://.*\.vercel\.app"),
     os.getenv("FRONTEND_URL", "*")
 ])

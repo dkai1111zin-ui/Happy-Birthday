@@ -1965,7 +1965,17 @@
 
   <script>
     const RENDER_BACKEND_URL = 'https://happy-birthday-v82a.onrender.com';
-    const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : RENDER_BACKEND_URL;
+    const isLocal = (
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1' ||
+      window.location.hostname === '0.0.0.0' ||
+      window.location.hostname.endsWith('.local') ||
+      /^192\.168\.\d+\.\d+$/.test(window.location.hostname) ||
+      /^10\.\d+\.\d+\.\d+$/.test(window.location.hostname) ||
+      /^172\.(1[6-9]|2[0-9]|3[0-1])\.\d+\.\d+$/.test(window.location.hostname) ||
+      Boolean(window.location.port)
+    );
+    const API = isLocal ? '' : RENDER_BACKEND_URL;
 
     // Global Fetch Interceptor for Mobile Auth (Safari/iOS token attachment)
     (function() {
