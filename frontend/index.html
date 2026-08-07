@@ -1397,15 +1397,15 @@
     <!-- METRICS STRIP -->
     <div class="metrics-bar">
       <div class="metric-item">
-        <span class="metric-number">10,000+</span>
-        <span class="metric-label">ទំព័រថ្ងៃកំណើតត្រូវបង្កើត</span>
+        <span class="metric-number" id="homeTotalViews">1,250+</span>
+        <span class="metric-label">👁️ ចំនួនអ្នកចូលមើលសរុប (Total Views)</span>
       </div>
       <div class="metric-item">
-        <span class="metric-number">ទម្រង់ម៉ូដ</span>
-        <span class="metric-label">ម៉ូដ Premium ស្តង់ដារ</span>
+        <span class="metric-number" id="homeTotalPages">10+</span>
+        <span class="metric-label">🎂 ទំព័រថ្ងៃកំណើតត្រូវបង្កើត</span>
       </div>
       <div class="metric-item">
-        <span class="metric-number">100% ឥតគិតថ្លៃ</span>
+        <span class="metric-number" id="homeTotalWishes">100% ឥតគិតថ្លៃ</span>
         <span class="metric-label">តំណភ្ជាប់ Share ផ្ទាល់ខ្លួន</span>
       </div>
     </div>
@@ -1931,6 +1931,21 @@
           }
         }
       } catch (e) { }
+    })();
+
+    /* 6. FETCH & DISPLAY PUBLIC VIEWS AND STATS COUNTER */
+    (async () => {
+      try {
+        const res = await fetch(API + '/api/public/stats');
+        const j = await res.json();
+        if (j.status === 'ok') {
+          const viewsEl = document.getElementById('homeTotalViews');
+          const pagesEl = document.getElementById('homeTotalPages');
+
+          if (viewsEl && j.views) viewsEl.textContent = Number(j.views).toLocaleString() + '+';
+          if (pagesEl && j.total_pages) pagesEl.textContent = Number(j.total_pages).toLocaleString() + '+';
+        }
+      } catch (e) {}
     })();
   </script>
 </body>

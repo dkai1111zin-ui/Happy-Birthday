@@ -332,6 +332,41 @@ init_users_db()
 # PUBLIC ROUTES
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+HOME_STATS_FILE = os.path.join(PROJECT_ROOT, "home_stats.json")
+
+def load_home_stats():
+    return load_json(HOME_STATS_FILE, {"views": 1250})
+
+def save_home_stats(data):
+    save_json(HOME_STATS_FILE, data)
+
+@app.route("/api/public/stats")
+def get_public_stats():
+    stats_data = load_home_stats()
+    stats_data["views"] = stats_data.get("views", 1250) + 1
+    save_home_stats(stats_data)
+    
+    users = get_all_users()
+    total_pages = len(users)
+    total_wishes = 0
+    total_user_views = 0
+    
+    for u_val in users.values():
+        total_wishes += len(u_val.get("wishes", []))
+        cfg = u_val.get("config", {})
+        analytics = cfg.get("analytics", {})
+        total_user_views += analytics.get("views", 0)
+
+    total_combined_views = stats_data["views"] + total_user_views
+
+    return jsonify({
+        "status": "ok",
+        "views": total_combined_views,
+        "home_views": stats_data["views"],
+        "total_pages": total_pages,
+        "total_wishes": total_wishes
+    })
+
 @app.route("/")
 def home():
     return send_from_directory(FRONTEND_DIR, "index.html")
