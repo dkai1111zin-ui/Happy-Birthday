@@ -9,7 +9,19 @@ from flask_cors import CORS
 from datetime import datetime
 from functools import wraps
 from werkzeug.utils import secure_filename
-import json, os, uuid, re
+import json, os, uuid, re, sys
+
+# Force UTF-8 output encoding for Windows consoles
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+if hasattr(sys.stderr, "reconfigure"):
+    try:
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
 
 BASE_DIR     = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(BASE_DIR)
