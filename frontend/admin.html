@@ -2087,22 +2087,30 @@
       window.location.href = '/login';
     }
 
-    function getShareUrl() {
-      return window.location.origin + '/u/' + encodeURIComponent(currentUsername);
+    function getShareUrl(slug) {
+      const target = slug || currentActiveSlug || currentUsername || 'candy';
+      return window.location.origin + '/u/' + encodeURIComponent(target);
     }
 
-    function copyMyShareUrl() {
-      const url = getShareUrl();
-      navigator.clipboard.writeText(url).then(() => toast('Share link copied! 🌸', 'ok'));
+    function copyMyShareUrl(slug) {
+      const url = getShareUrl(slug);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => toast('Share link copied! 🌸', 'ok')).catch(() => prompt('Copy your link:', url));
+      } else {
+        prompt('Copy your link:', url);
+      }
     }
 
-    function viewMyPage() {
-      window.open('/u/' + encodeURIComponent(currentUsername), '_blank');
+    function viewMyPage(slug) {
+      const url = getShareUrl(slug);
+      window.open(url, '_blank');
     }
 
     function updateShareUrlDisplay() {
       const el = document.getElementById('myShareUrl');
       if (el) el.textContent = getShareUrl();
+      const qrImg = document.getElementById('adminQrImg');
+      if (qrImg) qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=e8406a&data=' + encodeURIComponent(getShareUrl());
     }
 
     // Check if logged in
@@ -2182,6 +2190,7 @@
         if (j.status === 'ok') {
           allCachedPages = j.pages || [];
           currentActiveSlug = j.active_slug || currentUsername;
+          updateShareUrlDisplay();
           const email = j.email || 'Registered User Account';
 
           const emailEl = document.getElementById('userAccountEmail');
