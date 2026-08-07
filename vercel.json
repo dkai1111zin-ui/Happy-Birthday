@@ -1,15 +1,15 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/frontend/index.html" },
-    { "source": "/home", "destination": "/frontend/index.html" },
-    { "source": "/u/:username", "destination": "/frontend/celebration.html" },
+    { "source": "/u/:path*", "destination": "/frontend/celebration.html" },
     { "source": "/admin", "destination": "/frontend/admin.html" },
     { "source": "/dashboard", "destination": "/frontend/admin.html" },
     { "source": "/login", "destination": "/frontend/login.html" },
     { "source": "/profile", "destination": "/frontend/profile.html" },
     { "source": "/api/:path*", "destination": "https://happy-birthday-v82a.onrender.com/api/:path*" },
     { "source": "/uploads/:path*", "destination": "https://happy-birthday-v82a.onrender.com/uploads/:path*" },
+    { "source": "/", "destination": "/frontend/index.html" },
+    { "source": "/home", "destination": "/frontend/index.html" },
     { "source": "/(.*)", "destination": "/frontend/$1" }
   ]
 }
