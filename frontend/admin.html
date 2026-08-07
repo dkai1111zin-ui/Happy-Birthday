@@ -1529,7 +1529,12 @@
               <input class="form-input" id="cf-name" type="text" placeholder="Birthday Person Name" />
             </div>
             <div class="form-row">
-              <label class="form-label">Birthday Date</label>
+              <label class="form-label">📅 Select Birthday Date & Year (Calendar Picker)</label>
+              <input class="form-input" id="cf-datepicker" type="date" onchange="syncCalendarDateToFields(this.value)" style="border:1.5px solid var(--rose-light);" />
+              <span style="font-size:11px;color:var(--text3);margin-top:4px;">Pick a date from calendar to auto-fill Birthday Date & Birth Year below!</span>
+            </div>
+            <div class="form-row">
+              <label class="form-label">Birthday Date (Day & Month)</label>
               <input class="form-input" id="cf-date" type="text" placeholder="30 April" />
             </div>
             <div class="form-row">
@@ -1786,7 +1791,11 @@
         <input class="form-input" id="newPageName" type="text" placeholder="e.g. John" required />
       </div>
       <div class="form-row">
-        <label class="form-label">Birthday Date</label>
+        <label class="form-label">📅 Select Birthday Date (Calendar Picker)</label>
+        <input class="form-input" id="newPageDatePicker" type="date" onchange="syncCreateModalDate(this.value)" />
+      </div>
+      <div class="form-row">
+        <label class="form-label">Birthday Date (Day & Month)</label>
         <input class="form-input" id="newPageDate" type="text" placeholder="e.g. 15 August" required />
       </div>
       <div class="form-row">
@@ -2669,6 +2678,75 @@
     }
     document.getElementById('editModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeEditModal(); });
 
+    // ─── CALENDAR DATE PICKER SYNC HELPERS ─────────────────────────────────────
+    const MONTH_NAMES_ENG = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const MONTH_NAME_TO_INDEX = {
+      january: 0, jan: 0, មករា: 0,
+      february: 1, feb: 1, កុម្ភៈ: 1,
+      march: 2, mar: 2, មីនា: 2,
+      april: 3, apr: 3, មេសា: 3,
+      may: 4, ឧសភា: 4,
+      june: 5, jun: 5, មិថុនា: 5,
+      july: 6, jul: 6, កក្កដា: 6,
+      august: 7, aug: 7, សីហា: 7,
+      september: 8, sep: 8, sept: 8, កញ្ញា: 8,
+      october: 9, oct: 9, តុលា: 9,
+      november: 10, nov: 10, វិច្ឆិកា: 10,
+      december: 11, dec: 11, ធ្នូ: 11
+    };
+
+    function parseDateToIsoString(dateStr, yearVal) {
+      if (!dateStr) return '';
+      const y = parseInt(yearVal, 10) || new Date().getFullYear();
+      let day = 1;
+      let monthIndex = 3;
+
+      const parts = dateStr.toString().toLowerCase().match(/[\u1780-\u17FF\w]+/g) || [];
+      for (const p of parts) {
+        if (MONTH_NAME_TO_INDEX[p] !== undefined) {
+          monthIndex = MONTH_NAME_TO_INDEX[p];
+        } else if (!isNaN(parseInt(p, 10))) {
+          const num = parseInt(p, 10);
+          if (num >= 1 && num <= 31) day = num;
+        }
+      }
+
+      const mm = String(monthIndex + 1).padStart(2, '0');
+      const dd = String(day).padStart(2, '0');
+      return `${y}-${mm}-${dd}`;
+    }
+
+    function syncCalendarDateToFields(val) {
+      if (!val) return;
+      const parts = val.split('-');
+      if (parts.length === 3) {
+        const y = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10) - 1;
+        const d = parseInt(parts[2], 10);
+        const monthName = MONTH_NAMES_ENG[m] || 'April';
+
+        document.getElementById('cf-date').value = `${d} ${monthName}`;
+        document.getElementById('cf-year').value = y;
+        toast(`📅 Selected date: ${d} ${monthName} ${y}`, 'ok');
+      }
+    }
+
+    function syncCreateModalDate(val) {
+      if (!val) return;
+      const parts = val.split('-');
+      if (parts.length === 3) {
+        const m = parseInt(parts[1], 10) - 1;
+        const d = parseInt(parts[2], 10);
+        const monthName = MONTH_NAMES_ENG[m] || 'August';
+        const input = document.getElementById('newPageDate');
+        if (input) input.value = `${d} ${monthName}`;
+      }
+    }
+
     // ─── CONTENT ─────────────────────────────────────────────────────────────────
     async function loadContent() {
       try {
@@ -2682,6 +2760,8 @@
         document.getElementById('cf-name').value = j.data.name || '';
         document.getElementById('cf-date').value = j.data.date || '';
         document.getElementById('cf-year').value = j.data.year || '';
+        const dp = document.getElementById('cf-datepicker');
+        if (dp) dp.value = parseDateToIsoString(j.data.date || '30 April', j.data.year || 2003);
         document.getElementById('cf-tagline').value = j.data.tagline || '';
         document.getElementById('cf-theme').value = j.data.theme || 'rose';
         const musicEl = document.getElementById('cf-music');
