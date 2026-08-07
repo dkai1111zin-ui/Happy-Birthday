@@ -1397,7 +1397,7 @@
     <!-- METRICS STRIP -->
     <div class="metrics-bar">
       <div class="metric-item">
-        <span class="metric-number" id="homeTotalViews">1,250+</span>
+        <span class="metric-number" id="homeTotalViews">1,293+</span>
         <span class="metric-label">👁️ ចំនួនអ្នកចូលមើលសរុប (Total Views)</span>
       </div>
       <div class="metric-item">
@@ -1933,20 +1933,60 @@
       } catch (e) { }
     })();
 
-    /* 6. FETCH & DISPLAY PUBLIC VIEWS AND STATS COUNTER */
-    (async () => {
+    /* 6. FETCH & DISPLAY PUBLIC VIEWS AND STATS COUNTER (REAL-TIME +1) */
+    let currentViewsCount = 1293;
+
+    function animateCounter(el, start, end, duration = 800) {
+      if (!el || start === end) {
+        if (el) el.textContent = end.toLocaleString() + '+';
+        return;
+      }
+      const range = end - start;
+      let current = start;
+      const step = end > start ? 1 : -1;
+      const stepTime = Math.max(Math.abs(Math.floor(duration / (range || 1))), 30);
+
+      const timer = setInterval(() => {
+        current += step;
+        el.textContent = current.toLocaleString() + '+';
+        if (current === end) {
+          clearInterval(timer);
+        }
+      }, stepTime);
+    }
+
+    async function updateLiveStats(isInitial = false) {
       try {
-        const res = await fetch(API + '/api/public/stats');
+        const url = API + '/api/public/stats' + (isInitial ? '?count=1' : '?count=0');
+        const res = await fetch(url);
         const j = await res.json();
-        if (j.status === 'ok') {
+        if (j.status === 'ok' && j.views) {
           const viewsEl = document.getElementById('homeTotalViews');
           const pagesEl = document.getElementById('homeTotalPages');
 
-          if (viewsEl && j.views) viewsEl.textContent = Number(j.views).toLocaleString() + '+';
-          if (pagesEl && j.total_pages) pagesEl.textContent = Number(j.total_pages).toLocaleString() + '+';
+          if (viewsEl) {
+            const targetViews = Number(j.views);
+            if (currentViewsCount === 1293) {
+              animateCounter(viewsEl, 1293, targetViews);
+              currentViewsCount = targetViews;
+            } else if (targetViews !== currentViewsCount) {
+              animateCounter(viewsEl, currentViewsCount, targetViews);
+              currentViewsCount = targetViews;
+            }
+          }
+
+          if (pagesEl && j.total_pages) {
+            pagesEl.textContent = Number(j.total_pages).toLocaleString() + '+';
+          }
         }
-      } catch (e) {}
-    })();
+      } catch (e) { }
+    }
+
+    // Initial visit (+1)
+    updateLiveStats(true);
+
+    // Real-time live polling every 3 seconds for real-time visitor count update
+    setInterval(() => updateLiveStats(false), 3000);
   </script>
 </body>
 

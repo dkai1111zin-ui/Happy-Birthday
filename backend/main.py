@@ -335,16 +335,44 @@ init_users_db()
 HOME_STATS_FILE = os.path.join(PROJECT_ROOT, "home_stats.json")
 
 def load_home_stats():
-    return load_json(HOME_STATS_FILE, {"views": 1250})
+    return load_json(HOME_STATS_FILE, {"views": 1293})
 
 def save_home_stats(data):
     save_json(HOME_STATS_FILE, data)
 
+def get_global_views_count(increment=True):
+    global mongo_db
+    if mongo_db is not None:
+        try:
+            import pymongo
+            stats_coll = mongo_db["platform_stats"]
+            if increment:
+                doc = stats_coll.find_one_and_update(
+                    {"_id": "global"},
+                    {"$inc": {"views": 1}},
+                    upsert=True,
+                    return_document=pymongo.ReturnDocument.AFTER
+                )
+                return doc.get("views", 1293)
+            else:
+                doc = stats_coll.find_one({"_id": "global"})
+                if not doc:
+                    stats_coll.update_one({"_id": "global"}, {"$set": {"views": 1293}}, upsert=True)
+                    return 1293
+                return doc.get("views", 1293)
+        except Exception as e:
+            print(f"[!] MongoDB Views Error: {e}")
+
+    stats_data = load_home_stats()
+    if increment:
+        stats_data["views"] = stats_data.get("views", 1293) + 1
+        save_home_stats(stats_data)
+    return stats_data.get("views", 1293)
+
 @app.route("/api/public/stats")
 def get_public_stats():
-    stats_data = load_home_stats()
-    stats_data["views"] = stats_data.get("views", 1250) + 1
-    save_home_stats(stats_data)
+    should_inc = request.args.get("count", "1") == "1"
+    views_count = get_global_views_count(increment=should_inc)
     
     users = get_all_users()
     total_pages = len(users)
@@ -357,12 +385,12 @@ def get_public_stats():
         analytics = cfg.get("analytics", {})
         total_user_views += analytics.get("views", 0)
 
-    total_combined_views = stats_data["views"] + total_user_views
+    total_combined_views = views_count + total_user_views
 
     return jsonify({
         "status": "ok",
         "views": total_combined_views,
-        "home_views": stats_data["views"],
+        "home_views": views_count,
         "total_pages": total_pages,
         "total_wishes": total_wishes
     })
