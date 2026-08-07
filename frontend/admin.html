@@ -2082,9 +2082,9 @@
     async function doLogout() {
       try {
         localStorage.removeItem('auth_token');
-        await apiFetch(API + '/api/auth/logout', { method: 'POST' });
+        await fetch(API + '/api/auth/logout', { method: 'POST' });
       } catch (e) { }
-      window.location.href = '/';
+      window.location.href = '/login';
     }
 
     function getShareUrl() {
@@ -2108,19 +2108,25 @@
     // Check if logged in
     (async () => {
       try {
-        const r = await apiFetch(API + '/api/auth/me');
+        const token = localStorage.getItem('auth_token');
+        const headers = token ? { 'Authorization': 'Bearer ' + token, 'X-Auth-Token': token } : {};
+        const r = await fetch(API + '/api/auth/me', { credentials: 'include', headers });
         const j = await r.json();
         if (j.logged_in) {
           currentUsername = j.username || 'candy';
           if (j.username) localStorage.setItem('auth_token', j.username);
           const sub = document.getElementById('ownerWelcomeSub');
           if (sub) sub.textContent = `👑 Logged in as @${currentUsername} · Manage your birthday scrapbook & share link`;
+          document.getElementById('loginScreen').style.display = 'none';
+          document.getElementById('app').classList.add('show');
           initAdmin();
         } else {
-          window.location.href = '/owner';
+          document.getElementById('loginScreen').style.display = 'block';
+          document.getElementById('app').classList.remove('show');
         }
       } catch (e) {
-        window.location.href = '/owner';
+        document.getElementById('loginScreen').style.display = 'block';
+        document.getElementById('app').classList.remove('show');
       }
     })();
 
