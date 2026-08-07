@@ -1397,7 +1397,7 @@
     <!-- METRICS STRIP -->
     <div class="metrics-bar">
       <div class="metric-item">
-        <span class="metric-number" id="homeTotalViews">1,293+</span>
+        <span class="metric-number" id="homeTotalViews">0+</span>
         <span class="metric-label">👁️ ចំនួនអ្នកចូលមើលសរុប (Total Views)</span>
       </div>
       <div class="metric-item">
@@ -1933,8 +1933,8 @@
       } catch (e) { }
     })();
 
-    /* 6. FETCH & DISPLAY PUBLIC VIEWS AND STATS COUNTER (REAL-TIME +1) */
-    let currentViewsCount = 1293;
+    /* 6. FETCH & DISPLAY PUBLIC VIEWS AND STATS COUNTER (REAL-TIME +1 FROM 0) */
+    let currentViewsCount = 0;
 
     function animateCounter(el, start, end, duration = 800) {
       if (!el || start === end) {
@@ -1960,14 +1960,14 @@
         const url = API + '/api/public/stats' + (isInitial ? '?count=1' : '?count=0');
         const res = await fetch(url);
         const j = await res.json();
-        if (j.status === 'ok' && j.views) {
+        if (j.status === 'ok' && j.views !== undefined) {
           const viewsEl = document.getElementById('homeTotalViews');
           const pagesEl = document.getElementById('homeTotalPages');
 
           if (viewsEl) {
             const targetViews = Number(j.views);
-            if (currentViewsCount === 1293) {
-              animateCounter(viewsEl, 1293, targetViews);
+            if (currentViewsCount === 0) {
+              animateCounter(viewsEl, 0, targetViews);
               currentViewsCount = targetViews;
             } else if (targetViews !== currentViewsCount) {
               animateCounter(viewsEl, currentViewsCount, targetViews);

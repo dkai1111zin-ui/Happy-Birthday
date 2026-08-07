@@ -335,7 +335,7 @@ init_users_db()
 HOME_STATS_FILE = os.path.join(PROJECT_ROOT, "home_stats.json")
 
 def load_home_stats():
-    return load_json(HOME_STATS_FILE, {"views": 1293})
+    return load_json(HOME_STATS_FILE, {"views": 0})
 
 def save_home_stats(data):
     save_json(HOME_STATS_FILE, data)
@@ -353,21 +353,21 @@ def get_global_views_count(increment=True):
                     upsert=True,
                     return_document=pymongo.ReturnDocument.AFTER
                 )
-                return doc.get("views", 1293)
+                return doc.get("views", 0)
             else:
                 doc = stats_coll.find_one({"_id": "global"})
                 if not doc:
-                    stats_coll.update_one({"_id": "global"}, {"$set": {"views": 1293}}, upsert=True)
-                    return 1293
-                return doc.get("views", 1293)
+                    stats_coll.update_one({"_id": "global"}, {"$set": {"views": 0}}, upsert=True)
+                    return 0
+                return doc.get("views", 0)
         except Exception as e:
             print(f"[!] MongoDB Views Error: {e}")
 
     stats_data = load_home_stats()
     if increment:
-        stats_data["views"] = stats_data.get("views", 1293) + 1
+        stats_data["views"] = stats_data.get("views", 0) + 1
         save_home_stats(stats_data)
-    return stats_data.get("views", 1293)
+    return stats_data.get("views", 0)
 
 @app.route("/api/public/stats")
 def get_public_stats():
