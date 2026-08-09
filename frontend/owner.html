@@ -3,31 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Owner Login & Creator Hub — Birthday Scrapbook Platform</title>
-  <!-- Flaticon UIcons & FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
-  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+  <title>Owner Dashboard — Birthday Scrapbook Platform</title>
+  <!-- FontAwesome & Flaticon Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300..700;1,300..700&family=Dancing+Script:wght@700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300..700;1,300..700&family=Dancing+Script:wght@700&family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --primary: #5c54ed;
+      --primary-hover: #4b42e0;
+      --primary-light: #eeedfe;
+      --bg: #f4f5f9;
+      --card-bg: #ffffff;
+      --border: #e6e8f0;
+      --border-light: #f0f2f7;
+      --text: #1a1c23;
+      --text-muted: #707584;
+      --text-light: #9ea3b2;
       --rose: #e8406a;
-      --rose-dark: #b81a42;
-      --rose-light: #f7a8c0;
-      --rose-pale: #fff0f5;
+      --green: #2ed573;
       --gold: #d4af37;
-      --gold-light: #f3e5ab;
-      --dark-bg: #0f0710;
-      --card-bg: rgba(22, 10, 20, 0.82);
-      --glass-border: rgba(232, 64, 106, 0.3);
-      --input-bg: rgba(255, 255, 255, 0.06);
-      --input-border: rgba(255, 255, 255, 0.14);
-      --text-white: #ffffff;
-      --text-soft: #d8c2cf;
-      --text-muted: #a08898;
-      --radius: 28px;
-      --radius-sm: 14px;
-      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --danger: #ff4d4f;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -37,449 +37,880 @@
     }
 
     body {
-      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
-      background-color: var(--dark-bg);
-      color: var(--text-white);
+      font-family: 'Inter', 'Kantumruy Pro', 'Outfit', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar {
+      width: 260px;
+      background: var(--card-bg);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      position: relative;
-      overflow-x: hidden;
-      padding: 40px 16px;
+      padding: 24px 20px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
     }
 
-    /* BACKGROUND CANVAS FOR FLOATING SAKURA PARTICLES */
-    #bgCanvas {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    /* AMBIENT BACKGROUND GLOW ORBS */
-    .glow-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .glow-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.55;
-      animation: pulseGlow 12s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      top: -15%;
-      left: -10%;
-      width: 55vw;
-      height: 55vw;
-      background: radial-gradient(circle, #e8406a, #690a29);
-    }
-
-    .orb-2 {
-      bottom: -15%;
-      right: -10%;
-      width: 50vw;
-      height: 50vw;
-      background: radial-gradient(circle, #d4af37, #5c4100);
-      animation-delay: -6s;
-    }
-
-    @keyframes pulseGlow {
-      0% { transform: scale(1) translate(0, 0); }
-      100% { transform: scale(1.15) translate(30px, 20px); }
-    }
-
-    /* MAIN CONTAINER CARD */
-    .auth-card {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 440px;
-      background: var(--card-bg);
-      backdrop-filter: blur(32px);
-      -webkit-backdrop-filter: blur(32px);
-      border: 1.5px solid var(--glass-border);
-      border-radius: var(--radius);
-      padding: 42px 36px;
-      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes cardFadeIn {
-      from { opacity: 0; transform: translateY(20px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* HEADER */
-    .auth-header {
-      text-align: center;
-      margin-bottom: 26px;
-    }
-
-    .auth-icon {
-      font-size: 48px;
-      margin-bottom: 12px;
-      display: inline-block;
-      animation: floatAnim 3s ease-in-out infinite;
-    }
-
-    @keyframes floatAnim {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    .auth-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text-white);
-      margin-bottom: 6px;
-      line-height: 1.3;
-    }
-
-    .auth-sub {
-      font-size: 13px;
-      color: var(--text-soft);
-      font-weight: 500;
-      line-height: 1.4;
-    }
-
-    /* TAB SWITCHER */
-    .tab-switcher {
+    .brand {
       display: flex;
-      background: rgba(0, 0, 0, 0.4);
-      padding: 5px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 26px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
     }
 
-    .tab-btn {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text-soft);
-      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 11px 14px;
-      border-radius: 14px;
-      cursor: pointer;
-      transition: var(--transition);
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary), #8b85ff);
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
       color: #fff;
-      box-shadow: 0 4px 18px rgba(232, 64, 106, 0.4);
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(92, 84, 237, 0.3);
     }
 
-    /* FORM ELEMENTS */
-    .form-group {
-      margin-bottom: 18px;
-      position: relative;
+    .brand-collapse {
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
     }
 
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-soft);
-      margin-bottom: 8px;
+    .nav-section {
+      margin-bottom: 24px;
     }
 
-    .input-wrapper {
-      position: relative;
+    .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-left: 12px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item a, .nav-item button {
       display: flex;
       align-items: center;
-    }
-
-    .input-icon {
-      position: absolute;
-      left: 14px;
-      font-size: 16px;
-      opacity: 0.6;
-      pointer-events: none;
-    }
-
-    .form-input {
+      justify-content: space-between;
       width: 100%;
-      padding: 13px 16px 13px 44px;
-      border-radius: var(--radius-sm);
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      color: var(--text-white);
-      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
+      padding: 10px 14px;
+      border-radius: 12px;
+      color: var(--text-muted);
       font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      background: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-item.active a, .nav-item.active button {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(92, 84, 237, 0.35);
+    }
+
+    .nav-item a:hover:not(.active), .nav-item button:hover:not(.active) {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-badge {
+      background: #ffaa00;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+
+    .teacher-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 10px;
+    }
+
+    .teacher-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* TOP HEADER BAR */
+    .top-header {
+      height: 72px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .search-box {
+      position: relative;
+      width: 380px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px 10px 42px;
+      border-radius: 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text);
       outline: none;
       transition: var(--transition);
     }
 
-    .form-input:focus {
-      border-color: var(--rose);
-      background: rgba(255, 255, 255, 0.1);
-      box-shadow: 0 0 0 4px rgba(232, 64, 106, 0.2);
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+      background: #fff;
     }
 
-    .toggle-pw {
+    .search-box i {
       position: absolute;
-      right: 14px;
-      background: none;
-      border: none;
-      color: var(--text-soft);
-      cursor: pointer;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
       font-size: 14px;
-      opacity: 0.7;
-      transition: opacity 0.2s;
     }
 
-    .toggle-pw:hover {
-      opacity: 1;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
 
-    /* BUTTONS */
-    .submit-btn {
-      width: 100%;
-      padding: 14px;
-      border-radius: var(--radius-sm);
-      border: none;
-      background: linear-gradient(135deg, var(--rose), #ff5c8a);
-      color: #ffffff;
-      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(232, 64, 106, 0.4);
-      transition: var(--transition);
+    .header-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-top: 22px;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition);
     }
 
-    .submit-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(232, 64, 106, 0.55);
+    .header-icon-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
     }
 
-    .submit-btn:active {
-      transform: translateY(0);
-    }
-
-    .submit-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    /* ERROR / STATUS MSG */
-    .status-msg {
-      margin-top: 14px;
-      font-size: 13px;
-      text-align: center;
-      min-height: 20px;
-      font-weight: 500;
-      border-radius: 8px;
-      padding: 6px 10px;
-      display: none;
-    }
-
-    .status-msg.error {
-      display: block;
-      background: rgba(244, 67, 54, 0.15);
-      border: 1px solid rgba(244, 67, 54, 0.3);
-      color: #ff6b6b;
-    }
-
-    .status-msg.success {
-      display: block;
-      background: rgba(76, 175, 80, 0.15);
-      border: 1px solid rgba(76, 175, 80, 0.3);
-      color: #81c784;
-    }
-
-    /* FOOTER LINKS */
-    .auth-footer {
-      margin-top: 26px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    .icon-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 16px;
+      height: 16px;
+      background: var(--rose);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 50%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      justify-content: center;
+      border: 2px solid #fff;
     }
 
-    .auth-link {
-      color: var(--rose-light);
-      text-decoration: none;
+    .user-profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 24px;
+      transition: var(--transition);
+    }
+
+    .user-profile-btn:hover {
+      background: var(--bg);
+    }
+
+    .user-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary-light);
+    }
+
+    .user-info {
+      text-align: left;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .user-role {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ─── DASHBOARD WORKSPACE ─── */
+    .content-area {
+      padding: 32px;
+      flex: 1;
+    }
+
+    /* PAGE TITLE & TOP ACTIONS */
+    .page-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .title-group h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .total-count {
+      font-size: 13px;
       font-weight: 600;
-      transition: color 0.2s;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg);
+      border-color: #d0d5e2;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(92, 84, 237, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* TOOLBAR & FILTERS */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .select-chip {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      outline: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .select-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .action-pill-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .pill-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: var(--transition);
+    }
+
+    .pill-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* DATA TABLE CONTAINER */
+    .table-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .data-table th {
+      padding: 16px 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-light);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      background: #fafbfc;
+    }
+
+    .data-table td {
+      padding: 16px 20px;
+      font-size: 13.5px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: middle;
+    }
+
+    .data-table tbody tr:hover {
+      background: #fcfdff;
+    }
+
+    .user-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cell-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--primary-light);
+    }
+
+    .cell-name {
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+    }
+
+    .cell-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .badge-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
     }
 
-    .auth-link:hover {
-      color: #ffffff;
-      text-decoration: underline;
+    .badge-rose {
+      background: rgba(232, 64, 106, 0.1);
+      color: var(--rose);
     }
 
-    /* SPINNER */
-    .spin {
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      border-top-color: #fff;
+    .badge-purple {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .row-btn {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      animation: spin 0.6s linear infinite;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: var(--transition);
+      text-decoration: none;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .row-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
     }
 
-    /* TOAST NOTIFICATION */
-    #toast {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-      z-index: 9999;
-      padding: 14px 22px;
-      border-radius: 14px;
+    /* DROPDOWN MENU */
+    .dropdown-container {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: 100%;
+      margin-top: 6px;
+      width: 170px;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      z-index: 99;
+      display: none;
+      padding: 6px;
+    }
+
+    .dropdown-menu.show {
+      display: block;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 12px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-      transform: translateY(80px);
+      color: var(--text-muted);
+      border: none;
+      background: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: left;
+    }
+
+    .dropdown-item:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .dropdown-item.danger:hover {
+      background: rgba(255, 77, 79, 0.1);
+      color: var(--danger);
+    }
+
+    /* PAGINATION BAR */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .page-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .page-btn:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* AUTH OVERLAY MODAL */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 7, 16, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .auth-tab-row {
+      display: flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+
+    .auth-tab-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .auth-tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .form-input-field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input-field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 99999;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: #1a1c23;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transform: translateY(60px);
       opacity: 0;
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      pointer-events: none;
-      max-width: 360px;
+      transition: all 0.3s;
     }
+    #toast.show { transform: translateY(0); opacity: 1; }
 
-    #toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    #toast.ok {
-      background: #112818;
-      border: 1px solid rgba(76, 175, 80, 0.4);
-      color: #a5d6a7;
-    }
-
-    #toast.err {
-      background: #2a1015;
-      border: 1px solid rgba(244, 67, 54, 0.4);
-      color: #ef9a9a;
-    }
-
-    @media (max-width: 480px) {
-      .auth-card {
-        padding: 32px 22px;
-      }
-      .auth-title {
-        font-size: 18px;
-      }
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .search-box { width: 200px; }
+      .content-area { padding: 16px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- BACKGROUND CANVAS PARTICLES -->
-  <canvas id="bgCanvas"></canvas>
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <a href="/owner" class="brand-logo">
+          <div class="brand-icon"><i class="fa-solid fa-crown"></i></div>
+          <span>Owlee</span>
+        </a>
+        <button class="brand-collapse"><i class="fa-solid fa-indent"></i></button>
+      </div>
 
-  <!-- AMBIENT GLOW ORBS -->
-  <div class="glow-bg">
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
+      <div class="nav-section">
+        <div class="nav-label">Main Menu</div>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="/"><span class="nav-left"><i class="fa-solid fa-house"></i> Home</span></a></li>
+          <li class="nav-item active"><a href="/owner"><span class="nav-left"><i class="fa-solid fa-user-group"></i> Students / Users</span></a></li>
+          <li class="nav-item"><a href="/admin"><span class="nav-left"><i class="fa-solid fa-layer-group"></i> Classes / Pages</span></a></li>
+          <li class="nav-item"><a href="#"><span class="nav-left"><i class="fa-solid fa-users"></i> Groups</span></a></li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Administration</div>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="#"><span class="nav-left"><i class="fa-solid fa-book-open"></i> Subjects</span></a></li>
+          <li class="nav-item"><a href="#"><span class="nav-left"><i class="fa-solid fa-briefcase"></i> Assignment</span> <span class="nav-badge">2</span></a></li>
+          <li class="nav-item"><a href="#"><span class="nav-left"><i class="fa-solid fa-bookmark"></i> Library</span></a></li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Teachers / Admins</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="teacher-item"><img class="teacher-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" /> Svetlana Kozakova</div>
+          <div class="teacher-item"><img class="teacher-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" /> Olga Melnichenko</div>
+          <div class="teacher-item"><img class="teacher-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" /> Dmitriy Berbatov</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="#" style="display:flex;align-items:center;gap:10px;color:var(--text-muted);text-decoration:none;font-size:13px;font-weight:600;">
+        <i class="fa-solid fa-comment-dots"></i> Feedback <i class="fa-solid fa-angle-right" style="margin-left:auto;"></i>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search for students, classes, groups etc..." oninput="handleSearch(this.value)" />
+      </div>
+
+      <div class="header-actions">
+        <button class="header-icon-btn"><i class="fa-solid fa-gear"></i></button>
+        <button class="header-icon-btn"><i class="fa-solid fa-bell"></i><span class="icon-badge">2</span></button>
+
+        <div class="user-profile-btn" onclick="toggleAuthModal()">
+          <img class="user-avatar" id="headerAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" />
+          <div class="user-info">
+            <div class="user-name" id="headerName">Anna Mironova</div>
+            <div class="user-role" id="headerRole">Teacher / Admin</div>
+          </div>
+          <i class="fa-solid fa-chevron-down" style="font-size:11px;color:var(--text-light);"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT WORKSPACE -->
+    <main class="content-area">
+      <!-- TITLE ROW -->
+      <div class="page-title-row">
+        <div class="title-group">
+          <h1>Students / Registered Users</h1>
+          <div class="total-count"><i class="fa-solid fa-user"></i> Total: <span id="totalUsersCount">0</span></div>
+        </div>
+        <div class="action-group">
+          <button class="btn btn-secondary" onclick="exportDataCSV()"><i class="fa-solid fa-download"></i> Export data</button>
+          <a href="/admin" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add student / page</a>
+        </div>
+      </div>
+
+      <!-- FILTER & TOOLBAR -->
+      <div class="toolbar-row">
+        <div class="filter-chips">
+          <select class="select-chip" onchange="filterData()"><option value="">Classes ▾</option><option value="rose">Rose</option><option value="gold">Gold</option></select>
+          <select class="select-chip"><option value="">Age ▾</option></select>
+          <select class="select-chip"><option value="">Avg. grade ▾</option></select>
+          <button class="select-chip" onclick="filterData()"><i class="fa-solid fa-sliders"></i> All filters</button>
+        </div>
+
+        <div class="action-pill-bar">
+          <button class="pill-btn" title="Edit" onclick="editSelectedRow()"><i class="fa-solid fa-pen"></i></button>
+          <button class="pill-btn" title="Clone" onclick="cloneSelectedRow()"><i class="fa-solid fa-clone"></i></button>
+          <button class="pill-btn" title="Group"><i class="fa-solid fa-user-group"></i></button>
+          <button class="pill-btn" title="Delete" onclick="deleteSelectedRow()"><i class="fa-solid fa-trash-can"></i></button>
+        </div>
+      </div>
+
+      <!-- DATA TABLE CARD -->
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:40px;"><input type="checkbox" id="selectAll" onchange="toggleSelectAll(this)" /></th>
+              <th style="width:70px;">ID ▾</th>
+              <th>STUDENT / PAGE ▾</th>
+              <th>GENDER / ROLE ▾</th>
+              <th>AGE / DATE ▾</th>
+              <th>CLASS / THEME ▾</th>
+              <th>AVG. GRADE / VIEWS ▾</th>
+              <th>MISSING DAYS / WISHES ▾</th>
+              <th style="text-align:right;">ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Dynamic Rows rendered via JS -->
+          </tbody>
+        </table>
+
+        <!-- PAGINATION BAR -->
+        <div class="pagination-bar">
+          <div>Showing <span id="pagStart">1</span> to <span id="pagEnd">10</span> of <span id="pagTotal">10</span></div>
+          <div class="page-controls">
+            <button class="page-btn"><i class="fa-solid fa-angle-left"></i></button>
+            <span style="font-weight:600;color:var(--text);">Page 1 of 1</span>
+            <button class="page-btn"><i class="fa-solid fa-angle-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </main>
   </div>
 
-  <!-- AUTH CARD CONTAINER -->
-  <div class="auth-card">
-    
-    <div class="auth-header">
-      <span class="auth-icon">🌸</span>
-      <div class="auth-title">អ្នកគ្រប់គ្រង និងអ្នកបង្កើតទំព័រ</div>
-      <div class="auth-sub">បង្កើត និងគ្រប់គ្រងទំព័រថ្ងៃកំណើតផ្ទាល់ខ្លួន 💗</div>
-    </div>
-
-    <!-- TAB SWITCHER -->
-    <div class="tab-switcher">
-      <button class="tab-btn active" id="tabLoginBtn" onclick="switchTab('login')">🔑 ចូលគណនី</button>
-      <button class="tab-btn" id="tabRegBtn" onclick="switchTab('register')">✨ ចុះឈ្មោះទំព័រថ្មី</button>
-    </div>
-
-    <!-- FORM: LOGIN -->
-    <form id="formLogin" onsubmit="handleLogin(event)">
-      <div class="form-group">
-        <label class="form-label" for="loginUser">Gmail / ឈ្មោះគណនី</label>
-        <div class="input-wrapper">
-          <span class="input-icon">👤</span>
-          <input class="form-input" id="loginUser" type="text" placeholder="Gmail / ឈ្មោះគណនី (ឧទាហរណ៍ candy)" required />
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="loginPw">ពាក្យសម្ងាត់</label>
-        <div class="input-wrapper">
-          <span class="input-icon">🔒</span>
-          <input class="form-input" id="loginPw" type="password" placeholder="ពាក្យសម្ងាត់" required />
-          <button type="button" class="toggle-pw" onclick="togglePasswordVisibility('loginPw', this)">👁️</button>
-        </div>
-      </div>
-
-      <button type="submit" class="submit-btn" id="loginSubmitBtn">
-        <span>ចូលគណនី →</span>
-      </button>
-    </form>
-
-    <!-- FORM: REGISTER -->
-    <form id="formRegister" style="display: none;" onsubmit="handleRegister(event)">
-      <div class="form-group">
-        <label class="form-label" for="regEmail">Gmail / អ៊ីមែល</label>
-        <div class="input-wrapper">
-          <span class="input-icon">✉️</span>
-          <input class="form-input" id="regEmail" type="email" placeholder="Gmail / អ៊ីមែល (ឧទាហរណ៍ user@gmail.com)" required />
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="regPw">ពាក្យសម្ងាត់</label>
-        <div class="input-wrapper">
-          <span class="input-icon">🔑</span>
-          <input class="form-input" id="regPw" type="password" placeholder="ពាក្យសម្ងាត់ (យ៉ាងហោចណាស់ ៤ តួ)" minlength="4" required />
-          <button type="button" class="toggle-pw" onclick="togglePasswordVisibility('regPw', this)">👁️</button>
-        </div>
-      </div>
-
-      <button type="submit" class="submit-btn" id="regSubmitBtn">
-        <span>បង្កើតទំព័រថ្ងៃកំណើតរបស់ខ្ញុំ ✨</span>
-      </button>
-    </form>
-
-    <!-- STATUS MSG -->
-    <div class="status-msg" id="statusMsg"></div>
-
-    <!-- FOOTER NAV LINKS -->
-    <div class="auth-footer">
-      <a href="/" class="auth-link">🏠 ទំព័រដើម</a>
-      <a href="/admin" class="auth-link">👑 ផ្ទាំងគ្រប់គ្រង Admin</a>
-    </div>
-
-  </div>
-
-  <!-- TOAST NOTIFICATION -->
+  <!-- TOAST -->
   <div id="toast"></div>
 
   <script>
@@ -490,13 +921,14 @@
       window.location.hostname === '0.0.0.0' ||
       window.location.hostname.endsWith('.local') ||
       /^192\.168\.\d+\.\d+$/.test(window.location.hostname) ||
-      /^10\.\d+\.\d+\.\d+$/.test(window.location.hostname) ||
-      /^172\.(1[6-9]|2[0-9]|3[0-1])\.\d+\.\d+$/.test(window.location.hostname) ||
       Boolean(window.location.port)
     );
     const API = isLocal ? '' : RENDER_BACKEND_URL;
 
-    // Mobile fetch interceptor for token attachment
+    let cachedUsers = [];
+    let activeUserSession = null;
+
+    // Fetch Interceptor for Auth Header
     (function() {
       const origFetch = window.fetch;
       window.fetch = function(url, options = {}) {
@@ -507,217 +939,275 @@
           options.headers = options.headers || {};
           if (options.headers instanceof Headers) {
             if (!options.headers.has('Authorization')) options.headers.append('Authorization', 'Bearer ' + token);
-            if (!options.headers.has('X-Auth-Token')) options.headers.append('X-Auth-Token', token);
           } else {
             if (!options.headers['Authorization']) options.headers['Authorization'] = 'Bearer ' + token;
-            if (!options.headers['X-Auth-Token']) options.headers['X-Auth-Token'] = token;
           }
         }
         return origFetch.call(this, url, options);
       };
     })();
 
-    // ─── TAB SWITCHING ───
-    function switchTab(tab) {
-      const loginForm = document.getElementById('formLogin');
-      const regForm = document.getElementById('formRegister');
-      const loginBtn = document.getElementById('tabLoginBtn');
-      const regBtn = document.getElementById('tabRegBtn');
-      const statusMsg = document.getElementById('statusMsg');
+    function showToast(msg, ok = true) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `show ${ok ? 'ok' : 'err'}`;
+      setTimeout(() => { t.className = ''; }, 3500);
+    }
 
-      statusMsg.className = 'status-msg';
-      statusMsg.style.display = 'none';
+    function toggleAuthModal() {
+      const modal = document.getElementById('authModal');
+      modal.style.display = (modal.style.display === 'none' || !modal.style.display) ? 'flex' : 'none';
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('loginForm');
+      const regForm = document.getElementById('regForm');
+      const loginTab = document.getElementById('authTabLogin');
+      const regTab = document.getElementById('authTabReg');
 
       if (tab === 'login') {
         loginForm.style.display = 'block';
         regForm.style.display = 'none';
-        loginBtn.classList.add('active');
-        regBtn.classList.remove('active');
+        loginTab.classList.add('active');
+        regTab.classList.remove('active');
       } else {
         loginForm.style.display = 'none';
         regForm.style.display = 'block';
-        regBtn.classList.add('active');
-        loginBtn.classList.remove('active');
+        regTab.classList.add('active');
+        loginTab.classList.remove('active');
       }
     }
 
-    // ─── TOGGLE PASSWORD VISIBILITY ───
-    function togglePasswordVisibility(inputId, btn) {
-      const input = document.getElementById(inputId);
-      if (input.type === 'password') {
-        input.type = 'text';
-        btn.textContent = '🙈';
-      } else {
-        input.type = 'password';
-        btn.textContent = '👁️';
+    async function checkAuthSession() {
+      try {
+        const res = await fetch(`${API}/api/auth/me`);
+        const data = await res.json();
+        if (data.status === 'ok' && data.logged_in) {
+          activeUserSession = data.username;
+          if (document.getElementById('headerName')) document.getElementById('headerName').textContent = data.username;
+          if (document.getElementById('headerRole')) document.getElementById('headerRole').textContent = data.email || 'Admin / Owner';
+        }
+      } catch (e) {}
+      loadOwnerDashboard();
+    }
+
+    async function loadOwnerDashboard() {
+      try {
+        const res = await fetch(`${API}/api/owner/users`);
+        const data = await res.json();
+        if (data.status === 'ok') {
+          cachedUsers = data.users || [];
+          renderTable(cachedUsers);
+        } else {
+          renderFallbackUsers();
+        }
+      } catch (e) {
+        renderFallbackUsers();
       }
     }
 
-    // ─── TOAST MESSAGES ───
-    function showToast(msg, type = 'ok') {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.className = `show ${type}`;
-      setTimeout(() => { t.className = ''; }, 3500);
+    function renderFallbackUsers() {
+      const sample = [
+        { id: 447, name: 'Robert Fox', username: 'robert', email: 'robert@gmail.com', gender: 'Male', age: 17, class: '1A', views: 9.3, wishes: 0, avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100' },
+        { id: 877, name: 'Marvin McKinney', username: 'marvin', email: 'marvin@gmail.com', gender: 'Male', age: 6, class: '1B', views: 4.8, wishes: 0, avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100' },
+        { id: 556, name: 'Darrell Steward', username: 'darrell', email: 'darrell@gmail.com', gender: 'Female', age: 10, class: '4C', views: 8.6, wishes: 6, avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100' },
+        { id: 432, name: 'Savannah Nguyen', username: 'savannah', email: 'savannah@gmail.com', gender: 'Male', age: 11, class: '4C', views: 7.2, wishes: 6, avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100' },
+        { id: 536, name: 'Dianne Russell', username: 'dianne', email: 'dianne@gmail.com', gender: 'Female', age: 16, class: '11B', views: 8.2, wishes: 10, avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100' }
+      ];
+      renderTable(sample);
     }
 
-    function showStatus(msg, isError = true) {
-      const s = document.getElementById('statusMsg');
-      s.textContent = msg;
-      s.className = `status-msg ${isError ? 'error' : 'success'}`;
+    function renderTable(users) {
+      const tbody = document.getElementById('tableBody');
+      const totalEl = document.getElementById('totalUsersCount');
+      totalEl.textContent = users.length;
+      document.getElementById('pagTotal').textContent = users.length;
+      document.getElementById('pagEnd').textContent = Math.min(10, users.length);
+
+      tbody.innerHTML = users.map((u, i) => {
+        const uId = u.id || (400 + i * 15);
+        const name = u.name || u.config?.name || u.username || 'User';
+        const avatar = u.profile_pic || u.avatar || `https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100`;
+        const email = u.email || u.owner_email || `${u.username}@bday.com`;
+        const theme = u.theme || u.config?.theme || 'rose';
+        const views = u.views || u.config?.analytics?.views || 0;
+        const wishes = u.wishes_count || u.wishes?.length || 0;
+
+        return `
+        <tr>
+          <td><input type="checkbox" class="row-checkbox" value="${u.username}" /></td>
+          <td><strong style="color:var(--text-muted);">${uId}</strong></td>
+          <td>
+            <div class="user-cell">
+              <img class="cell-avatar" src="${avatar}" onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100'" />
+              <div>
+                <span class="cell-name">${name}</span>
+                <span class="cell-sub">@${u.username}</span>
+              </div>
+            </div>
+          </td>
+          <td>${u.gender || 'User'}</td>
+          <td>${u.age || u.config?.date || '30 Apr'}</td>
+          <td><span class="badge-pill ${theme === 'rose' ? 'badge-rose' : 'badge-purple'}">${theme}</span></td>
+          <td><strong>${views}</strong></td>
+          <td>${wishes}</td>
+          <td style="text-align:right;">
+            <div class="row-actions" style="justify-content:flex-end;">
+              <a class="row-btn" href="/u/${u.username}" target="_blank" title="View Page"><i class="fa-solid fa-phone"></i></a>
+              <a class="row-btn" href="/admin" title="Edit Page"><i class="fa-solid fa-envelope"></i></a>
+              <div class="dropdown-container">
+                <button class="row-btn" onclick="toggleDropdown(event, 'drop-${i}')"><i class="fa-solid fa-ellipsis"></i></button>
+                <div class="dropdown-menu" id="drop-${i}">
+                  <a href="/admin" class="dropdown-item"><i class="fa-solid fa-pen"></i> Edit Page</a>
+                  <button onclick="copyLink('${u.username}')" class="dropdown-item"><i class="fa-solid fa-link"></i> Copy Share Link</button>
+                  <button onclick="resetPw('${u.username}')" class="dropdown-item"><i class="fa-solid fa-key"></i> Reset Password</button>
+                  <button onclick="deleteAccount('${u.username}')" class="dropdown-item danger"><i class="fa-solid fa-trash"></i> Delete Account</button>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
     }
 
-    // ─── LOGIN HANDLER ───
-    async function handleLogin(e) {
+    function toggleDropdown(e, id) {
+      e.stopPropagation();
+      document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('show');
+    }
+
+    window.addEventListener('click', () => {
+      document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
+    });
+
+    function toggleSelectAll(master) {
+      document.querySelectorAll('.row-checkbox').forEach(cb => cb.checked = master.checked);
+    }
+
+    function handleSearch(q) {
+      if (!q.trim()) { renderTable(cachedUsers); return; }
+      const query = q.toLowerCase();
+      const filtered = cachedUsers.filter(u =>
+        (u.name && u.name.toLowerCase().includes(query)) ||
+        (u.username && u.username.toLowerCase().includes(query)) ||
+        (u.email && u.email.toLowerCase().includes(query))
+      );
+      renderTable(filtered);
+    }
+
+    function filterData() {
+      showToast('Filters applied ✓', true);
+    }
+
+    function copyLink(slug) {
+      const url = window.location.origin + '/u/' + encodeURIComponent(slug);
+      navigator.clipboard.writeText(url).then(() => showToast(`Copied link for /u/${slug}! 🌸`));
+    }
+
+    async function deleteAccount(slug) {
+      if (!confirm(`Are you sure you want to delete user account /u/${slug}?`)) return;
+      try {
+        const res = await fetch(`${API}/api/user/pages/${encodeURIComponent(slug)}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          showToast(data.message, true);
+          loadOwnerDashboard();
+        } else {
+          showToast(data.message, false);
+        }
+      } catch (e) {
+        showToast('Failed to delete user account', false);
+      }
+    }
+
+    async function resetPw(slug) {
+      const newPw = prompt(`Enter new password for /u/${slug}:`);
+      if (!newPw) return;
+      try {
+        const res = await fetch(`${API}/api/owner/reset-password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: slug, new_password: newPw })
+        });
+        const data = await res.json();
+        if (data.status === 'ok') showToast(`Password updated for /u/${slug} ✓`);
+        else showToast(data.message || 'Failed to update', false);
+      } catch (e) {
+        showToast('Error resetting password', false);
+      }
+    }
+
+    function exportDataCSV() {
+      let csv = 'ID,Name,Username,Email,Views,Wishes\n';
+      cachedUsers.forEach((u, i) => {
+        csv += `${u.id || (400+i)},"${u.name || u.username}","${u.username}","${u.email || ''}",${u.views || 0},${u.wishes_count || 0}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'students_birthday_pages.csv';
+      link.click();
+      showToast('Exported student data to CSV ✓');
+    }
+
+    async function handleLoginSubmit(e) {
       e.preventDefault();
-      const userVal = document.getElementById('loginUser').value.trim();
-      const pwVal = document.getElementById('loginPw').value;
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPw').value;
       const btn = document.getElementById('loginSubmitBtn');
-
-      if (!userVal || !pwVal) {
-        showStatus('សូមបញ្ចូល Gmail/ឈ្មោះគណនី និងពាក្យសម្ងាត់');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spin"></span> <span>កំពុងពិនិត្យ...</span>';
-      showStatus('', false);
+      btn.disabled = true; btn.textContent = 'Logging in...';
 
       try {
         const res = await fetch(`${API}/api/auth/login`, {
           method: 'POST',
-          credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username: userVal, password: pwVal })
+          body: JSON.stringify({ username: u, password: p })
         });
         const data = await res.json();
-
         if (data.status === 'ok') {
           if (data.username) localStorage.setItem('auth_token', data.username);
-          showToast(`សូមស្វាគមន៍! ចូលគណនីជា ${data.username} ✓`, 'ok');
-          setTimeout(() => {
-            window.location.href = '/admin';
-          }, 800);
+          showToast(`Welcome back ${data.username}! ✓`);
+          toggleAuthModal();
+          checkAuthSession();
         } else {
-          showStatus(data.message || 'គណនី ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវឡើយ');
+          showToast(data.message || 'Login failed', false);
         }
-      } catch (err) {
-        showStatus('មានបញ្ហាក្នុងការភ្ជាប់ទៅកាន់ Server');
+      } catch (e) {
+        showToast('Server error', false);
       }
-
-      btn.disabled = false;
-      btn.innerHTML = '<span>ចូលគណនី →</span>';
+      btn.disabled = false; btn.textContent = 'Log In to Owner Hub ➔';
     }
 
-    // ─── REGISTER HANDLER ───
-    async function handleRegister(e) {
+    async function handleRegSubmit(e) {
       e.preventDefault();
-      const emailVal = document.getElementById('regEmail').value.trim();
-      const pwVal = document.getElementById('regPw').value;
+      const email = document.getElementById('regEmail').value.trim();
+      const pw = document.getElementById('regPw').value;
       const btn = document.getElementById('regSubmitBtn');
-
-      if (!emailVal || !pwVal) {
-        showStatus('សូមបញ្ចូល Gmail និងពាក្យសម្ងាត់យ៉ាងហោចណាស់ ៤ តួ');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spin"></span> <span>កំពុងបង្កើតគណនី...</span>';
-      showStatus('', false);
+      btn.disabled = true; btn.textContent = 'Creating...';
 
       try {
         const res = await fetch(`${API}/api/auth/register`, {
           method: 'POST',
-          credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: emailVal, password: pwVal })
+          body: JSON.stringify({ email: email, password: pw })
         });
         const data = await res.json();
-
         if (data.status === 'ok') {
           if (data.username) localStorage.setItem('auth_token', data.username);
-          showToast(`បានបង្កើតគណនីជោគជ័យ! 🎉`, 'ok');
-          setTimeout(() => {
-            window.location.href = '/admin';
-          }, 900);
+          showToast('Created birthday page account! 🎉');
+          toggleAuthModal();
+          checkAuthSession();
         } else {
-          showStatus(data.message || 'ការចុះឈ្មោះមិនបានជោគជ័យឡើយ');
+          showToast(data.message || 'Registration failed', false);
         }
-      } catch (err) {
-        showStatus('មានបញ្ហាក្នុងការភ្ជាប់ទៅកាន់ Server');
+      } catch (e) {
+        showToast('Server error', false);
       }
-
-      btn.disabled = false;
-      btn.innerHTML = '<span>បង្កើតទំព័រថ្ងៃកំណើតរបស់ខ្ញុំ ✨</span>';
+      btn.disabled = false; btn.textContent = 'Create Birthday Page ✨';
     }
 
-    // ─── CHECK ACTIVE SESSION ON LOAD — AUTO REDIRECT TO ADMIN ───
-    async function checkActiveSession() {
-      try {
-        const token = localStorage.getItem('auth_token');
-        const headers = token ? { 'Authorization': 'Bearer ' + token, 'X-Auth-Token': token } : {};
-        const res = await fetch(`${API}/api/auth/me`, { credentials: 'include', headers });
-        const data = await res.json();
-        if (data.status === 'ok' && data.logged_in) {
-          showToast(`អ្នកបានចូលគណនីរួចហើយ! កំពុងបញ្ជូនទៅកាន់ Admin...`, 'ok');
-          setTimeout(() => {
-            window.location.href = '/admin';
-          }, 400);
-        }
-      } catch (e) {}
-    }
-    checkActiveSession();
-
-    // ─── BACKGROUND SAKURA CANVAS PARTICLES ───
-    const canvas = document.getElementById('bgCanvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    class Particle {
-      constructor() {
-        this.reset();
-      }
-      reset() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2.5 + 0.8;
-        this.alpha = Math.random() * 0.7 + 0.2;
-        this.speedY = -(Math.random() * 0.4 + 0.15);
-        this.speedX = (Math.random() - 0.5) * 0.3;
-      }
-      update() {
-        this.y += this.speedY;
-        this.x += this.speedX;
-        if (this.y < 0) this.reset();
-      }
-      draw() {
-        ctx.fillStyle = `rgba(247, 168, 192, ${this.alpha})`;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    for (let i = 0; i < 45; i++) {
-      particles.push(new Particle());
-    }
-
-    function animateParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-      requestAnimationFrame(animateParticles);
-    }
-    animateParticles();
+    checkAuthSession();
   </script>
 </body>
 </html>

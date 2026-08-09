@@ -435,6 +435,23 @@
       transition: var(--transition);
     }
 
+    /* White Calendar Picker Icon for form-input date inputs */
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator,
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      filter: invert(1) brightness(100%);
+      cursor: pointer;
+      opacity: 0.95;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator:hover,
+    input[type="time"]::-webkit-calendar-picker-indicator:hover,
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
     .form-input:focus,
     .form-textarea:focus,
     .form-select:focus {
@@ -543,6 +560,53 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
       gap: 14px;
+    }
+
+    .picker-tile-item {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--border2);
+      background: var(--bg2);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .picker-tile-item:hover {
+      transform: scale(1.04);
+      border-color: var(--rose);
+      box-shadow: 0 6px 18px rgba(232, 64, 106, 0.35);
+      z-index: 2;
+    }
+
+    .picker-tile-item img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .picker-tile-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.8);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 8px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      pointer-events: none;
+      z-index: 3;
     }
 
     .img-tile {
@@ -1256,70 +1320,70 @@
 
     <!-- TOP MOBILE HEADER BAR WITH ☰ TOGGLE -->
     <header class="admin-top-header">
-      <a href="/" class="admin-top-logo">🌸 ផ្ទាំងគ្រប់គ្រង</a>
+      <a href="/" class="admin-top-logo"><i class="fa-solid fa-seedling"></i> ផ្ទាំងគ្រប់គ្រង</a>
       <div class="admin-top-actions">
         <a href="/profile" class="btn btn-ghost btn-sm"
-          style="font-size:12px;padding:6px 12px;border-radius:20px;color:var(--rose-mid);">👑 គណនីម្ចាស់ (Owner Profile)</a>
+          style="font-size:12px;padding:6px 12px;border-radius:20px;color:var(--rose-mid);"><i class="fa-solid fa-crown"></i> គណនីម្ចាស់ (Owner Profile)</a>
         <button class="admin-mobile-toggle" id="adminMenuBtn" onclick="toggleAdminMobileMenu()"
-          aria-label="Toggle Menu">☰</button>
+          aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
       </div>
     </header>
 
     <!-- MOBILE MENU DRAWER -->
     <div class="admin-mobile-menu-drawer" id="adminMobileDrawer">
-      <div class="admin-mobile-item" onclick="goTabMobile('dashboard')"><span>📊</span><span>ផ្ទាំងព័ត៌មាន</span></div>
-      <div class="admin-mobile-item" onclick="goTabMobile('pages')"><span>🎂</span><span>ទំព័ររបស់ខ្ញុំ</span></div>
-      <div class="admin-mobile-item" onclick="goTabMobile('images')"><span>🖼️</span><span>រូបភាព</span></div>
-      <div class="admin-mobile-item" onclick="goTabMobile('content')"><span>✏️</span><span>ខ្លឹមសារ និងស្ទីល</span>
+      <div class="admin-mobile-item" onclick="goTabMobile('dashboard')"><span><i class="fa-solid fa-chart-pie"></i></span><span>ផ្ទាំងព័ត៌មាន</span></div>
+      <div class="admin-mobile-item" onclick="goTabMobile('pages')"><span><i class="fa-solid fa-cake-candles"></i></span><span>ទំព័ររបស់ខ្ញុំ</span></div>
+      <div class="admin-mobile-item" onclick="goTabMobile('images')"><span><i class="fa-solid fa-image"></i></span><span>រូបភាព</span></div>
+      <div class="admin-mobile-item" onclick="goTabMobile('content')"><span><i class="fa-solid fa-pen-to-square"></i></span><span>ខ្លឹមសារ និងស្ទីល</span>
       </div>
-      <div class="admin-mobile-item" onclick="goTabMobile('slots')"><span>🎞️</span><span>ការរៀបចំរូប</span></div>
-      <div class="admin-mobile-item" onclick="goTabMobile('wishes')"><span>💌</span><span>ពាក្យជូនពរ</span></div>
-      <div class="admin-mobile-item" onclick="goTabMobile('settings')"><span>⚙️</span><span>ការកំណត់</span></div>
+      <div class="admin-mobile-item" onclick="goTabMobile('slots')"><span><i class="fa-solid fa-film"></i></span><span>ការរៀបចំរូប</span></div>
+      <div class="admin-mobile-item" onclick="goTabMobile('wishes')"><span><i class="fa-solid fa-envelope-open-text"></i></span><span>ពាក្យជូនពរ</span></div>
+      <div class="admin-mobile-item" onclick="goTabMobile('settings')"><span><i class="fa-solid fa-gear"></i></span><span>ការកំណត់</span></div>
       <a href="/profile" class="admin-mobile-item"
-        style="color:var(--rose-mid);"><span>👑</span><span>គណនីម្ចាស់ (Owner Profile)</span></a>
-      <a href="/" class="admin-mobile-item"><span>🌸</span><span>ទំព័រដើម</span></a>
-      <div class="admin-mobile-item" onclick="doLogout()" style="color:var(--red);"><span>↩</span><span>ចាកចេញ</span>
+        style="color:var(--rose-mid);"><span><i class="fa-solid fa-crown"></i></span><span>គណនីម្ចាស់ (Owner Profile)</span></a>
+      <a href="/" class="admin-mobile-item"><span><i class="fa-solid fa-house"></i></span><span>ទំព័រដើម</span></a>
+      <div class="admin-mobile-item" onclick="doLogout()" style="color:var(--red);"><span><i class="fa-solid fa-right-from-bracket"></i></span><span>ចាកចេញ</span>
       </div>
     </div>
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="sidebar-logo">
-        <span>👑 ផ្ទាំងគ្រប់គ្រងម្ចាស់</span>
+        <span><i class="fa-solid fa-crown"></i> ផ្ទាំងគ្រប់គ្រងម្ចាស់</span>
         <small>Birthday Platform v3.0</small>
       </div>
       <nav class="nav">
         <div class="nav-item active" onclick="goTab('dashboard')" id="nav-dashboard">
-          <span class="ni">📊</span><span>ផ្ទាំងព័ត៌មាន</span>
+          <span class="ni"><i class="fa-solid fa-chart-pie"></i></span><span>ផ្ទាំងព័ត៌មាន</span>
         </div>
         <div class="nav-item" onclick="goTab('pages')" id="nav-pages">
-          <span class="ni">🎂</span><span>ទំព័ររបស់ខ្ញុំ (Pages)</span>
+          <span class="ni"><i class="fa-solid fa-cake-candles"></i></span><span>ទំព័ររបស់ខ្ញុំ (Pages)</span>
         </div>
         <div class="nav-item" onclick="goTab('images')" id="nav-images">
-          <span class="ni">🖼️</span><span>រូបភាព</span>
+          <span class="ni"><i class="fa-solid fa-image"></i></span><span>រូបភាព</span>
         </div>
         <div class="nav-item" onclick="goTab('content')" id="nav-content">
-          <span class="ni">✏️</span><span>ខ្លឹមសារ និងស្ទីល</span>
+          <span class="ni"><i class="fa-solid fa-pen-to-square"></i></span><span>ខ្លឹមសារ និងស្ទីល</span>
         </div>
         <div class="nav-item" onclick="goTab('slots')" id="nav-slots">
-          <span class="ni">🎞️</span><span>ការរៀបចំរូប</span>
+          <span class="ni"><i class="fa-solid fa-film"></i></span><span>ការរៀបចំរូប</span>
         </div>
         <div class="nav-sep"></div>
         <div class="nav-item" onclick="goTab('wishes')" id="nav-wishes">
-          <span class="ni">💌</span><span>ពាក្យជូនពរ</span>
+          <span class="ni"><i class="fa-solid fa-envelope-open-text"></i></span><span>ពាក្យជូនពរ</span>
         </div>
         <div class="nav-item" onclick="goTab('settings')" id="nav-settings">
-          <span class="ni">⚙️</span><span>ការកំណត់</span>
+          <span class="ni"><i class="fa-solid fa-gear"></i></span><span>ការកំណត់</span>
         </div>
         <a href="/profile" class="nav-item" style="text-decoration:none;color:var(--text2);">
-          <span class="ni">👑</span><span>គណនីម្ចាស់ (Owner Hub)</span>
+          <span class="ni"><i class="fa-solid fa-crown"></i></span><span>គណនីម្ចាស់ (Owner Hub)</span>
         </a>
         <div class="nav-item" onclick="viewMyPage()">
-          <span class="ni">👁️</span><span>មើលទំព័រសកម្ម (Live Page)</span>
+          <span class="ni"><i class="fa-solid fa-eye"></i></span><span>មើលទំព័រសកម្ម (Live Page)</span>
         </div>
       </nav>
       <div class="sidebar-footer">
-        <button class="logout-btn" onclick="doLogout()"><span>↩ ចាកចេញ</span></button>
+        <button class="logout-btn" onclick="doLogout()"><span><i class="fa-solid fa-right-from-bracket"></i> ចាកចេញ</span></button>
       </div>
     </aside>
 
@@ -1331,13 +1395,13 @@
         <div
           style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
           <div>
-            <div class="page-title" style="display:flex;align-items:center;gap:8px;"><span>👑</span> ផ្ទាំងព័ត៌មានម្ចាស់
+            <div class="page-title" style="display:flex;align-items:center;gap:8px;"><span><i class="fa-solid fa-crown"></i></span> ផ្ទាំងព័ត៌មានម្ចាស់
             </div>
             <div class="page-sub" id="ownerWelcomeSub">សូមស្វាគមន៍! គ្រប់គ្រងទំព័រថ្ងៃកំណើត និងតំណភ្ជាប់ចែករំលែករបស់អ្នក
             </div>
           </div>
           <div style="display:flex;gap:8px;">
-            <button class="btn btn-ghost btn-sm" onclick="viewMyPage()">👁️ មើលទំព័ររបស់ខ្ញុំ</button>
+            <button class="btn btn-ghost btn-sm" onclick="viewMyPage()"><i class="fa-solid fa-eye"></i> មើលទំព័ររបស់ខ្ញុំ</button>
             <button class="btn btn-primary btn-sm" onclick="copyMyShareUrl()">📋 ចម្លងតំណភ្ជាប់</button>
           </div>
         </div>
@@ -1345,15 +1409,15 @@
         <!-- Personal Share Link Card -->
         <div class="card"
           style="background:linear-gradient(135deg,rgba(232,64,106,.08),rgba(201,150,58,.08));border:1.5px solid var(--rose-light);margin-bottom:20px;">
-          <div class="card-title" style="color:var(--rose);"><span>✨</span> តំណភ្ជាប់ចែករំលែករបស់អ្នក</div>
+          <div class="card-title" style="color:var(--rose);"><span><i class="fa-solid fa-wand-magic-sparkles"></i></span> តំណភ្ជាប់ចែករំលែករបស់អ្នក</div>
           <p style="font-size:13px;color:var(--text2);margin-bottom:12px;">
             ចែករំលែកតំណភ្ជាប់នេះទៅកាន់មិត្តភក្តិដើម្បីឲ្យពួកគាត់ចូលមើល និងផ្ញើសារជូនពរ:</p>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
             <div id="myShareUrl"
               style="padding:10px 14px;background:#fff;border:1px solid var(--border);border-radius:8px;font-family:monospace;font-weight:600;font-size:13px;color:var(--rose-dark);flex:1;min-width:200px;">
               កំពុងផ្ទុក…</div>
-            <button class="btn btn-primary btn-sm" onclick="copyMyShareUrl()">📋 ចម្លងតំណភ្ជាប់</button>
-            <button class="btn btn-ghost btn-sm" onclick="viewMyPage()">👁️ បើកទំព័ររបស់ខ្ញុំ</button>
+            <button class="btn btn-primary btn-sm" onclick="copyMyShareUrl()"><i class="fa-solid fa-copy"></i> ចម្លងតំណភ្ជាប់</button>
+            <button class="btn btn-ghost btn-sm" onclick="viewMyPage()"><i class="fa-solid fa-eye"></i> បើកទំព័ររបស់ខ្ញុំ</button>
           </div>
         </div>
 
@@ -1361,46 +1425,46 @@
           <div class="stat-card" style="--sc-grad:linear-gradient(135deg,rgba(232,64,106,.1),transparent)">
             <div class="stat-val" id="st-images">—</div>
             <div class="stat-lbl">រូបភាពសរុប</div>
-            <div class="stat-ico">🖼️</div>
+            <div class="stat-ico"><i class="fa-solid fa-image"></i></div>
           </div>
           <div class="stat-card" style="--sc-grad:linear-gradient(135deg,rgba(201,150,58,.1),transparent)">
             <div class="stat-val" id="st-wishes">—</div>
             <div class="stat-lbl">សារជូនពរថ្ងៃកំណើត</div>
-            <div class="stat-ico">💌</div>
+            <div class="stat-ico"><i class="fa-solid fa-envelope-open-text"></i></div>
           </div>
           <div class="stat-card" style="--sc-grad:linear-gradient(135deg,rgba(100,181,246,.1),transparent)">
             <div class="stat-val" id="st-reactions">—</div>
             <div class="stat-lbl">ការប្រតិកម្មសរុប</div>
-            <div class="stat-ico">💗</div>
+            <div class="stat-ico"><i class="fa-solid fa-heart"></i></div>
           </div>
           <div class="stat-card" style="--sc-grad:linear-gradient(135deg,rgba(76,175,80,.1),transparent)">
             <div class="stat-val" id="st-days">—</div>
             <div class="stat-lbl">ថ្ងៃនៅសល់ដល់ថ្ងៃកំណើត</div>
-            <div class="stat-ico">🎂</div>
+            <div class="stat-ico"><i class="fa-solid fa-cake-candles"></i></div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>💗</span> Reaction Breakdown</div>
+          <div class="card-title"><span><i class="fa-solid fa-heart"></i></span> Reaction Breakdown</div>
           <div id="reactionBreakdown" style="display:flex;gap:14px;flex-wrap:wrap;"></div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>⚡</span> Quick Actions</div>
+          <div class="card-title"><span><i class="fa-solid fa-bolt"></i></span> Quick Actions</div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="goTab('pages')">🎂 My Pages (ច្រើននាក់)</button>
-            <button class="btn btn-ghost" onclick="goTab('images')">🖼️ Manage Images</button>
-            <button class="btn btn-ghost" onclick="goTab('wishes')">💌 View Wishes</button>
-            <button class="btn btn-ghost" onclick="goTab('settings')">📱 Account Settings</button>
-            <button class="btn btn-ghost" onclick="viewMyPage()">👁️ View Active Page</button>
-            <button class="btn btn-ghost" onclick="loadStats()">🔄 Refresh Stats</button>
+            <button class="btn btn-primary" onclick="goTab('pages')"><i class="fa-solid fa-cake-candles"></i> My Pages (ច្រើននាក់)</button>
+            <button class="btn btn-ghost" onclick="goTab('images')"><i class="fa-solid fa-image"></i> Manage Images</button>
+            <button class="btn btn-ghost" onclick="goTab('wishes')"><i class="fa-solid fa-envelope-open-text"></i> View Wishes</button>
+            <button class="btn btn-ghost" onclick="goTab('settings')"><i class="fa-solid fa-sliders"></i> Account Settings</button>
+            <button class="btn btn-ghost" onclick="viewMyPage()"><i class="fa-solid fa-eye"></i> View Active Page</button>
+            <button class="btn btn-ghost" onclick="loadStats()"><i class="fa-solid fa-rotate-right"></i> Refresh Stats</button>
           </div>
         </div>
       </div>
 
       <!-- ── MY PAGES (sent user ច្រើននាក់) ── -->
       <div class="tab-panel" id="tab-pages">
-        <div class="page-title" style="display:flex;align-items:center;gap:8px;"><span>🎂</span> My Birthday Pages
+        <div class="page-title" style="display:flex;align-items:center;gap:8px;"><span><i class="fa-solid fa-cake-candles"></i></span> My Birthday Pages
           (ច្រើននាក់)</div>
         <div class="page-sub">Create &amp; manage custom birthday pages for multiple friends &amp; family members!</div>
 
@@ -1413,7 +1477,7 @@
                 Logged In Account</div>
               <div style="font-size:18px;font-weight:700;color:var(--text);" id="userAccountEmail">user@gmail.com</div>
             </div>
-            <button class="btn btn-primary btn-sm" onclick="openCreatePageModal()">➕ Create New Page for a
+            <button class="btn btn-primary btn-sm" onclick="openCreatePageModal()"><i class="fa-solid fa-plus"></i> Create New Page for a
               Friend</button>
           </div>
         </div>
@@ -1421,12 +1485,12 @@
         <div class="card">
           <div
             style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
-            <div class="card-title" style="margin-bottom:0;"><span>🎉</span> All Created Birthday Pages</div>
+            <div class="card-title" style="margin-bottom:0;"><span><i class="fa-solid fa-champagne-glasses"></i></span> All Created Birthday Pages</div>
             <div style="position:relative;width:min(320px,100%);">
-              <input class="form-input" id="pageSearchInput" type="text" placeholder="🔍 Search birthday pages..."
+              <input class="form-input" id="pageSearchInput" type="text" placeholder="Search birthday pages..."
                 oninput="filterUserPages(this.value)" style="padding-left:36px;border-radius:20px;font-size:13px;" />
               <span
-                style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:0.6;">🔍</span>
+                style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:0.6;"><i class="fa-solid fa-magnifying-glass"></i></span>
             </div>
           </div>
           <div id="pagesListContainer"
@@ -1443,22 +1507,21 @@
 
         <!-- Upload Zone -->
         <div class="card">
-          <div class="card-title"><span>⬆️</span> Upload New Image</div>
+          <div class="card-title"><span><i class="fa-solid fa-cloud-arrow-up"></i></span> Upload New Image</div>
           <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()"
             ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')"
             ondrop="handleDrop(event)">
-            <span class="uz-ico">📁</span>
-            <p><strong>Click to upload</strong> or drag &amp; drop here</p>
-            <p style="margin-top:4px;font-size:11px;">JPG, PNG, GIF, WEBP — max 10MB</p>
+            <span class="uz-ico"><i class="fa-solid fa-folder-open"></i></span>
+            <p><strong>Click to upload</strong> or drag &amp; drop photos here (Select multiple files supported)</p>
+            <p style="margin-top:4px;font-size:11px;">JPG, PNG, GIF, WEBP — max 10MB per file</p>
           </div>
-          <input type="file" id="fileInput" accept="image/*" onchange="handleFileSelect(event)" />
+          <input type="file" id="fileInput" accept="image/*" multiple onchange="handleFileSelect(event)" />
           <div id="uploadPreview" style="display:none;margin-bottom:16px;">
-            <img id="uploadPreviewImg"
-              style="height:120px;border-radius:8px;object-fit:cover;border:1px solid var(--border);" />
-            <p id="uploadPreviewName" style="font-size:12px;color:var(--text3);margin-top:6px;"></p>
+            <div id="uploadPreviewThumbnails" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;margin-bottom:10px;max-height:160px;overflow-y:auto;padding:4px;background:var(--bg2);border-radius:10px;border:1px solid var(--border2);"></div>
+            <p id="uploadPreviewName" style="font-size:12px;color:var(--text3);margin-top:6px;font-weight:600;"></p>
           </div>
           <div style="display:flex;gap:10px;align-items:center;">
-            <button class="btn btn-primary" id="uploadBtn" onclick="doUploadAndAdd()" disabled>⬆️ Upload & Add to
+            <button class="btn btn-primary" id="uploadBtn" onclick="doUploadAndAdd()" disabled><i class="fa-solid fa-cloud-arrow-up"></i> Upload & Add to
               Page</button>
             <span id="uploadStatus" style="font-size:12px;color:var(--text3);"></span>
           </div>
@@ -1466,7 +1529,7 @@
 
         <!-- Add by URL -->
         <div class="card">
-          <div class="card-title"><span>🔗</span> Add Image by URL</div>
+          <div class="card-title"><span><i class="fa-solid fa-link"></i></span> Add Image by URL</div>
           <div class="url-bar">
             <input class="form-input" id="urlInput" type="url" placeholder="https://example.com/photo.jpg"
               onkeydown="if(event.key==='Enter')addByUrl()" />
@@ -1477,7 +1540,7 @@
         <!-- Image Grid -->
         <div class="card">
           <div class="card-title">
-            <span>🗂️</span> All Images
+            <span><i class="fa-solid fa-images"></i></span> All Images
             <span id="imgCount" class="badge badge-rose" style="margin-left:auto;">0 images</span>
           </div>
           <p style="font-size:12px;color:var(--text3);margin-bottom:16px;">Hover an image to edit or delete. The index
@@ -1491,13 +1554,13 @@
         <div
           style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
           <div>
-            <div class="page-title" style="display:flex;align-items:center;gap:8px;"><span>✏️</span> Content Editor
+            <div class="page-title" style="display:flex;align-items:center;gap:8px;"><span><i class="fa-solid fa-pen-to-square"></i></span> Content Editor
             </div>
             <div class="page-sub">Update name, messages, and text on the active birthday page</div>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" onclick="openCreatePageModal()">➕ Create New Birthday Page</button>
-            <button class="btn btn-ghost btn-sm" onclick="goTab('pages')">🎂 My Pages (ច្រើននាក់)</button>
+            <button class="btn btn-primary btn-sm" onclick="openCreatePageModal()"><i class="fa-solid fa-plus"></i> Create New Birthday Page</button>
+            <button class="btn btn-ghost btn-sm" onclick="goTab('pages')"><i class="fa-solid fa-cake-candles"></i> My Pages (ច្រើននាក់)</button>
           </div>
         </div>
 
@@ -1506,7 +1569,7 @@
           style="background:linear-gradient(135deg,rgba(232,64,106,.1),rgba(201,150,58,.1));border:1px solid var(--border);margin-bottom:20px;padding:18px 24px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <span style="font-size:24px;">🎨</span>
+              <span style="font-size:24px;"><i class="fa-solid fa-palette"></i></span>
               <div>
                 <div
                   style="font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.08em;">
@@ -1516,20 +1579,20 @@
               </div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
-              <button class="btn btn-ghost btn-sm" onclick="viewMyPage()">👁️ Preview Active Page</button>
+              <button class="btn btn-ghost btn-sm" onclick="viewMyPage()"><i class="fa-solid fa-eye"></i> Preview Active Page</button>
             </div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>👤</span> Basic Info</div>
+          <div class="card-title"><span><i class="fa-solid fa-user"></i></span> Basic Info</div>
           <div class="form-grid">
             <div class="form-row">
               <label class="form-label">Birthday Person's Name</label>
               <input class="form-input" id="cf-name" type="text" placeholder="Birthday Person Name" />
             </div>
             <div class="form-row">
-              <label class="form-label">📅 Select Birthday Date & Year (Calendar Picker)</label>
+              <label class="form-label"><i class="fa-solid fa-calendar-days"></i> Select Birthday Date & Year (Calendar Picker)</label>
               <input class="form-input" id="cf-datepicker" type="date" onchange="syncCalendarDateToFields(this.value)" style="border:1.5px solid var(--rose-light);" />
               <span style="font-size:11px;color:var(--text3);margin-top:4px;">Pick a date from calendar to auto-fill Birthday Date & Birth Year below!</span>
             </div>
@@ -1546,14 +1609,14 @@
               <input class="form-input" id="cf-tagline" type="text" placeholder="Every moment…" />
             </div>
             <div class="form-row">
-              <label class="form-label">🎨 Celebration Style & Theme</label>
+              <label class="form-label"><i class="fa-solid fa-palette"></i> Celebration Style & Theme</label>
               <select class="form-input" id="cf-theme">
-                <option value="rose">🌸 Style 1: Romantic Rose & Sakura</option>
-                <option value="vintage">👑 Style 2: Elegant Vintage & Gold</option>
+                <option value="rose">Style 1: Romantic Rose & Sakura</option>
+                <option value="vintage">Style 2: Elegant Vintage & Gold</option>
               </select>
             </div>
             <div class="form-row">
-              <label class="form-label">🎵 Background Music URL (MP3 Audio link)</label>
+              <label class="form-label"><i class="fa-solid fa-music"></i> Background Music URL (MP3 Audio link)</label>
               <input class="form-input" id="cf-music" type="text"
                 placeholder="e.g. https://example.com/happy-birthday.mp3" />
             </div>
@@ -1561,7 +1624,7 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span>💌</span> Birthday Messages</div>
+          <div class="card-title"><span><i class="fa-solid fa-envelope-open-text"></i></span> Birthday Messages</div>
           <div class="form-row">
             <label class="form-label">l-msg-txt — English Message (Screen 2 — Card)</label>
             <textarea class="form-textarea" id="cf-msg-en" rows="4"></textarea>
@@ -1576,130 +1639,154 @@
           </div>
         </div>
 
-        <button class="btn btn-primary" onclick="saveContent()">💾 Save All Changes</button>
+        <button class="btn btn-primary" onclick="saveContent()"><i class="fa-solid fa-floppy-disk"></i> Save All Changes</button>
       </div>
 
       <!-- ── SLOTS & SCENE IMAGES ── -->
       <div class="tab-panel" id="tab-slots">
-        <div class="page-title">Scene Images & Slots</div>
-        <div class="page-sub">Configure images and text for polTrack, sb-scene, t-photol, t-photor, and gallery</div>
-
-        <div class="sub-tabs">
-          <div class="sub-tab active" onclick="switchSlotTab('polaroids',this)">🎞️ polTrack (S5)</div>
-          <div class="sub-tab" onclick="switchSlotTab('scrapbook',this)">🖼️ sb-scene (S0)</div>
-          <div class="sub-tab" onclick="switchSlotTab('title',this)">✨ Title (S1)</div>
-          <div class="sub-tab" onclick="switchSlotTab('scene',this)">💌 Letter &amp; Finale (S2,S3,S7)</div>
-          <div class="sub-tab" onclick="switchSlotTab('gallery',this)">🖼️ Gallery (S4)</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+          <div>
+            <div class="page-title" style="margin-bottom:4px;">Scene Images &amp; Slots</div>
+            <div class="page-sub">Configure images and text for polTrack, sb-scene, t-photol, t-photor, and gallery</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="realtimeSaveIndicator" class="badge" style="background:rgba(46,213,115,0.15);color:#2ed573;border:1px solid rgba(46,213,115,0.3);padding:6px 12px;font-size:12px;">
+              <i class="fa-solid fa-bolt"></i> Realtime Auto-Saved
+            </span>
+            <button class="btn btn-ghost btn-sm" onclick="openLivePagePreviewModal()"><i class="fa-solid fa-eye"></i> 🌐 Preview Full Page Live</button>
+          </div>
         </div>
 
-        <!-- polTrack -->
+        <div class="sub-tabs">
+          <div class="sub-tab active" onclick="switchSlotTab('polaroids',this)"><i class="fa-solid fa-film"></i> polTrack (S5)</div>
+          <div class="sub-tab" onclick="switchSlotTab('scrapbook',this)"><i class="fa-solid fa-image"></i> sb-scene (S0)</div>
+          <div class="sub-tab" onclick="switchSlotTab('title',this)"><i class="fa-solid fa-wand-magic-sparkles"></i> Title (S1)</div>
+          <div class="sub-tab" onclick="switchSlotTab('scene',this)"><i class="fa-solid fa-envelope-open-text"></i> Letter &amp; Finale (S2,S3,S7)</div>
+          <div class="sub-tab" onclick="switchSlotTab('gallery',this)"><i class="fa-solid fa-images"></i> Gallery (S4)</div>
+        </div>
+
+        <!-- polTrack (S5) -->
         <div id="slotTab-polaroids">
+          <!-- Live Preview Card -->
+          <div class="card" style="margin-bottom:16px;background:linear-gradient(135deg,rgba(232,64,106,0.08),rgba(20,10,18,0.6));border:1px solid var(--border);">
+            <div id="preview-polaroids"></div>
+          </div>
           <div class="card">
             <div
               style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-              <div class="card-title" style="margin-bottom:0;"><span>🎞️</span> polTrack — Carousel Polaroid Cards</div>
+              <div class="card-title" style="margin-bottom:0;"><span><i class="fa-solid fa-film"></i></span> polTrack — Carousel Polaroid Cards</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-primary btn-sm" onclick="addNewPolaroidSlot()">➕ បន្ថែម Card Slot</button>
-                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload
+                <button class="btn btn-primary btn-sm" onclick="addNewPolaroidSlot()"><i class="fa-solid fa-plus"></i> បន្ថែម Card Slot</button>
+                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()"><i class="fa-solid fa-cloud-arrow-up"></i> Upload
                   រូបភាពថ្មី</button>
-                <input type="file" accept="image/*" style="display:none"
+                <input type="file" accept="image/*" multiple style="display:none"
                   onchange="uploadNewImageForSection(this, 'polaroids')" />
               </div>
             </div>
             <div id="polaroidSlots"></div>
-            <button class="btn btn-primary" onclick="savePolaroids()" style="margin-top:8px;">💾 Save polTrack
-              Polaroids</button>
           </div>
         </div>
 
-        <!-- sb-scene -->
+        <!-- sb-scene (S0) -->
         <div id="slotTab-scrapbook" style="display:none;">
+          <!-- Live Preview Card -->
+          <div class="card" style="margin-bottom:16px;background:linear-gradient(135deg,rgba(201,150,58,0.08),rgba(20,10,18,0.6));border:1px solid var(--border);">
+            <div id="preview-scrapbook"></div>
+          </div>
           <div class="card">
             <div
               style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-              <div class="card-title" style="margin-bottom:0;"><span>🖼️</span> sb-scene — Scrapbook Photos &amp; Paper
+              <div class="card-title" style="margin-bottom:0;"><span><i class="fa-solid fa-image"></i></span> sb-scene — Scrapbook Photos &amp; Paper
                 Strip Text</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-primary btn-sm" onclick="addNewScrapbookSlot()">➕ បន្ថែម Scrapbook Photo
+                <button class="btn btn-primary btn-sm" onclick="addNewScrapbookSlot()"><i class="fa-solid fa-plus"></i> បន្ថែម Scrapbook Photo
                   Slot</button>
-                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload
+                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()"><i class="fa-solid fa-cloud-arrow-up"></i> Upload
                   រូបភាពថ្មី</button>
-                <input type="file" accept="image/*" style="display:none"
+                <input type="file" accept="image/*" multiple style="display:none"
                   onchange="uploadNewImageForSection(this, 'scrapbook')" />
               </div>
             </div>
             <div class="form-row">
               <label class="form-label">sb-paper-strip-text (Paper Strip Text)</label>
-              <input type="text" class="form-input" id="sb-strip-text" placeholder="Happy Birthday" />
+              <input type="text" class="form-input" id="sb-strip-text" placeholder="Happy Birthday" oninput="triggerRealtimeSave('scrapbook')" />
             </div>
             <div id="scrapbookSlotsContainer"
               style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px;">
             </div>
-            <button class="btn btn-primary" onclick="saveScrapbook()">💾 Save sb-scene Config</button>
           </div>
         </div>
 
-        <!-- t-photol / t-photor -->
+        <!-- Title (S1) -->
         <div id="slotTab-title" style="display:none;">
+          <!-- Live Preview Card -->
+          <div class="card" style="margin-bottom:16px;background:linear-gradient(135deg,rgba(232,64,106,0.08),rgba(20,10,18,0.6));border:1px solid var(--border);">
+            <div id="preview-title"></div>
+          </div>
           <div class="card">
             <div
               style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-              <div class="card-title" style="margin-bottom:0;"><span>✨</span> Title Screen Background Photos (t-photol
+              <div class="card-title" style="margin-bottom:0;"><span><i class="fa-solid fa-wand-magic-sparkles"></i></span> Title Screen Background Photos (t-photol
                 &amp; t-photor)</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-primary btn-sm" onclick="addNewTitleSlot()">➕ បន្ថែម Title Photo Slot</button>
-                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload
+                <button class="btn btn-primary btn-sm" onclick="addNewTitleSlot()"><i class="fa-solid fa-plus"></i> បន្ថែម Title Photo Slot</button>
+                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()"><i class="fa-solid fa-cloud-arrow-up"></i> Upload
                   រូបភាពថ្មី</button>
-                <input type="file" accept="image/*" style="display:none"
+                <input type="file" accept="image/*" multiple style="display:none"
                   onchange="uploadNewImageForSection(this, 'title')" />
               </div>
             </div>
             <div id="titleSlotsContainer"
               style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:16px;">
             </div>
-            <button class="btn btn-primary" onclick="saveTitlePhotos()">💾 Save Title Photos</button>
           </div>
         </div>
 
-        <!-- indo-strip & fin-photo-bg & letter -->
+        <!-- Letter & Finale (S2, S3, S7) -->
         <div id="slotTab-scene" style="display:none;">
+          <!-- Live Preview Card -->
+          <div class="card" style="margin-bottom:16px;background:linear-gradient(135deg,rgba(46,213,115,0.08),rgba(20,10,18,0.6));border:1px solid var(--border);">
+            <div id="preview-scene"></div>
+          </div>
           <div class="card">
             <div
               style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-              <div class="card-title" style="margin-bottom:0;"><span>💌</span> Scene Letter &amp; Finale Photos
+              <div class="card-title" style="margin-bottom:0;"><span><i class="fa-solid fa-envelope-open-text"></i></span> Scene Letter &amp; Finale Photos
                 (indo-strip, fin-photo-bg, img-s2)</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-primary btn-sm" onclick="addNewSceneSlot()">➕ បន្ថែម Scene Photo Slot</button>
-                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload
+                <button class="btn btn-primary btn-sm" onclick="addNewSceneSlot()"><i class="fa-solid fa-plus"></i> បន្ថែម Scene Photo Slot</button>
+                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()"><i class="fa-solid fa-cloud-arrow-up"></i> Upload
                   រូបភាពថ្មី</button>
-                <input type="file" accept="image/*" style="display:none"
+                <input type="file" accept="image/*" multiple style="display:none"
                   onchange="uploadNewImageForSection(this, 'scene')" />
               </div>
             </div>
             <div id="sceneSlotsContainer"
               style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:16px;">
             </div>
-            <button class="btn btn-primary" onclick="saveScenePhotos()">💾 Save Indo Strip &amp; Finale Photos</button>
           </div>
         </div>
 
-        <!-- Gallery -->
+        <!-- Gallery (S4) -->
         <div id="slotTab-gallery" style="display:none;">
+          <!-- Live Preview Card -->
+          <div class="card" style="margin-bottom:16px;background:linear-gradient(135deg,rgba(232,64,106,0.08),rgba(20,10,18,0.6));border:1px solid var(--border);">
+            <div id="preview-gallery"></div>
+          </div>
           <div class="card">
             <div
               style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-              <div class="card-title" style="margin-bottom:0;"><span>🖼️</span> Gallery Slots — Images shown in grid
+              <div class="card-title" style="margin-bottom:0;"><span><i class="fa-solid fa-images"></i></span> Gallery Slots — Images shown in grid
                 layout</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-primary btn-sm" onclick="addNewGallerySlot()">➕ បន្ថែម Gallery Slot</button>
-                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()">⬆️ Upload
+                <button class="btn btn-primary btn-sm" onclick="addNewGallerySlot()"><i class="fa-solid fa-plus"></i> បន្ថែម Gallery Slot</button>
+                <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.click()"><i class="fa-solid fa-cloud-arrow-up"></i> Upload
                   រូបភាពថ្មី</button>
-                <input type="file" accept="image/*" style="display:none"
+                <input type="file" accept="image/*" multiple style="display:none"
                   onchange="uploadNewImageForSection(this, 'gallery')" />
               </div>
             </div>
             <div id="gallerySlots"></div>
-            <button class="btn btn-primary" onclick="saveGallery()" style="margin-top:8px;">💾 Save Gallery</button>
           </div>
         </div>
       </div>
@@ -1710,7 +1797,7 @@
         <div class="page-sub">Manage submitted birthday messages</div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
           <span id="wishCount" class="badge badge-rose">0 wishes</span>
-          <button class="btn btn-danger btn-sm" onclick="clearAllWishes()">🗑️ Clear All</button>
+          <button class="btn btn-danger btn-sm" onclick="clearAllWishes()"><i class="fa-solid fa-trash-can"></i> Clear All</button>
         </div>
         <div id="wishesList">
           <p style="color:var(--text3);font-size:13px;">Loading…</p>
@@ -1722,7 +1809,7 @@
         <div class="page-title">Settings</div>
         <div class="page-sub">Admin password and preferences</div>
         <div class="card">
-          <div class="card-title"><span>🔑</span> Change Password</div>
+          <div class="card-title"><span><i class="fa-solid fa-key"></i></span> Change Password</div>
           <div class="form-row">
             <label class="form-label">Current Password</label>
             <input class="form-input" id="pw-old" type="password" />
@@ -1735,14 +1822,14 @@
             <label class="form-label">Confirm New Password</label>
             <input class="form-input" id="pw-con" type="password" />
           </div>
-          <button class="btn btn-primary" onclick="changePassword()" style="margin-top:16px;">🔒 Update
+          <button class="btn btn-primary" onclick="changePassword()" style="margin-top:16px;"><i class="fa-solid fa-lock"></i> Update
             Password</button>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>ℹ️</span> System Info</div>
+          <div class="card-title"><span><i class="fa-solid fa-circle-info"></i></span> System Info</div>
           <div style="font-size:13px;color:var(--text2);display:flex;flex-direction:column;gap:8px;">
-            <div>🌸 <strong>Birthday App</strong> v2.0</div>
+            <div><i class="fa-solid fa-seedling"></i> <strong>Birthday App</strong> v2.0</div>
             <div>📡 Backend: Flask (Python)</div>
             <div>🔗 Birthday page: <a href="/" style="color:var(--rose-mid);">http://localhost:5000</a></div>
             <div>🔐 Admin panel: <a href="/admin" style="color:var(--rose-mid);">http://localhost:5000/admin</a></div>
@@ -1750,7 +1837,7 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span>📱</span> Celebration QR Code</div>
+          <div class="card-title"><span><i class="fa-solid fa-qrcode"></i></span> Celebration QR Code</div>
           <p style="font-size:12px;color:var(--text3);margin-bottom:14px;">Scan with mobile phone camera to open the
             celebration page:</p>
           <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
@@ -1760,9 +1847,9 @@
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;">
               <button class="btn btn-primary btn-sm"
-                onclick="window.open(document.getElementById('adminQrImg').src,'_blank')">📥 View / Download QR</button>
+                onclick="window.open(document.getElementById('adminQrImg').src,'_blank')"><i class="fa-solid fa-download"></i> View / Download QR</button>
               <button class="btn btn-ghost btn-sm"
-                onclick="navigator.clipboard.writeText(location.origin);toast('Page URL copied!','ok')">📋 Copy
+                onclick="navigator.clipboard.writeText(location.origin);toast('Page URL copied!','ok')"><i class="fa-solid fa-copy"></i> Copy
                 URL</button>
             </div>
           </div>
@@ -1778,8 +1865,8 @@
     <div class="card"
       style="max-width:440px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;">
       <div class="modal-title" style="font-size:20px;margin-bottom:20px;">
-        <span>✨ Create Page for a Friend</span>
-        <button class="modal-close" onclick="closeCreatePageModal()">✕</button>
+        <span><i class="fa-solid fa-wand-magic-sparkles"></i> Create Page for a Friend</span>
+        <button class="modal-close" onclick="closeCreatePageModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="form-row">
         <label class="form-label">Link Name Slug (/u/your_link)</label>
@@ -1791,7 +1878,7 @@
         <input class="form-input" id="newPageName" type="text" placeholder="e.g. John" required />
       </div>
       <div class="form-row">
-        <label class="form-label">📅 Select Birthday Date (Calendar Picker)</label>
+        <label class="form-label"><i class="fa-solid fa-calendar-days"></i> Select Birthday Date (Calendar Picker)</label>
         <input class="form-input" id="newPageDatePicker" type="date" onchange="syncCreateModalDate(this.value)" />
       </div>
       <div class="form-row">
@@ -1801,13 +1888,13 @@
       <div class="form-row">
         <label class="form-label">Celebration Style</label>
         <select class="form-input" id="newPageTheme">
-          <option value="rose">🌸 Style 1: Romantic Rose &amp; Sakura</option>
-          <option value="vintage">👑 Style 2: Elegant Vintage &amp; Gold</option>
+          <option value="rose">Style 1: Romantic Rose &amp; Sakura</option>
+          <option value="vintage">Style 2: Elegant Vintage &amp; Gold</option>
         </select>
       </div>
       <div class="btn-row" style="margin-top:24px;">
         <button class="btn btn-ghost" onclick="closeCreatePageModal()">Cancel</button>
-        <button class="btn btn-primary" style="flex:1;" onclick="submitCreateNewPage()">✨ Create Page</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="submitCreateNewPage()"><i class="fa-solid fa-wand-magic-sparkles"></i> Create Page</button>
       </div>
     </div>
   </div>
@@ -1818,8 +1905,8 @@
     <div class="card"
       style="max-width:440px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;">
       <div class="modal-title" style="font-size:20px;margin-bottom:20px;">
-        <span>📋 Duplicate Birthday Page</span>
-        <button class="modal-close" onclick="closeDuplicatePageModal()">✕</button>
+        <span><i class="fa-solid fa-copy"></i> Duplicate Birthday Page</span>
+        <button class="modal-close" onclick="closeDuplicatePageModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <p style="font-size:13px;color:var(--text3);margin-bottom:16px;">Clone all photos, theme, and layout from <strong
           id="dupSourceLabel" style="color:var(--rose-mid);">/u/candy</strong> into a new page link:</p>
@@ -1835,7 +1922,7 @@
       </div>
       <div class="btn-row" style="margin-top:24px;">
         <button class="btn btn-ghost" onclick="closeDuplicatePageModal()">Cancel</button>
-        <button class="btn btn-primary" style="flex:1;" onclick="submitDuplicatePage()">📋 Duplicate Page</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="submitDuplicatePage()"><i class="fa-solid fa-copy"></i> Duplicate Page</button>
       </div>
     </div>
   </div>
@@ -1846,8 +1933,8 @@
     <div class="card"
       style="max-width:480px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;">
       <div class="modal-title" style="font-size:20px;margin-bottom:20px;">
-        <span>📊 Page Analytics</span>
-        <button class="modal-close" onclick="closeAnalyticsModal()">✕</button>
+        <span><i class="fa-solid fa-chart-pie"></i> Page Analytics</span>
+        <button class="modal-close" onclick="closeAnalyticsModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div style="text-align:center;margin-bottom:20px;">
         <div style="font-size:20px;font-weight:700;color:var(--rose-mid);" id="analyPageTitle">/u/candy</div>
@@ -1856,20 +1943,20 @@
       <div class="stats-grid" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:20px;">
         <div class="stat-card" style="padding:16px;text-align:center;">
           <div class="stat-val" id="analyViews" style="font-size:26px;">0</div>
-          <div class="stat-lbl">👁️ Views</div>
+          <div class="stat-lbl"><i class="fa-solid fa-eye"></i> Views</div>
         </div>
         <div class="stat-card" style="padding:16px;text-align:center;">
           <div class="stat-val" id="analyWishes" style="font-size:26px;">0</div>
-          <div class="stat-lbl">💌 Wishes</div>
+          <div class="stat-lbl"><i class="fa-solid fa-envelope-open-text"></i> Wishes</div>
         </div>
         <div class="stat-card" style="padding:16px;text-align:center;">
           <div class="stat-val" id="analyReactions" style="font-size:26px;">0</div>
-          <div class="stat-lbl">💗 Reactions</div>
+          <div class="stat-lbl"><i class="fa-solid fa-heart"></i> Reactions</div>
         </div>
       </div>
       <div
         style="background:var(--bg2);padding:14px;border-radius:12px;border:1px solid var(--border2);font-size:13px;color:var(--text2);margin-bottom:20px;">
-        <div>⏰ <strong>Last Visit:</strong> <span id="analyLastViewed">Not visited yet</span></div>
+        <div><i class="fa-solid fa-clock"></i> <strong>Last Visit:</strong> <span id="analyLastViewed">Not visited yet</span></div>
       </div>
       <div class="btn-row" style="justify-content:flex-end;">
         <button class="btn btn-ghost" onclick="closeAnalyticsModal()">Close</button>
@@ -1884,8 +1971,8 @@
       style="max-width:440px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;text-align:center;">
       <div class="modal-title"
         style="font-size:20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
-        <span>📷 Birthday Page QR Code</span>
-        <button class="modal-close" onclick="closePageQrModal()">✕</button>
+        <span><i class="fa-solid fa-qrcode"></i> Birthday Page QR Code</span>
+        <button class="modal-close" onclick="closePageQrModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div style="font-size:18px;font-weight:700;color:var(--rose-mid);margin-bottom:12px;" id="qrModalPageTitle">
         Candy's Birthday Page</div>
@@ -1904,13 +1991,11 @@
       </div>
 
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <button class="btn btn-primary" onclick="downloadPageQr()"><span style="font-size:16px;">📥</span> Download QR
+        <button class="btn btn-primary" onclick="downloadPageQr()"><i class="fa-solid fa-download"></i> Download QR
           Code Image</button>
         <div style="display:flex;gap:8px;">
-          <button class="btn btn-ghost" style="flex:1;" onclick="copyPageQrLink()"><span
-              style="font-size:14px;">📋</span> Copy Link</button>
-          <button class="btn btn-ghost" style="flex:1;" onclick="sharePageQrWhatsApp()"><span
-              style="font-size:14px;">📱</span> WhatsApp</button>
+          <button class="btn btn-ghost" style="flex:1;" onclick="copyPageQrLink()"><i class="fa-solid fa-copy"></i> Copy Link</button>
+          <button class="btn btn-ghost" style="flex:1;" onclick="sharePageQrWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
         </div>
       </div>
     </div>
@@ -1923,20 +2008,20 @@
       style="background:var(--card);border:1px solid var(--border);border-radius:24px;padding:28px;width:min(640px,94vw);max-height:85vh;display:flex;flex-direction:column;box-shadow:var(--shadow);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <div style="font-size:18px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;">
-          <span>🖼️</span> ជ្រើសរើសរូបភាព (Select Image)
+          <span><i class="fa-solid fa-image"></i></span> ជ្រើសរើសរូបភាព (Select Image)
         </div>
-        <button class="modal-close" onclick="closeImagePickerModal()">✕</button>
+        <button class="modal-close" onclick="closeImagePickerModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div style="font-size:12px;color:var(--text3);margin-bottom:16px;">ចុចលើរូបភាពណាមួយខាងក្រោម
         ដើម្បីជ្រើសរើសដាក់ចូលក្នុង Slot នេះ៖</div>
       <div id="pickerImageGrid"
-        style="flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;padding-right:4px;">
+        style="flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:14px;padding:6px;max-height:55vh;align-content:start;">
       </div>
       <div
         style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid var(--border2);padding-top:14px;">
         <button class="btn btn-ghost btn-sm" onclick="closeImagePickerModal()">បិទ (Close)</button>
-        <button class="btn btn-primary btn-sm" onclick="triggerUploadFromPicker()">⬆️ Upload រូបភាពថ្មី</button>
-        <input type="file" id="pickerFileInput" accept="image/*" style="display:none"
+        <button class="btn btn-primary btn-sm" onclick="triggerUploadFromPicker()"><i class="fa-solid fa-cloud-arrow-up"></i> Upload រូបភាពថ្មី</button>
+        <input type="file" id="pickerFileInput" accept="image/*" multiple style="display:none"
           onchange="handlePickerFileUpload(this)" />
       </div>
     </div>
@@ -1965,6 +2050,27 @@
       <div class="btn-row" style="margin-top:16px;justify-content:flex-end;">
         <button class="btn btn-ghost" onclick="closeEditModal()">Cancel</button>
         <button class="btn btn-primary" onclick="saveEditModal()">💾 Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL PAGE LIVE PREVIEW MODAL -->
+  <div id="livePagePreviewModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:24px;width:min(1100px,96vw);height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow);">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--border2);background:var(--bg2);">
+        <div style="font-size:16px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px;">
+          <span><i class="fa-solid fa-mobile-screen"></i></span>
+          <span>Full Page Realtime Preview — <span id="previewPageTitleName" style="color:var(--rose-mid);">Birthday Page</span></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="btn btn-ghost btn-sm" onclick="setIframeDevice('mobile')"><i class="fa-solid fa-mobile-screen-button"></i> Mobile</button>
+          <button class="btn btn-ghost btn-sm" onclick="setIframeDevice('desktop')"><i class="fa-solid fa-desktop"></i> Desktop</button>
+          <button class="btn btn-primary btn-sm" onclick="refreshLiveIframe()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          <button class="modal-close" onclick="closeLivePagePreviewModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div style="flex:1;background:#09040c;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;">
+        <iframe id="livePageIframe" src="" style="width:100%;height:100%;border:none;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.5);transition:width 0.3s ease;"></iframe>
       </div>
     </div>
   </div>
@@ -2244,8 +2350,8 @@
       }
 
       const themeBadges = {
-        rose: { label: '🌸 Rose', bg: 'linear-gradient(135deg,rgba(232,64,106,0.15),rgba(255,107,139,0.15))', color: 'var(--rose-mid)', border: 'rgba(232,64,106,0.25)' },
-        vintage: { label: '👑 Gold', bg: 'linear-gradient(135deg,rgba(201,150,58,0.15),rgba(255,193,7,0.15))', color: '#d4af37', border: 'rgba(201,150,58,0.25)' }
+        rose: { label: '<i class="fa-solid fa-seedling"></i> Rose', bg: 'linear-gradient(135deg,rgba(232,64,106,0.15),rgba(255,107,139,0.15))', color: 'var(--rose-mid)', border: 'rgba(232,64,106,0.25)' },
+        vintage: { label: '<i class="fa-solid fa-crown"></i> Gold', bg: 'linear-gradient(135deg,rgba(201,150,58,0.15),rgba(255,193,7,0.15))', color: '#d4af37', border: 'rgba(201,150,58,0.25)' }
       };
 
       container.innerHTML = pages.map(p => {
@@ -2254,46 +2360,56 @@
 
         return `
         <div class="bday-page-card ${isActive ? 'active-card' : ''}">
-          <!-- Top Header Row -->
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
-            <div style="overflow:hidden;">
-              <div style="font-size:19px;font-weight:800;color:var(--text);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${p.name}">${p.name || 'Unnamed Page'}</div>
-              <div class="bday-slug-pill" onclick="copyPageLink('${p.slug}')" title="Click to copy link for ${p.name}">
-                <span>🔗 ${p.name || p.slug}</span>
+          <!-- Top Header Row with Profile Photo Avatar (Square Shape) -->
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <div style="position:relative;width:58px;height:58px;border-radius:12px;overflow:hidden;border:2px solid var(--rose);box-shadow:0 4px 14px rgba(232,64,106,0.35);flex-shrink:0;background:var(--bg2);cursor:pointer;"
+                 onclick="triggerProfilePicUpload('${p.slug}')"
+                 title="Click to Upload / Change Profile Image for ${p.name}">
+              <img src="${p.profile_pic || ''}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 100 100\\'><rect width=\\'100\\' height=\\'100\\' rx=\\'20\\' fill=\\'%23331a29\\'/><text x=\\'50%\\' y=\\'55%\\' fill=\\'%23e8406a\\' font-size=\\'38\\' text-anchor=\\'middle\\' dominant-baseline=\\'middle\\'>👤</text></svg>'"/>
+              <div style="position:absolute;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0'">
+                <i class="fa-solid fa-camera" style="color:#fff;font-size:16px;"></i>
               </div>
             </div>
-            ${isActive
-            ? `<div class="active-editing-tag"><span>✨</span> Editing</div>`
-            : `<span class="theme-tag" style="background:${th.bg};color:${th.color};border:1px solid ${th.border}">${th.label}</span>`
-          }
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div style="font-size:18px;font-weight:800;color:var(--text);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${p.name}">${p.name || 'Unnamed Page'}</div>
+                ${isActive
+                ? `<div class="active-editing-tag"><span><i class="fa-solid fa-pen"></i></span> Editing</div>`
+                : `<span class="theme-tag" style="background:${th.bg};color:${th.color};border:1px solid ${th.border}">${th.label}</span>`
+              }
+              </div>
+              <div class="bday-slug-pill" onclick="copyPageLink('${p.slug}')" title="Click to copy link for ${p.name}" style="margin-top:4px;display:inline-flex;">
+                <span><i class="fa-solid fa-link"></i> ${p.name || p.slug}</span>
+              </div>
+            </div>
           </div>
 
           <!-- Quick Stats Grid -->
           <div class="bday-stats-chips">
             <div class="stat-chip">
               <span class="chip-num">${p.views || 0}</span>
-              <span class="chip-lbl">👁️ Views</span>
+              <span class="chip-lbl"><i class="fa-solid fa-eye"></i> Views</span>
             </div>
             <div class="stat-chip">
               <span class="chip-num">${p.wishes_count || 0}</span>
-              <span class="chip-lbl">💌 Wishes</span>
+              <span class="chip-lbl"><i class="fa-solid fa-envelope-open-text"></i> Wishes</span>
             </div>
             <div class="stat-chip">
               <span class="chip-num">${p.date || '30 Apr'}</span>
-              <span class="chip-lbl">📅 Date</span>
+              <span class="chip-lbl"><i class="fa-solid fa-calendar-days"></i> Date</span>
             </div>
           </div>
 
           <!-- Bottom Action Buttons Toolbar -->
           <div class="bday-card-actions">
             ${isActive
-            ? `<button class="btn btn-ghost btn-sm card-act-btn" disabled style="opacity:0.6;background:rgba(232,64,106,0.1);color:var(--rose-mid);">✨ Editing</button>`
-            : `<button class="btn btn-primary btn-sm card-act-btn" onclick="selectPage('${p.slug}')">✏️ Edit</button>`
+            ? `<button class="btn btn-ghost btn-sm card-act-btn" disabled style="opacity:0.6;background:rgba(232,64,106,0.1);color:var(--rose-mid);"><i class="fa-solid fa-pen"></i> Editing</button>`
+            : `<button class="btn btn-primary btn-sm card-act-btn" onclick="selectPage('${p.slug}')"><i class="fa-solid fa-pen-to-square"></i> Edit</button>`
           }
-            <button class="btn btn-ghost btn-sm card-act-btn" onclick="openDuplicatePageModal('${p.slug}', '${(p.name || '').replace(/'/g, "\\'")}')">📋 Clone</button>
-            <button class="btn btn-ghost btn-sm card-act-btn" onclick="openAnalyticsModal('${p.slug}')">📊 Stats</button>
-            <button class="btn btn-ghost btn-sm card-act-btn" onclick="openPageQrModal('${p.slug}', '${(p.name || '').replace(/'/g, "\\'")}')">📷 QR Code</button>
-            <button class="btn btn-danger btn-sm card-act-btn" onclick="deletePage('${p.slug}')" title="Delete page">🗑️</button>
+            <button class="btn btn-ghost btn-sm card-act-btn" onclick="openDuplicatePageModal('${p.slug}', '${(p.name || '').replace(/'/g, "\\'")}')"><i class="fa-solid fa-copy"></i> Clone</button>
+            <button class="btn btn-ghost btn-sm card-act-btn" onclick="openAnalyticsModal('${p.slug}')"><i class="fa-solid fa-chart-pie"></i> Stats</button>
+            <button class="btn btn-ghost btn-sm card-act-btn" onclick="openPageQrModal('${p.slug}', '${(p.name || '').replace(/'/g, "\\'")}')"><i class="fa-solid fa-qrcode"></i> QR Code</button>
+            <button class="btn btn-danger btn-sm card-act-btn" onclick="deletePage('${p.slug}')" title="Delete page"><i class="fa-solid fa-trash-can"></i></button>
           </div>
         </div>
       `;
@@ -2473,6 +2589,54 @@
       window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
     }
 
+    // PROFILE PIC UPLOAD FOR PAGE CARD
+    let currentUploadingSlugForProfile = '';
+
+    function triggerProfilePicUpload(slug) {
+      currentUploadingSlugForProfile = slug;
+      let input = document.getElementById('cardProfilePicInput');
+      if (!input) {
+        input = document.createElement('input');
+        input.type = 'file';
+        input.id = 'cardProfilePicInput';
+        input.accept = 'image/*';
+        input.style.display = 'none';
+        input.onchange = handleProfilePicSelected;
+        document.body.appendChild(input);
+      }
+      input.click();
+    }
+
+    async function handleProfilePicSelected(event) {
+      const file = event.target.files[0];
+      if (!file || !currentUploadingSlugForProfile) return;
+
+      const fd = new FormData();
+      fd.append('file', file);
+
+      try {
+        toast(`Uploading profile photo for /u/${currentUploadingSlugForProfile}…`, 'info');
+        const r = await fetch(API + `/api/user/pages/${encodeURIComponent(currentUploadingSlugForProfile)}/profile-pic`, {
+          method: 'POST',
+          credentials: 'include',
+          body: fd
+        });
+        const j = await r.json();
+        if (j.status === 'ok') {
+          toast(`Updated profile photo for /u/${currentUploadingSlugForProfile} ✓`, 'ok');
+          loadUserPages();
+          if (currentActiveSlug === currentUploadingSlugForProfile) {
+            loadImages();
+          }
+        } else {
+          toast(j.message || 'Upload failed', 'err');
+        }
+      } catch (e) {
+        toast('Profile photo upload failed', 'err');
+      }
+      event.target.value = '';
+    }
+
     // DUPLICATE PAGE FUNCTIONS
     function openDuplicatePageModal(slug, name) {
       document.getElementById('dupSourceSlug').value = slug;
@@ -2585,46 +2749,76 @@
       } catch (e) { toast('Failed to load images', 'err'); }
     }
 
-    // File select
-    function handleFileSelect(e) { const f = e.target.files[0]; if (f) previewUpload(f); }
-    function handleDrop(e) {
-      e.preventDefault(); document.getElementById('uploadZone').classList.remove('drag');
-      const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) previewUpload(f);
+    // File select (Multiple upload supported)
+    let pendingFiles = [];
+
+    function handleFileSelect(e) {
+      const files = Array.from(e.target.files);
+      if (files.length) previewUpload(files);
     }
-    function previewUpload(file) {
-      pendingFile = file;
+
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('uploadZone').classList.remove('drag');
+      const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+      if (files.length) previewUpload(files);
+    }
+
+    function previewUpload(files) {
+      pendingFiles = files;
       const prev = document.getElementById('uploadPreview');
-      const img = document.getElementById('uploadPreviewImg');
+      const thumbs = document.getElementById('uploadPreviewThumbnails');
       const name = document.getElementById('uploadPreviewName');
       const btn = document.getElementById('uploadBtn');
-      img.src = URL.createObjectURL(file);
-      name.textContent = file.name + ' — ' + (file.size / 1024).toFixed(1) + ' KB';
+
+      let totalBytes = 0;
+      thumbs.innerHTML = files.map(file => {
+        totalBytes += file.size;
+        const blobUrl = URL.createObjectURL(file);
+        return `<div style="position:relative;width:100%;height:70px;border-radius:8px;overflow:hidden;border:1px solid var(--border2);" title="${file.name}"><img src="${blobUrl}" style="width:100%;height:100%;object-fit:cover;"/></div>`;
+      }).join('');
+
+      const totalMb = (totalBytes / (1024 * 1024)).toFixed(2);
+      name.textContent = `បានជ្រើសរើស ${files.length} រូបភាព — ទំហំសរុប ${totalMb} MB`;
       prev.style.display = 'block';
       btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Upload & Add ${files.length} Images to Page`;
     }
 
     async function doUploadAndAdd() {
-      if (!pendingFile) { toast('No file selected', 'err'); return; }
+      if (!pendingFiles || !pendingFiles.length) { toast('No files selected', 'err'); return; }
       const btn = document.getElementById('uploadBtn');
       const stat = document.getElementById('uploadStatus');
-      btn.innerHTML = '<span class="spin"></span> Uploading…'; btn.disabled = true;
-      const fd = new FormData(); fd.append('file', pendingFile);
+      btn.innerHTML = `<span class="spin"></span> Uploading ${pendingFiles.length} images…`;
+      btn.disabled = true;
+
+      const fd = new FormData();
+      pendingFiles.forEach(file => fd.append('files', file));
+
       try {
-        const r = await fetch(API + '/api/admin/images/upload', { method: 'POST', credentials: 'include', body: fd });
+        const r = await fetch(API + '/api/admin/images/upload-multiple', {
+          method: 'POST',
+          credentials: 'include',
+          body: fd
+        });
         const j = await r.json();
         if (j.status === 'ok') {
-          // auto-add the URL to images list
-          const r2 = await fetch(API + '/api/admin/images/add', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: j.url }) });
-          const j2 = await r2.json();
-          toast(`Image uploaded & added as #${j2.index} ✓`, 'ok');
+          toast(`បាន Upload ${j.count} រូបភាពដោយជោគជ័យ! ✓`, 'ok');
           stat.textContent = '';
-          pendingFile = null;
+          pendingFiles = [];
           document.getElementById('uploadPreview').style.display = 'none';
           document.getElementById('fileInput').value = '';
+          btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Upload & Add to Page';
+          btn.disabled = true;
           loadImages();
-        } else { toast(j.message, 'err'); }
-      } catch (e) { toast('Upload failed', 'err'); }
-      btn.innerHTML = '⬆️ Upload & Add to Page'; btn.disabled = false;
+        } else {
+          toast(j.message || 'Upload failed', 'err');
+          btn.disabled = false;
+        }
+      } catch (e) {
+        toast('Upload failed', 'err');
+        btn.disabled = false;
+      }
     }
 
     async function addByUrl() {
@@ -2816,89 +3010,414 @@
     }
 
     async function uploadNewImageForSection(fileInput, sectionName) {
-      const file = fileInput.files[0];
-      if (!file) return;
+      const files = Array.from(fileInput.files);
+      if (!files.length) return;
       const fd = new FormData();
-      fd.append('file', file);
+      files.forEach(file => fd.append('files', file));
       try {
-        toast(`Uploading new image for ${sectionName || 'section'}…`, 'info');
-        const r = await fetch(API + '/api/admin/images/upload', { method: 'POST', credentials: 'include', body: fd });
+        toast(`Uploading ${files.length} images for ${sectionName || 'section'}…`, 'info');
+        const r = await fetch(API + '/api/admin/images/upload-multiple', { method: 'POST', credentials: 'include', body: fd });
         const j = await r.json();
-        if (j.status === 'ok') {
-          const r2 = await fetch(API + '/api/admin/images/add', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: j.url }) });
-          const j2 = await r2.json();
-          if (j2.status === 'ok') {
-            const newIdx = j2.index;
+        if (j.status === 'ok' && j.results && j.results.length > 0) {
+          const r3 = await fetch(API + '/api/admin/config', { credentials: 'include' });
+          const j3 = await r3.json();
+          currentConfig = j3.data;
+          const firstResult = j.results[0];
+          const newIdx = firstResult.index;
 
-            if (sectionName === 'scrapbook') {
-              document.getElementById('sb-p0').value = newIdx;
-              previewSlot('sb', 0, newIdx);
-              await saveScrapbook();
-              toast(`Image uploaded & displayed on Scrapbook (sb-scene) ✓`, 'ok');
-            } else if (sectionName === 'title') {
-              document.getElementById('t-photo-l').value = newIdx;
-              previewSlot('tl', 0, newIdx);
-              await saveTitlePhotos();
-              toast(`Image uploaded & displayed on Title screen (t-photol) ✓`, 'ok');
-            } else if (sectionName === 'scene') {
-              document.getElementById('scene-photo-s3').value = newIdx;
-              previewSlot('s3', 0, newIdx);
-              await saveScenePhotos();
-              toast(`Image uploaded & displayed on Indo Strip (indo-strip) ✓`, 'ok');
-            } else if (sectionName === 'polaroids') {
-              const input0 = document.getElementById('pslot-idx-0');
-              if (input0) input0.value = newIdx;
-              previewSlot('p', 0, newIdx);
-              await savePolaroids();
-              toast(`Image uploaded & displayed on polTrack Carousel ✓`, 'ok');
-            } else if (sectionName === 'gallery') {
-              const input0 = document.getElementById('gslot-idx-0');
-              if (input0) input0.value = newIdx;
-              previewSlot('g', 0, newIdx);
-              await saveGallery();
-              toast(`Image uploaded & displayed on Gallery grid ✓`, 'ok');
-            } else {
-              toast(`Image uploaded as #${newIdx} ✓`, 'ok');
-            }
-            loadImages();
-          } else toast(j2.message, 'err');
-        } else toast(j.message, 'err');
+          if (sectionName === 'scrapbook') {
+            const input0 = document.getElementById('sb-p-idx-0');
+            if (input0) input0.value = newIdx;
+            previewSlot('sb', 0, newIdx);
+            triggerRealtimeSave('scrapbook');
+            toast(`Uploaded ${j.count} images & added to Scrapbook (sb-scene) ✓`, 'ok');
+          } else if (sectionName === 'title') {
+            const input0 = document.getElementById('t-photo-idx-0');
+            if (input0) input0.value = newIdx;
+            previewSlot('tl', 0, newIdx);
+            triggerRealtimeSave('title');
+            toast(`Uploaded ${j.count} images & added to Title screen ✓`, 'ok');
+          } else if (sectionName === 'scene') {
+            const input0 = document.getElementById('scene-photo-s3');
+            if (input0) input0.value = newIdx;
+            previewSlot('s3', 0, newIdx);
+            triggerRealtimeSave('scene');
+            toast(`Uploaded ${j.count} images & added to Indo Strip ✓`, 'ok');
+          } else if (sectionName === 'polaroids') {
+            const input0 = document.getElementById('pslot-idx-0');
+            if (input0) input0.value = newIdx;
+            previewSlot('p', 0, newIdx);
+            triggerRealtimeSave('polaroids');
+            toast(`Uploaded ${j.count} images & added to polTrack Carousel ✓`, 'ok');
+          } else if (sectionName === 'gallery') {
+            const input0 = document.getElementById('gslot-idx-0');
+            if (input0) input0.value = newIdx;
+            previewSlot('g', 0, newIdx);
+            triggerRealtimeSave('gallery');
+            toast(`Uploaded ${j.count} images & added to Gallery ✓`, 'ok');
+          } else {
+            toast(`Uploaded ${j.count} images starting at #${newIdx} ✓`, 'ok');
+          }
+          loadImages();
+        } else { toast(j.message || 'Upload failed', 'err'); }
       } catch (e) {
         toast('Upload failed', 'err');
       }
+      fileInput.value = '';
     }
 
     async function uploadAndAssignSlot(fileInput, targetInputId, previewImgId) {
-      const file = fileInput.files[0];
-      if (!file) return;
+      const files = Array.from(fileInput.files);
+      if (!files.length) return;
       const fd = new FormData();
-      fd.append('file', file);
+      files.forEach(file => fd.append('files', file));
       try {
-        toast('Uploading image…', 'info');
-        const r = await fetch(API + '/api/admin/images/upload', { method: 'POST', credentials: 'include', body: fd });
+        toast(`Uploading ${files.length} images…`, 'info');
+        const r = await fetch(API + '/api/admin/images/upload-multiple', { method: 'POST', credentials: 'include', body: fd });
         const j = await r.json();
-        if (j.status === 'ok') {
-          const r2 = await fetch(API + '/api/admin/images/add', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: j.url }) });
-          const j2 = await r2.json();
-          if (j2.status === 'ok') {
-            const targetInput = document.getElementById(targetInputId);
-            if (targetInput) {
-              targetInput.value = j2.index;
-            }
-            const prevImg = document.getElementById(previewImgId);
-            if (prevImg) {
-              prevImg.src = j2.url;
-            }
-            toast(`Image uploaded & set as #${j2.index} ✓`, 'ok');
-            loadImages();
-          } else {
-            toast(j2.message, 'err');
+        if (j.status === 'ok' && j.results && j.results.length > 0) {
+          const firstResult = j.results[0];
+          const targetInput = document.getElementById(targetInputId);
+          if (targetInput) {
+            targetInput.value = firstResult.index;
           }
-        } else {
-          toast(j.message, 'err');
-        }
+          if (previewImgId) {
+            const prev = document.getElementById(previewImgId);
+            if (prev) prev.src = firstResult.url;
+          }
+          toast(`Uploaded ${j.count} images & assigned #${firstResult.index} to slot ✓`, 'ok');
+          loadImages();
+        } else { toast(j.message || 'Upload failed', 'err'); }
       } catch (e) {
         toast('Upload failed', 'err');
+      }
+      fileInput.value = '';
+    }
+
+    // ─── REALTIME AUTO-SAVE & LIVE PREVIEW SYSTEM ──────────────────────────────
+    let autoSaveTimers = {};
+
+    function triggerRealtimeSave(sectionName) {
+      if (sectionName === 'polaroids') {
+        syncPolaroidInputsToConfig();
+        updatePolaroidPreview();
+      } else if (sectionName === 'scrapbook') {
+        syncScrapbookInputsToConfig();
+        updateScrapbookPreview();
+      } else if (sectionName === 'title') {
+        syncTitleInputsToConfig();
+        updateTitlePreview();
+      } else if (sectionName === 'scene') {
+        syncSceneInputsToConfig();
+        updateScenePreview();
+      } else if (sectionName === 'gallery') {
+        syncGalleryInputsToConfig();
+        updateGalleryPreview();
+      }
+
+      showAutoSaveBadge('saving');
+
+      if (autoSaveTimers[sectionName]) clearTimeout(autoSaveTimers[sectionName]);
+      autoSaveTimers[sectionName] = setTimeout(() => {
+        executeAutoSaveApi(sectionName);
+      }, 350);
+    }
+
+    async function executeAutoSaveApi(sectionName) {
+      try {
+        if (sectionName === 'polaroids') {
+          const cfg = currentConfig; if (!cfg) return;
+          await fetch(API + '/api/admin/polaroids', {
+            method: 'PUT', credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ polaroids: cfg.polaroids })
+          });
+        } else if (sectionName === 'scrapbook') {
+          const photos = currentConfig.scrapbook?.photos || [0, 1, 2, 3];
+          const stripText = document.getElementById('sb-strip-text')?.value?.trim() || 'Happy Birthday';
+          await fetch(API + '/api/admin/config', {
+            method: 'PUT', credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ scrapbook: { photos, stripText } })
+          });
+        } else if (sectionName === 'title') {
+          await fetch(API + '/api/admin/config', {
+            method: 'PUT', credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title_photos: currentConfig.title_photos || [0, 2] })
+          });
+        } else if (sectionName === 'scene') {
+          await fetch(API + '/api/admin/config', {
+            method: 'PUT', credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ scene_photos: currentConfig.scene_photos || { s2: 3, s3: 4, s7: 8 } })
+          });
+        } else if (sectionName === 'gallery') {
+          const cfg = currentConfig; if (!cfg) return;
+          await fetch(API + '/api/admin/gallery', {
+            method: 'PUT', credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ gallery: cfg.gallery })
+          });
+        }
+        showAutoSaveBadge('saved');
+      } catch (e) {
+        showAutoSaveBadge('error');
+      }
+    }
+
+    function showAutoSaveBadge(state) {
+      const el = document.getElementById('realtimeSaveIndicator');
+      if (!el) return;
+      if (state === 'saving') {
+        el.innerHTML = '<i class="fa-solid fa-sync fa-spin"></i> Saving...';
+        el.style.background = 'rgba(255, 193, 7, 0.15)';
+        el.style.color = '#ffc107';
+        el.style.border = '1px solid rgba(255, 193, 7, 0.3)';
+      } else if (state === 'saved') {
+        el.innerHTML = '<i class="fa-solid fa-bolt"></i> Realtime Auto-Saved ✓';
+        el.style.background = 'rgba(46, 213, 115, 0.15)';
+        el.style.color = '#2ed573';
+        el.style.border = '1px solid rgba(46, 213, 115, 0.3)';
+      } else if (state === 'error') {
+        el.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Save failed';
+        el.style.background = 'rgba(255, 77, 79, 0.15)';
+        el.style.color = '#ff4d4f';
+        el.style.border = '1px solid rgba(255, 77, 79, 0.3)';
+      }
+    }
+
+    // ─── HIDE & SHOW LIVE PREVIEWS SYSTEM ──────────────────────────────────────
+    let previewVisibility = {
+      polaroids: true,
+      scrapbook: true,
+      title: true,
+      scene: true,
+      gallery: true
+    };
+
+    function toggleSectionPreview(sectionName) {
+      previewVisibility[sectionName] = !previewVisibility[sectionName];
+      const isVisible = previewVisibility[sectionName];
+      const card = document.getElementById(`previewCard-${sectionName}`);
+      const btn = document.getElementById(`previewToggleBtn-${sectionName}`);
+
+      if (card) {
+        card.style.display = isVisible ? 'block' : 'none';
+      }
+      if (btn) {
+        btn.innerHTML = isVisible
+          ? '<i class="fa-solid fa-eye-slash"></i> Hide Live Preview'
+          : '<i class="fa-solid fa-eye"></i> Show Live Preview';
+      }
+      toast(isVisible ? `Showed ${sectionName} preview ✓` : `Hidden ${sectionName} preview ✓`, 'info');
+    }
+
+    // ─── LIVE SCENE PREVIEW GENERATORS ──────────────────────────────────────────
+    function updatePolaroidPreview() {
+      const container = document.getElementById('preview-polaroids');
+      if (!container || !currentConfig) return;
+      const imgs = currentConfig.images || [];
+      const polaroids = currentConfig.polaroids || [];
+      const isVis = previewVisibility.polaroids;
+
+      container.innerHTML = `
+        <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span><i class="fa-solid fa-eye"></i> LIVE PREVIEW — polTrack (S5 Polaroid Carousel)</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="btn btn-ghost btn-sm" id="previewToggleBtn-polaroids" onclick="toggleSectionPreview('polaroids')" style="padding:3px 10px;font-size:11px;">
+              <i class="fa-solid ${isVis ? 'fa-eye-slash' : 'fa-eye'}"></i> ${isVis ? 'Hide Live Preview' : 'Show Live Preview'}
+            </button>
+            <span class="badge" style="font-size:10px;background:rgba(232,64,106,0.15);color:var(--rose-mid);">${polaroids.length} Cards</span>
+          </div>
+        </div>
+        <div id="previewCard-polaroids" style="display:${isVis ? 'block' : 'none'};">
+          <div style="display:flex;gap:14px;overflow-x:auto;padding:12px 6px;scroll-snap-type:x mandatory;">
+            ${polaroids.map((p, i) => `
+              <div style="flex-shrink:0;width:130px;background:#fff;padding:8px 8px 12px;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,0.3);transform:rotate(${i % 2 === 0 ? '-2deg' : '2deg'});transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05) rotate(0deg)'" onmouseout="this.style.transform='rotate(${i % 2 === 0 ? '-2deg' : '2deg'})'">
+                <div style="width:114px;height:114px;overflow:hidden;border-radius:4px;background:#eee;">
+                  <img src="${imgs[p.index] || ''}" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%23eee\\'/></svg>'"/>
+                </div>
+                <div style="font-size:11px;font-weight:700;color:#222;margin-top:6px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(p.caption)}">${esc(p.caption) || 'No caption'}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateScrapbookPreview() {
+      const container = document.getElementById('preview-scrapbook');
+      if (!container || !currentConfig) return;
+      const imgs = currentConfig.images || [];
+      const sb = currentConfig.scrapbook || { photos: [0, 1, 2, 3], stripText: 'Happy Birthday' };
+      const photos = sb.photos || [0, 1, 2, 3];
+      const isVis = previewVisibility.scrapbook;
+
+      container.innerHTML = `
+        <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span><i class="fa-solid fa-eye"></i> LIVE PREVIEW — sb-scene (S0 Scrapbook)</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="btn btn-ghost btn-sm" id="previewToggleBtn-scrapbook" onclick="toggleSectionPreview('scrapbook')" style="padding:3px 10px;font-size:11px;">
+              <i class="fa-solid ${isVis ? 'fa-eye-slash' : 'fa-eye'}"></i> ${isVis ? 'Hide Live Preview' : 'Show Live Preview'}
+            </button>
+            <span class="badge" style="font-size:10px;background:rgba(201,150,58,0.15);color:#d4af37;">Paper Strip & Photos</span>
+          </div>
+        </div>
+        <div id="previewCard-scrapbook" style="display:${isVis ? 'block' : 'none'};">
+          <div style="background:linear-gradient(135deg,rgba(40,20,30,0.8),rgba(20,15,25,0.9));border:1px solid var(--border2);border-radius:14px;padding:16px;text-align:center;">
+            <div style="display:inline-block;background:linear-gradient(135deg,#e8406a,#ff6b8b);color:#fff;padding:6px 20px;border-radius:20px;font-weight:800;font-size:13px;box-shadow:0 4px 12px rgba(232,64,106,0.3);margin-bottom:14px;">
+              <i class="fa-solid fa-ribbon"></i> ${esc(sb.stripText || 'Happy Birthday')}
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;">
+              ${photos.map((idx, i) => `
+                <div style="background:#fff;padding:6px 6px 8px;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,0.3);">
+                  <img src="${imgs[idx] || ''}" style="width:100%;height:80px;object-fit:cover;border-radius:4px;display:block;" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%23eee\\'/></svg>'"/>
+                  <div style="font-size:10px;color:#555;font-weight:700;margin-top:4px;">Photo #${i+1}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateTitlePreview() {
+      const container = document.getElementById('preview-title');
+      if (!container || !currentConfig) return;
+      const imgs = currentConfig.images || [];
+      const tp = currentConfig.title_photos || [0, 2];
+      const name = currentConfig.name || 'Friend';
+      const isVis = previewVisibility.title;
+
+      container.innerHTML = `
+        <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span><i class="fa-solid fa-eye"></i> LIVE PREVIEW — Title Screen (S1 Background Photos)</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="btn btn-ghost btn-sm" id="previewToggleBtn-title" onclick="toggleSectionPreview('title')" style="padding:3px 10px;font-size:11px;">
+              <i class="fa-solid ${isVis ? 'fa-eye-slash' : 'fa-eye'}"></i> ${isVis ? 'Hide Live Preview' : 'Show Live Preview'}
+            </button>
+            <span class="badge badge-rose">Background Banner</span>
+          </div>
+        </div>
+        <div id="previewCard-title" style="display:${isVis ? 'block' : 'none'};">
+          <div style="position:relative;background:linear-gradient(135deg,#1f0c18,#0d050a);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;align-items:center;justify-content:space-around;overflow:hidden;gap:12px;flex-wrap:wrap;">
+            <div style="text-align:center;z-index:2;">
+              <div style="font-size:11px;color:var(--rose-mid);font-weight:800;letter-spacing:0.1em;text-transform:uppercase;">Happy Birthday</div>
+              <div style="font-size:22px;font-weight:900;color:#fff;margin:4px 0;"><i class="fa-solid fa-crown" style="color:#d4af37;"></i> ${esc(name)}</div>
+            </div>
+            <div style="display:flex;gap:12px;z-index:2;">
+              <div style="width:75px;height:95px;border-radius:8px;overflow:hidden;border:2px solid var(--rose);box-shadow:0 4px 12px rgba(0,0,0,0.4);">
+                <img src="${imgs[tp[0] ?? 0] || ''}" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%23eee\\'/></svg>'"/>
+              </div>
+              <div style="width:75px;height:95px;border-radius:8px;overflow:hidden;border:2px solid var(--rose);box-shadow:0 4px 12px rgba(0,0,0,0.4);">
+                <img src="${imgs[tp[1] ?? 2] || ''}" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%23eee\\'/></svg>'"/>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateScenePreview() {
+      const container = document.getElementById('preview-scene');
+      if (!container || !currentConfig) return;
+      const imgs = currentConfig.images || [];
+      const sc = currentConfig.scene_photos || { s2: 3, s3: 4, s7: 8 };
+      const isVis = previewVisibility.scene;
+
+      container.innerHTML = `
+        <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span><i class="fa-solid fa-eye"></i> LIVE PREVIEW — Letter & Finale Photos (S2, S3, S7)</span>
+          <button class="btn btn-ghost btn-sm" id="previewToggleBtn-scene" onclick="toggleSectionPreview('scene')" style="padding:3px 10px;font-size:11px;">
+            <i class="fa-solid ${isVis ? 'fa-eye-slash' : 'fa-eye'}"></i> ${isVis ? 'Hide Live Preview' : 'Show Live Preview'}
+          </button>
+        </div>
+        <div id="previewCard-scene" style="display:${isVis ? 'block' : 'none'};">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
+            <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:12px;text-align:center;">
+              <div style="font-size:11px;font-weight:700;color:var(--rose-mid);margin-bottom:6px;">English Letter (S2)</div>
+              <img src="${imgs[sc.s2 ?? 3] || ''}" style="width:100%;height:90px;object-fit:cover;border-radius:8px;" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%23eee\\'/></svg>'"/>
+            </div>
+            <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:12px;text-align:center;">
+              <div style="font-size:11px;font-weight:700;color:#d4af37;margin-bottom:6px;">Indo Strip (S3)</div>
+              <img src="${imgs[sc.s3 ?? 4] || ''}" style="width:100%;height:90px;object-fit:cover;border-radius:8px;" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%23eee\\'/></svg>'"/>
+            </div>
+            <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:12px;text-align:center;">
+              <div style="font-size:11px;font-weight:700;color:#2ed573;margin-bottom:6px;">Finale Photo (S7)</div>
+              <img src="${imgs[sc.s7 ?? 8] || ''}" style="width:100%;height:90px;object-fit:cover;border-radius:8px;" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%23eee\\'/></svg>'"/>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateGalleryPreview() {
+      const container = document.getElementById('preview-gallery');
+      if (!container || !currentConfig) return;
+      const imgs = currentConfig.images || [];
+      const gallery = currentConfig.gallery || [];
+      const isVis = previewVisibility.gallery;
+
+      container.innerHTML = `
+        <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span><i class="fa-solid fa-eye"></i> LIVE PREVIEW — Gallery Grid (S4 Layout)</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="btn btn-ghost btn-sm" id="previewToggleBtn-gallery" onclick="toggleSectionPreview('gallery')" style="padding:3px 10px;font-size:11px;">
+              <i class="fa-solid ${isVis ? 'fa-eye-slash' : 'fa-eye'}"></i> ${isVis ? 'Hide Live Preview' : 'Show Live Preview'}
+            </button>
+            <span class="badge badge-rose">${gallery.length} Slots</span>
+          </div>
+        </div>
+        <div id="previewCard-gallery" style="display:${isVis ? 'block' : 'none'};">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:12px;">
+            ${gallery.map((g, i) => `
+              <div style="position:relative;border-radius:10px;overflow:hidden;border:${i === 0 ? '2px solid var(--rose)' : '1px solid var(--border2)'};aspect-ratio:1;">
+                <img src="${imgs[g.index] || ''}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%23eee\\'/></svg>'"/>
+                <div style="position:absolute;bottom:4px;left:4px;background:rgba(0,0,0,0.75);color:#fff;font-size:9px;padding:2px 5px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90%;">
+                  ${g.icon || '🌸'} ${esc(g.caption) || `Slot ${i+1}`}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ─── FULL PAGE LIVE PREVIEW MODAL FUNCTIONS ─────────────────────────────────
+    function openLivePagePreviewModal() {
+      const modal = document.getElementById('livePagePreviewModal');
+      const iframe = document.getElementById('livePageIframe');
+      const titleName = document.getElementById('previewPageTitleName');
+      if (titleName) titleName.textContent = currentConfig?.name || currentActiveSlug || 'Birthday Page';
+      const previewUrl = window.location.origin + '/u/' + encodeURIComponent(currentActiveSlug || 'candy');
+      iframe.src = previewUrl;
+      modal.style.display = 'flex';
+    }
+
+    function closeLivePagePreviewModal() {
+      const modal = document.getElementById('livePagePreviewModal');
+      const iframe = document.getElementById('livePageIframe');
+      iframe.src = '';
+      modal.style.display = 'none';
+    }
+
+    function setIframeDevice(device) {
+      const iframe = document.getElementById('livePageIframe');
+      if (!iframe) return;
+      if (device === 'mobile') {
+        iframe.style.width = '395px';
+      } else {
+        iframe.style.width = '100%';
+      }
+    }
+
+    function refreshLiveIframe() {
+      const iframe = document.getElementById('livePageIframe');
+      if (iframe && iframe.src) {
+        const currentSrc = iframe.src;
+        iframe.src = '';
+        setTimeout(() => { iframe.src = currentSrc; }, 50);
       }
     }
 
@@ -2908,20 +3427,18 @@
         const j = await r.json();
         currentConfig = j.data;
 
-        // 1. polTrack (Polaroid Carousel S5)
         renderPolaroidSlots();
-
-        // 2. sb-scene (Scrapbook S0)
         renderScrapbookSlots();
-
-        // 3. t-photol & t-photor (Title S1)
         renderTitleSlots();
-
-        // 4. Indo Strip, Finale & Letter (S2, S3, S7)
         renderSceneSlots();
-
-        // 5. Gallery S4
         renderGallerySlots();
+
+        // Update all Live Scene Previews
+        updatePolaroidPreview();
+        updateScrapbookPreview();
+        updateTitlePreview();
+        updateScenePreview();
+        updateGalleryPreview();
       } catch (e) { toast('Failed to load slots', 'err'); }
     }
 
@@ -2940,16 +3457,16 @@
         <div style="flex:1;min-width:180px;">
           <div style="font-size:12px;font-weight:700;color:var(--rose-mid);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
             <span>polTrack Card ${i + 1}</span>
-            ${polaroids.length > 1 ? `<button class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:11px;color:#ff4d4f;" onclick="deletePolaroidSlot(${i})">🗑️ លុប Slot</button>` : ''}
+            ${polaroids.length > 1 ? `<button class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:11px;color:#ff4d4f;" onclick="deletePolaroidSlot(${i})"><i class="fa-solid fa-trash-can"></i> លុប Slot</button>` : ''}
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <label style="font-size:12px;color:var(--text2);">រូបភាព #</label>
-            <input type="number" min="0" value="${p.index}" class="form-input" style="width:70px;padding:6px 10px;" id="pslot-idx-${i}" oninput="previewSlot('p',${i},this.value)"/>
-            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;font-size:12px;" onclick="openImagePicker('pslot-idx-${i}', 'pslot-prev-${i}', 'p', ${i})">🖼️ ជ្រើសរើស</button>
-            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;font-size:12px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+            <input type="number" min="0" value="${p.index}" class="form-input" style="width:70px;padding:6px 10px;" id="pslot-idx-${i}" oninput="previewSlot('p',${i},this.value);triggerRealtimeSave('polaroids')"/>
+            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;font-size:12px;" onclick="openImagePicker('pslot-idx-${i}', 'pslot-prev-${i}', 'p', ${i})"><i class="fa-solid fa-image"></i> ជ្រើសរើស</button>
+            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;font-size:12px;" onclick="this.nextElementSibling.click()"><i class="fa-solid fa-folder-open"></i> Upload</button>
             <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'pslot-idx-${i}', 'pslot-prev-${i}')"/>
             <label style="font-size:12px;color:var(--text2);margin-left:4px;">ចំណងជើង</label>
-            <input type="text" value="${esc(p.caption)}" class="form-input" style="flex:1;min-width:140px;padding:6px 10px;" id="pslot-cap-${i}"/>
+            <input type="text" value="${esc(p.caption)}" class="form-input" style="flex:1;min-width:140px;padding:6px 10px;" id="pslot-cap-${i}" oninput="triggerRealtimeSave('polaroids')"/>
           </div>
         </div>
       </div>
@@ -2975,7 +3492,7 @@
       const newIdx = currentConfig.polaroids.length + 1;
       currentConfig.polaroids.push({ index: 0, caption: `polTrack Card ${newIdx}` });
       renderPolaroidSlots();
-      savePolaroids();
+      triggerRealtimeSave('polaroids');
     }
 
     function deletePolaroidSlot(i) {
@@ -2987,7 +3504,7 @@
       }
       currentConfig.polaroids.splice(i, 1);
       renderPolaroidSlots();
-      savePolaroids();
+      triggerRealtimeSave('polaroids');
     }
 
     function renderScrapbookSlots() {
@@ -3005,14 +3522,14 @@
         <img src="${imgs[imgIdx] || ''}" style="width:58px;height:58px;object-fit:cover;border-radius:8px;" id="sbslot-prev-${i}"/>
         <div style="flex:1;min-width:140px;">
           <div style="font-size:12px;font-weight:700;color:var(--rose-mid);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;">
-            <span>Polaroid ${i + 1} ${i === 0 ? '(Name ♡)' : i === 1 ? '(Happy Birthday 🎂)' : i === 2 ? '(Date ✨)' : ''}</span>
-            ${photos.length > 1 ? `<button class="btn btn-ghost btn-sm" style="padding:2px 6px;font-size:11px;color:#ff4d4f;" onclick="deleteScrapbookSlot(${i})">🗑️ លុប</button>` : ''}
+            <span>Polaroid ${i + 1} ${i === 0 ? '(Name ♡)' : i === 1 ? '(Happy Birthday <i class="fa-solid fa-cake-candles"></i>)' : i === 2 ? '(Date <i class="fa-solid fa-wand-magic-sparkles"></i>)' : ''}</span>
+            ${photos.length > 1 ? `<button class="btn btn-ghost btn-sm" style="padding:2px 6px;font-size:11px;color:#ff4d4f;" onclick="deleteScrapbookSlot(${i})"><i class="fa-solid fa-trash-can"></i> លុប</button>` : ''}
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <label style="font-size:11px;color:var(--text3);">រូបភាព #</label>
-            <input type="number" min="0" value="${imgIdx}" class="form-input" style="width:65px;padding:4px 8px;" id="sb-p-idx-${i}" oninput="previewSlot('sb',${i},this.value)"/>
-            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="openImagePicker('sb-p-idx-${i}', 'sbslot-prev-${i}', 'sb', ${i})">🖼️ ជ្រើសរើស</button>
-            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+            <input type="number" min="0" value="${imgIdx}" class="form-input" style="width:65px;padding:4px 8px;" id="sb-p-idx-${i}" oninput="previewSlot('sb',${i},this.value);triggerRealtimeSave('scrapbook')"/>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="openImagePicker('sb-p-idx-${i}', 'sbslot-prev-${i}', 'sb', ${i})"><i class="fa-solid fa-image"></i> ជ្រើសរើស</button>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()"><i class="fa-solid fa-folder-open"></i> Upload</button>
             <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'sb-p-idx-${i}', 'sbslot-prev-${i}')"/>
           </div>
         </div>
@@ -3029,6 +3546,10 @@
         if (!currentConfig.scrapbook) currentConfig.scrapbook = {};
         currentConfig.scrapbook.photos = inputs.map(inp => parseInt(inp.value) || 0);
       }
+      const stripText = document.getElementById('sb-strip-text')?.value?.trim();
+      if (stripText !== undefined && currentConfig.scrapbook) {
+        currentConfig.scrapbook.stripText = stripText;
+      }
     }
 
     function addNewScrapbookSlot() {
@@ -3038,7 +3559,7 @@
       if (!currentConfig.scrapbook.photos) currentConfig.scrapbook.photos = [0, 1, 2, 3];
       currentConfig.scrapbook.photos.push(0);
       renderScrapbookSlots();
-      saveScrapbook();
+      triggerRealtimeSave('scrapbook');
     }
 
     function deleteScrapbookSlot(i) {
@@ -3050,7 +3571,7 @@
       }
       currentConfig.scrapbook.photos.splice(i, 1);
       renderScrapbookSlots();
-      saveScrapbook();
+      triggerRealtimeSave('scrapbook');
     }
 
     function syncTitleInputsToConfig() {
@@ -3076,13 +3597,13 @@
         <div style="flex:1;min-width:140px;">
           <div style="font-size:12px;font-weight:700;color:var(--rose-mid);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;">
             <span>${i === 0 ? 't-photol (Left Photo #1)' : i === 1 ? 't-photor (Right Photo #2)' : `Title Photo #${i + 1}`}</span>
-            ${tp.length > 1 ? `<button class="btn btn-ghost btn-sm" style="padding:2px 6px;font-size:11px;color:#ff4d4f;" onclick="deleteTitleSlot(${i})">🗑️ លុប</button>` : ''}
+            ${tp.length > 1 ? `<button class="btn btn-ghost btn-sm" style="padding:2px 6px;font-size:11px;color:#ff4d4f;" onclick="deleteTitleSlot(${i})"><i class="fa-solid fa-trash-can"></i> លុប</button>` : ''}
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <label style="font-size:11px;color:var(--text3);">រូបភាព #</label>
-            <input type="number" min="0" value="${imgIdx}" class="form-input" style="width:65px;padding:4px 8px;" id="t-photo-idx-${i}" oninput="previewSlot('tl',${i},this.value)"/>
-            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="openImagePicker('t-photo-idx-${i}', 'tlslot-prev-${i}', 'tl', ${i})">🖼️ ជ្រើសរើស</button>
-            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+            <input type="number" min="0" value="${imgIdx}" class="form-input" style="width:65px;padding:4px 8px;" id="t-photo-idx-${i}" oninput="previewSlot('tl',${i},this.value);triggerRealtimeSave('title')"/>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="openImagePicker('t-photo-idx-${i}', 'tlslot-prev-${i}', 'tl', ${i})"><i class="fa-solid fa-image"></i> ជ្រើសរើស</button>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()"><i class="fa-solid fa-folder-open"></i> Upload</button>
             <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 't-photo-idx-${i}', 'tlslot-prev-${i}')"/>
           </div>
         </div>
@@ -3096,7 +3617,7 @@
       if (!currentConfig.title_photos) currentConfig.title_photos = [0, 2];
       currentConfig.title_photos.push(0);
       renderTitleSlots();
-      saveTitlePhotos();
+      triggerRealtimeSave('title');
     }
 
     function deleteTitleSlot(i) {
@@ -3108,7 +3629,16 @@
       }
       currentConfig.title_photos.splice(i, 1);
       renderTitleSlots();
-      saveTitlePhotos();
+      triggerRealtimeSave('title');
+    }
+
+    function syncSceneInputsToConfig() {
+      if (!currentConfig) return;
+      currentConfig.scene_photos = {
+        s2: parseInt(document.getElementById('scene-photo-s2')?.value || 3),
+        s3: parseInt(document.getElementById('scene-photo-s3')?.value || 4),
+        s7: parseInt(document.getElementById('scene-photo-s7')?.value || 8),
+      };
     }
 
     function renderSceneSlots() {
@@ -3131,9 +3661,9 @@
           <div style="font-size:12px;font-weight:700;color:var(--rose-mid);margin-bottom:4px;">${slot.label}</div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <label style="font-size:11px;color:var(--text3);">រូបភាព #</label>
-            <input type="number" min="0" value="${sc[slot.key] ?? slot.defaultVal}" class="form-input" style="width:65px;padding:4px 8px;" id="scene-photo-${slot.key}" oninput="previewSlot('${slot.key}',0,this.value)"/>
-            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="openImagePicker('scene-photo-${slot.key}', '${slot.key}slot-prev-0', '${slot.key}', 0)">🖼️ ជ្រើសរើស</button>
-            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+            <input type="number" min="0" value="${sc[slot.key] ?? slot.defaultVal}" class="form-input" style="width:65px;padding:4px 8px;" id="scene-photo-${slot.key}" oninput="previewSlot('${slot.key}',0,this.value);triggerRealtimeSave('scene')"/>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="openImagePicker('scene-photo-${slot.key}', '${slot.key}slot-prev-0', '${slot.key}', 0)"><i class="fa-solid fa-image"></i> ជ្រើសរើស</button>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="this.nextElementSibling.click()"><i class="fa-solid fa-folder-open"></i> Upload</button>
             <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'scene-photo-${slot.key}', '${slot.key}slot-prev-0')"/>
           </div>
         </div>
@@ -3171,17 +3701,17 @@
         <div style="flex:1;min-width:180px;">
           <div style="font-size:12px;font-weight:700;color:var(--rose-mid);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
             <span>Slot ${i + 1} ${i === 0 ? '<span class="badge badge-rose">Big</span>' : ''}</span>
-            ${gallery.length > 1 ? `<button class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:11px;color:#ff4d4f;" onclick="deleteGallerySlot(${i})">🗑️ លុប Slot</button>` : ''}
+            ${gallery.length > 1 ? `<button class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:11px;color:#ff4d4f;" onclick="deleteGallerySlot(${i})"><i class="fa-solid fa-trash-can"></i> លុប Slot</button>` : ''}
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <label style="font-size:12px;color:var(--text2);">រូបភាព #</label>
-            <input type="number" min="0" value="${g.index}" class="form-input" style="width:70px;padding:6px 10px;" id="gslot-idx-${i}" oninput="previewSlot('g',${i},this.value)"/>
-            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;font-size:12px;" onclick="openImagePicker('gslot-idx-${i}', 'gslot-prev-${i}', 'g', ${i})">🖼️ ជ្រើសរើស</button>
-            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;font-size:12px;" onclick="this.nextElementSibling.click()">📁 Upload</button>
+            <input type="number" min="0" value="${g.index}" class="form-input" style="width:70px;padding:6px 10px;" id="gslot-idx-${i}" oninput="previewSlot('g',${i},this.value);triggerRealtimeSave('gallery')"/>
+            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;font-size:12px;" onclick="openImagePicker('gslot-idx-${i}', 'gslot-prev-${i}', 'g', ${i})"><i class="fa-solid fa-image"></i> ជ្រើសរើស</button>
+            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;font-size:12px;" onclick="this.nextElementSibling.click()"><i class="fa-solid fa-folder-open"></i> Upload</button>
             <input type="file" accept="image/*" style="display:none" onchange="uploadAndAssignSlot(this, 'gslot-idx-${i}', 'gslot-prev-${i}')"/>
             <label style="font-size:12px;color:var(--text2);margin-left:4px;">ចំណងជើង</label>
-            <input type="text" value="${esc(g.caption)}" class="form-input" style="flex:1;min-width:120px;padding:6px 10px;" id="gslot-cap-${i}"/>
-            <input type="text" value="${esc(g.icon)}" class="form-input" style="width:48px;padding:6px 6px;text-align:center;" id="gslot-ico-${i}" title="Icon emoji"/>
+            <input type="text" value="${esc(g.caption)}" class="form-input" style="flex:1;min-width:120px;padding:6px 10px;" id="gslot-cap-${i}" oninput="triggerRealtimeSave('gallery')"/>
+            <input type="text" value="${esc(g.icon)}" class="form-input" style="width:48px;padding:6px 6px;text-align:center;" id="gslot-ico-${i}" title="Icon emoji" oninput="triggerRealtimeSave('gallery')"/>
           </div>
         </div>
       </div>
@@ -3195,7 +3725,7 @@
       const newIdx = currentConfig.gallery.length + 1;
       currentConfig.gallery.push({ index: 0, caption: `Gallery Photo ${newIdx}`, icon: '🌸', big: false });
       renderGallerySlots();
-      saveGallery();
+      triggerRealtimeSave('gallery');
     }
 
     function deleteGallerySlot(i) {
@@ -3207,7 +3737,7 @@
       }
       currentConfig.gallery.splice(i, 1);
       renderGallerySlots();
-      saveGallery();
+      triggerRealtimeSave('gallery');
     }
 
     function previewSlot(type, i, idx) {
@@ -3223,66 +3753,13 @@
       if (type === 's7') prefix = 's7slot';
       const el = document.getElementById(prefix + '-prev-' + i);
       if (el && img) el.src = img;
-    }
 
-    async function saveScrapbook() {
-      if (!currentConfig) return;
-      syncScrapbookInputsToConfig();
-      const photos = currentConfig.scrapbook?.photos || [0, 1, 2, 3];
-      const stripText = document.getElementById('sb-strip-text')?.value?.trim() || 'Happy Birthday';
-      currentConfig.scrapbook = { photos, stripText };
-      const r = await fetch(API + '/api/admin/config', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scrapbook: { photos, stripText } }) });
-      const j = await r.json();
-      if (j.status === 'ok') toast('sb-scene Scrapbook saved ✓', 'ok');
-      else toast(j.message, 'err');
-    }
-
-    async function saveTitlePhotos() {
-      if (!currentConfig) return;
-      syncTitleInputsToConfig();
-      const newTp = currentConfig.title_photos || [0, 2];
-      const r = await fetch(API + '/api/admin/config', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title_photos: newTp }) });
-      const j = await r.json();
-      if (j.status === 'ok') toast('Title photos saved ✓', 'ok');
-      else toast(j.message, 'err');
-    }
-
-    async function saveScenePhotos() {
-      const scene_photos = {
-        s2: parseInt(document.getElementById('scene-photo-s2')?.value || 3),
-        s3: parseInt(document.getElementById('scene-photo-s3')?.value || 4),
-        s7: parseInt(document.getElementById('scene-photo-s7')?.value || 8),
-      };
-      const r = await fetch(API + '/api/admin/config', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scene_photos }) });
-      const j = await r.json();
-      if (j.status === 'ok') toast('Indo Strip & Finale photos saved ✓', 'ok');
-      else toast(j.message, 'err');
-    }
-
-    async function saveGallery() {
-      const cfg = currentConfig; if (!cfg) return;
-      const gallery = cfg.gallery.map((_, i) => ({
-        index: parseInt(document.getElementById('gslot-idx-' + i).value) || 0,
-        caption: document.getElementById('gslot-cap-' + i).value,
-        icon: document.getElementById('gslot-ico-' + i).value,
-        big: i === 0,
-      }));
-      const r = await fetch(API + '/api/admin/gallery', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ gallery }) });
-      const j = await r.json();
-      if (j.status === 'ok') toast('Gallery saved ✓', 'ok');
-      else toast(j.message, 'err');
-    }
-
-    async function savePolaroids() {
-      const cfg = currentConfig; if (!cfg) return;
-      const polaroids = cfg.polaroids.map((_, i) => ({
-        index: parseInt(document.getElementById('pslot-idx-' + i).value) || 0,
-        caption: document.getElementById('pslot-cap-' + i).value,
-      }));
-      const r = await fetch(API + '/api/admin/polaroids', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ polaroids }) });
-      const j = await r.json();
-      if (j.status === 'ok') toast('polTrack Polaroids saved ✓', 'ok');
-      else toast(j.message, 'err');
+      // Also trigger live scene preview refresh
+      if (type === 'p') updatePolaroidPreview();
+      if (type === 'sb') updateScrapbookPreview();
+      if (type === 'tl' || type === 'tr') updateTitlePreview();
+      if (type === 's2' || type === 's3' || type === 's7') updateScenePreview();
+      if (type === 'g') updateGalleryPreview();
     }
 
     // ─── WISHES ──────────────────────────────────────────────────────────────────
@@ -3359,9 +3836,9 @@
         grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text3);padding:24px;">មិនទាន់មានរូបភាពនៅឡើយទេ។ សូមចុច Upload រូបភាពថ្មី!</p>';
       } else {
         grid.innerHTML = imgs.map((url, i) => `
-        <div onclick="selectImageFromPicker(${i}, '${url.replace(/'/g, "\\'")}')" style="position:relative;border-radius:10px;overflow:hidden;border:2px solid var(--border2);cursor:pointer;aspect-ratio:1;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)';this.style.borderColor='var(--rose)'" onmouseout="this.style.transform='scale(1)';this.style.borderColor='var(--border2)'">
-          <img src="${url}" style="width:100%;height:100%;object-fit:cover;display:block;" />
-          <div style="position:absolute;bottom:4px;right:4px;background:rgba(0,0,0,0.8);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:8px;">#${i}</div>
+        <div class="picker-tile-item" onclick="selectImageFromPicker(${i}, '${url.replace(/'/g, "\\'")}')">
+          <img src="${url}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100\\' height=\\'100\\' fill=\\'%231a1118\\'/><text y=\\'55\\' x=\\'50\\' text-anchor=\\'middle\\' fill=\\'%23888\\' font-size=\\'14\\'>✕</text></svg>'" />
+          <span class="picker-tile-badge">#${i}</span>
         </div>
       `).join('');
       }
@@ -3436,7 +3913,7 @@
       <div class="footer-col brand-col">
         <div class="footer-logo"
           style="display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:#fff;margin-bottom:14px;">
-          <span class="logo-icon">🌸</span>
+          <span class="logo-icon"><i class="fa-solid fa-seedling"></i></span>
           <span class="logo-text">Birthday Scrapbook</span>
         </div>
         <p class="footer-desc" style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.65);margin-bottom:20px;">
@@ -3502,19 +3979,19 @@
           (ទំនាក់ទំនង)</h4>
         <div class="contact-item"
           style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:14px;">
-          <span class="contact-icon">✉️</span>
+          <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
           <p style="margin:0;">For support, please reach out via our social channels.</p>
         </div>
         <div class="contact-item info-badge"
           style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.7);">
-          <span class="contact-icon">ℹ️</span>
+          <span class="contact-icon"><i class="fa-solid fa-circle-info"></i></span>
           <p style="margin:0;">We offer 24/7 free custom celebration pages for the community.</p>
         </div>
       </div>
     </div>
     <div class="footer-bottom"
       style="max-width:1140px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);text-align:center;font-size:13px;color:rgba(255,255,255,0.45);">
-      <p style="margin:0;">Made with 💗 · Birthday Scrapbook Platform v3.0 · All rights reserved.</p>
+      <p style="margin:0;">Made with <i class="fa-solid fa-heart" style="color:var(--rose)"></i> · Birthday Scrapbook Platform v3.0 · All rights reserved.</p>
     </div>
   </footer>
 </body>

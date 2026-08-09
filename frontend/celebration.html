@@ -1871,26 +1871,26 @@
   <div id="apiDot" title="Backend connection"></div>
 
   <!-- Admin button -->
-  <button id="wishBtn" onclick="window.location.href='/admin'">🔐 Admin</button>
+  <button id="wishBtn" onclick="window.location.href='/admin'"><i class="fa-solid fa-lock"></i> Admin</button>
 
   <!-- Countdown bar -->
-  <div id="cdBar">🌸 Loading countdown…</div>
+  <div id="cdBar"><i class="fa-solid fa-hourglass-half"></i> Loading countdown…</div>
 
   <!-- QR Code button -->
-  <button id="qrBtn" onclick="toggleQrModal()">📱 Scan QR</button>
+  <button id="qrBtn" onclick="toggleQrModal()"><i class="fa-solid fa-mobile-screen"></i> Scan QR</button>
 
   <!-- QR Code Modal -->
   <div id="qrModal" class="qr-modal-bg" onclick="if(event.target===this)toggleQrModal()">
     <div class="qr-modal-box">
-      <button class="qr-modal-close" onclick="toggleQrModal()">✕</button>
-      <span style="font-size:36px;display:block;margin-bottom:6px;">📱</span>
+      <button class="qr-modal-close" onclick="toggleQrModal()"><i class="fa-solid fa-xmark"></i></button>
+      <span style="font-size:36px;display:block;margin-bottom:6px;"><i class="fa-solid fa-qrcode"></i></span>
       <div class="qr-modal-title">Scan QR Code</div>
-      <p class="qr-modal-sub">Scan with your smartphone camera to open this birthday celebration page on your phone! 🌸</p>
+      <p class="qr-modal-sub">Scan with your smartphone camera to open this birthday celebration page on your phone!</p>
       <div class="qr-img-wrap">
         <img id="qrModalImg" src="" alt="QR Code"/>
       </div>
       <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;">
-        <button class="qr-modal-btn" onclick="navigator.clipboard.writeText(location.href);alert('Celebration page link copied! 🌸')">📋 Copy Link</button>
+        <button class="qr-modal-btn" onclick="navigator.clipboard.writeText(location.href);alert('Celebration page link copied!')"><i class="fa-solid fa-copy"></i> Copy Link</button>
         <button class="qr-modal-btn sec" onclick="toggleQrModal()">Close</button>
       </div>
     </div>

@@ -1257,13 +1257,13 @@
 
   <!-- NAV -->
   <nav class="topnav">
-    <a href="/" class="topnav-logo">🌸 Scrapbook</a>
-    <button class="mobile-menu-toggle" id="profileMenuBtn" onclick="toggleProfileMenu()" aria-label="Toggle Menu">☰</button>
+    <a href="/" class="topnav-logo"><i class="fa-solid fa-seedling"></i> Scrapbook</a>
+    <button class="mobile-menu-toggle" id="profileMenuBtn" onclick="toggleProfileMenu()" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
     <div class="topnav-links" id="profileNavLinks">
       <a href="/">Home</a>
-      <a href="/admin" class="owner-only-inline" style="display:none;">👑 Admin Dashboard</a>
-      <a href="#" onclick="doLogoutUser(event)" class="owner-only-inline" style="display:none;color:#e8406a;font-weight:600;">↩ Logout</a>
-      <a href="/" id="topNavViewPageBtn" class="btn-nav">View Celebration 🎉</a>
+      <a href="/admin" class="owner-only-inline" style="display:none;"><i class="fa-solid fa-crown"></i> Admin Dashboard</a>
+      <a href="#" onclick="doLogoutUser(event)" class="owner-only-inline" style="display:none;color:#e8406a;font-weight:600;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      <a href="/" id="topNavViewPageBtn" class="btn-nav">View Celebration <i class="fa-solid fa-champagne-glasses"></i></a>
     </div>
   </nav>
 
@@ -1275,35 +1275,35 @@
           <img id="heroAvatar" src="https://i.pinimg.com/736x/0f/86/82/0f8682ae3227fe1ac08660d37698c986.jpg"
             alt="Birthday Profile" />
         </div>
-        <div class="avatar-badge" title="Birthday Person">🌸</div>
+        <div class="avatar-badge" title="Birthday Person"><i class="fa-solid fa-cake-candles"></i></div>
       </div>
 
       <h1 class="profile-name" id="heroName">Loading…</h1>
-      <p class="profile-handle" id="heroHandle">@birthday · Birthday Celebration 🌸</p>
+      <p class="profile-handle" id="heroHandle">@birthday · Birthday Celebration <i class="fa-solid fa-spa"></i></p>
       <p class="profile-bio" id="heroBio">Every moment with you is a treasure ♡<br />Celebrating a beautiful soul on their special day.</p>
 
       <div class="profile-tags">
-        <span class="ptag" id="ownerBadgeTag" style="display:none;background:#ffe6ee;color:#b81a42;font-weight:700;">👑 Platform Owner</span>
-        <span class="ptag" id="heroOwnerEmail" style="display:none;">✉️ Owner Account</span>
-        <span class="ptag" id="heroTagDate">🎂 30 April</span>
-        <span class="ptag">🌸 Birthday Celebration</span>
-        <span class="ptag">💗 Loved & Celebrated</span>
+        <span class="ptag" id="ownerBadgeTag" style="display:none;background:#ffe6ee;color:#b81a42;font-weight:700;"><i class="fa-solid fa-crown"></i> Platform Owner</span>
+        <span class="ptag" id="heroOwnerEmail" style="display:none;"><i class="fa-solid fa-envelope"></i> Owner Account</span>
+        <span class="ptag" id="heroTagDate"><i class="fa-solid fa-cake-candles"></i> 30 April</span>
+        <span class="ptag"><i class="fa-solid fa-spa"></i> Birthday Celebration</span>
+        <span class="ptag"><i class="fa-solid fa-heart" style="color:var(--rose)"></i> Loved & Celebrated</span>
       </div>
 
       <!-- OWNER CONTROL BUTTONS (only visible for logged-in owner) -->
       <div id="ownerControls" style="display:none;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px;">
         <a href="/admin" style="padding:11px 22px;border-radius:14px;background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;text-decoration:none;font-weight:700;box-shadow:0 6px 20px rgba(232,64,106,0.35);display:inline-flex;align-items:center;gap:8px;">
-          <span>👑 ផ្ទាំងគ្រប់គ្រង Edit Page</span>
+          <span><i class="fa-solid fa-crown"></i> ផ្ទាំងគ្រប់គ្រង Edit Page</span>
         </a>
         <a href="/" id="ownerViewPublicBtn" target="_blank" style="padding:11px 22px;border-radius:14px;background:#fff;border:1.5px solid var(--card-border);color:var(--text);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:8px;">
-          <span>🌐 មើលទំព័រសកម្ម</span>
+          <span><i class="fa-solid fa-globe"></i> មើលទំព័រសកម្ម</span>
         </a>
       </div>
 
       <!-- VISITOR CONTROL BUTTONS (visible for public visitors) -->
       <div id="visitorControls" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px;">
         <a href="/" id="visitorOpenPageBtn" style="padding:11px 22px;border-radius:14px;background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;text-decoration:none;font-weight:700;box-shadow:0 6px 20px rgba(232,64,106,0.35);display:inline-flex;align-items:center;gap:8px;">
-          <span>🎉 ចូលមើលទំព័រថ្ងៃកំណើត (View Celebration)</span>
+          <span><i class="fa-solid fa-champagne-glasses"></i> ចូលមើលទំព័រថ្ងៃកំណើត (View Celebration)</span>
         </a>
       </div>
 
@@ -1330,13 +1330,13 @@
   <div class="share-section">
 
     <!-- ── CUSTOM LINK BUILDER ── -->
-    <h2 class="section-title" style="margin-top:0">🔗 Share This Birthday Page</h2>
+    <h2 class="section-title" style="margin-top:0"><i class="fa-solid fa-link"></i> Share This Birthday Page</h2>
     <p class="section-sub">Your link is ready — pick who you're sending to and hit Send. That's it!</p>
 
     <!-- AUTO LINK DISPLAY (always visible, no input needed) -->
     <div class="auto-link-banner">
       <div class="alb-left">
-        <div class="alb-label">✨ Your shareable link</div>
+        <div class="alb-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Your shareable link</div>
         <div class="alb-url" id="autoLinkDisplay">Loading…</div>
       </div>
       <button class="alb-copy" id="alb-copy-btn" onclick="copyAutoLink()">
@@ -1370,7 +1370,7 @@
       <div class="live-msg-wrap">
         <div class="live-msg-label">
           <span>Message preview</span>
-          <button class="lml-edit" id="editMsgBtn" onclick="toggleEditMsg()">✏️ Edit</button>
+          <button class="lml-edit" id="editMsgBtn" onclick="toggleEditMsg()"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
         </div>
         <div id="liveMsgDisplay" class="live-msg-display"></div>
         <textarea id="liveMsgEdit" class="live-msg-edit" style="display:none" oninput="onMsgEdit()"></textarea>
@@ -1458,11 +1458,11 @@
     </div>
 
     <!-- ── TEAM INVITE ── -->
-    <h2 class="section-title" style="margin-top:10px;">👥 Team / Group Invite</h2>
+    <h2 class="section-title" style="margin-top:10px;"><i class="fa-solid fa-users"></i> Team / Group Invite</h2>
     <p class="section-sub">Share a special invite with your whole team, class, or friend group.</p>
 
     <div class="invite-card">
-      <span class="ic-emoji">🎉</span>
+      <span class="ic-emoji"><i class="fa-solid fa-party-horn"></i></span>
       <div class="ic-title">Send to your whole group!</div>
       <div class="ic-sub">Copy the invite below and paste it into your Facebook group, Telegram channel, WhatsApp group
         chat, or team Slack/Discord.</div>
@@ -1495,7 +1495,7 @@
           WhatsApp Group
         </button>
         <button class="ic-share ic-em" onclick="shareEmail()">
-          📧 Email Invite
+          <i class="fa-solid fa-envelope"></i> Email Invite
         </button>
       </div>
     </div>
@@ -1504,7 +1504,7 @@
 
   <!-- FOOTER -->
   <footer class="page-footer">
-    Made with 💗 · <a href="/">Birthday App</a> · <a href="/admin" style="display:none;">Admin Panel</a>
+    Made with <i class="fa-solid fa-heart" style="color:var(--rose)"></i> · <a href="/">Birthday App</a> · <a href="/admin" style="display:none;">Admin Panel</a>
   </footer>
 
   <div id="toast">✓ Copied!</div>
@@ -1871,7 +1871,7 @@
       const btn = document.getElementById('profileMenuBtn');
       if (links) {
         const isOpen = links.classList.toggle('active');
-        if (btn) btn.textContent = isOpen ? '✕' : '☰';
+        if (btn) btn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
       }
     }
 
@@ -1883,7 +1883,7 @@
       <!-- Column 1: Brand & Socials -->
       <div class="footer-col brand-col">
         <div class="footer-logo" style="display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:#fff;margin-bottom:14px;">
-          <span class="logo-icon">🌸</span>
+          <span class="logo-icon"><i class="fa-solid fa-seedling"></i></span>
           <span class="logo-text">Scrapbook</span>
         </div>
         <p class="footer-desc" style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.65);margin-bottom:20px;">
@@ -1920,17 +1920,17 @@
       <div class="footer-col contact-col">
         <h4 class="footer-heading" style="font-size:17px;font-weight:700;color:#fff;margin-bottom:18px;">Contact Us (ទំនាក់ទំនង)</h4>
         <div class="contact-item" style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:14px;">
-          <span class="contact-icon">✉️</span>
+          <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
           <p style="margin:0;">For support, please reach out via our social channels.</p>
         </div>
         <div class="contact-item info-badge" style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.7);">
-          <span class="contact-icon">ℹ️</span>
+          <span class="contact-icon"><i class="fa-solid fa-circle-info"></i></span>
           <p style="margin:0;">We offer 24/7 free custom celebration pages for the community.</p>
         </div>
       </div>
     </div>
     <div class="footer-bottom" style="max-width:1140px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);text-align:center;font-size:13px;color:rgba(255,255,255,0.45);">
-      <p style="margin:0;">Made with 💗 · Birthday Scrapbook Platform v3.0 · All rights reserved.</p>
+      <p style="margin:0;">Made with <i class="fa-solid fa-heart" style="color:var(--rose)"></i> · Birthday Scrapbook Platform v3.0 · All rights reserved.</p>
     </div>
   </footer>
 </body>

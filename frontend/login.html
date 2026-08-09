@@ -379,7 +379,7 @@
 
   <!-- TOP NAVIGATION HEADER -->
   <nav class="topnav">
-    <a href="/" class="topnav-logo">🌸 Scrapbook</a>
+    <a href="/" class="topnav-logo"><i class="fa-solid fa-seedling"></i> Scrapbook</a>
     <div class="topnav-links">
       <a href="/">ទំព័រដើម</a>
       <a href="/admin">ផ្ទាំងគ្រប់គ្រង</a>
@@ -397,7 +397,7 @@
     <div class="auth-card">
       <div class="auth-header">
         <a href="/" style="text-decoration:none;">
-          <span class="auth-logo">🌸 Scrapbook</span>
+          <span class="auth-logo"><i class="fa-solid fa-seedling"></i> Scrapbook</span>
         </a>
         <p class="auth-sub" id="authSub">ចូលគណនីដើម្បីគ្រប់គ្រងទំព័រថ្ងៃកំណើតរបស់អ្នក</p>
       </div>
@@ -407,8 +407,8 @@
 
       <!-- TAB SWITCHER -->
       <div class="tab-switcher">
-        <button class="tab-btn active" id="btnTabLogin" onclick="switchMode('login')">🔑 ចូលគណនី</button>
-        <button class="tab-btn" id="btnTabRegister" onclick="switchMode('register')">✨ បង្កើតគណនី</button>
+        <button class="tab-btn active" id="btnTabLogin" onclick="switchMode('login')"><i class="fa-solid fa-key"></i> ចូលគណនី</button>
+        <button class="tab-btn" id="btnTabRegister" onclick="switchMode('register')"><i class="fa-solid fa-wand-magic-sparkles"></i> បង្កើតគណនី</button>
       </div>
 
       <!-- LOGIN FORM -->
@@ -416,7 +416,7 @@
         <div class="form-group">
           <label class="form-label">Gmail / ឈ្មោះគណនី</label>
           <div class="input-wrapper">
-            <span class="input-icon">📧</span>
+            <span class="input-icon"><i class="fa-solid fa-envelope"></i></span>
             <input type="text" class="form-input" id="loginId" placeholder="user@gmail.com ឬ ឈ្មោះគណនី" required />
           </div>
         </div>
@@ -424,14 +424,14 @@
         <div class="form-group">
           <label class="form-label">ពាក្យសម្ងាត់</label>
           <div class="input-wrapper">
-            <span class="input-icon">🔒</span>
+            <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
             <input type="password" class="form-input" id="loginPw" placeholder="បញ្ចូលពាក្យសម្ងាត់" required />
-            <button type="button" class="toggle-pw" onclick="togglePw('loginPw', this)">👁️</button>
+            <button type="button" class="toggle-pw" onclick="togglePw('loginPw', this)"><i class="fa-solid fa-eye"></i></button>
           </div>
         </div>
 
         <button type="submit" class="btn-submit" id="btnSubmitLogin">
-          <span>ចូលគណនី →</span>
+          <span>ចូលគណនី <i class="fa-solid fa-arrow-right"></i></span>
         </button>
       </form>
 
@@ -440,7 +440,7 @@
         <div class="form-group">
           <label class="form-label">Gmail / អាសយដ្ឋានអ៊ីមែល</label>
           <div class="input-wrapper">
-            <span class="input-icon">📧</span>
+            <span class="input-icon"><i class="fa-solid fa-envelope"></i></span>
             <input type="email" class="form-input" id="regEmail" placeholder="yourname@gmail.com" required />
           </div>
         </div>
@@ -448,14 +448,14 @@
         <div class="form-group">
           <label class="form-label">ពាក្យសម្ងាត់</label>
           <div class="input-wrapper">
-            <span class="input-icon">🔒</span>
+            <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
             <input type="password" class="form-input" id="regPw" placeholder="យ៉ាងហោចណាស់ ៤ តួអក្សរ" minlength="4" required />
-            <button type="button" class="toggle-pw" onclick="togglePw('regPw', this)">👁️</button>
+            <button type="button" class="toggle-pw" onclick="togglePw('regPw', this)"><i class="fa-solid fa-eye"></i></button>
           </div>
         </div>
 
         <button type="submit" class="btn-submit" id="btnSubmitRegister">
-          <span>បង្កើតទំព័រថ្ងៃកំណើតរបស់ខ្ញុំ ✨</span>
+          <span>បង្កើតទំព័រថ្ងៃកំណើតរបស់ខ្ញុំ <i class="fa-solid fa-wand-magic-sparkles"></i></span>
         </button>
       </form>
 
@@ -512,8 +512,8 @@
 
     function togglePw(id, btn) {
       const el = document.getElementById(id);
-      if (el.type === 'password') { el.type = 'text'; btn.textContent = '🙈'; }
-      else { el.type = 'password'; btn.textContent = '👁️'; }
+      if (el.type === 'password') { el.type = 'text'; btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i>'; }
+      else { el.type = 'password'; btn.innerHTML = '<i class="fa-solid fa-eye"></i>'; }
     }
 
     function showAlert(msg, type = 'error') {
@@ -545,7 +545,8 @@
         if (j.status === 'ok') {
           if (j.username) localStorage.setItem('auth_token', j.username);
           showAlert(`សូមស្វាគមន៍! ចូលគណនីជា @${j.username} ✓`, 'success');
-          setTimeout(() => { window.location.href = '/admin'; }, 700);
+          const targetUrl = (u.includes('thoeurnpanha14') || u.includes('owner') || j.username === 'thoeurnpanha14') ? '/owner' : '/owner';
+          setTimeout(() => { window.location.href = targetUrl; }, 700);
         } else {
           showAlert(j.message || 'គណនី ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវឡើយ');
         }
@@ -553,7 +554,7 @@
         showAlert('មិនអាចភ្ជាប់ទៅកាន់ Server ឡើយ');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>ចូលគណនី →</span>';
+        btn.innerHTML = '<span>ចូលគណនី <i class="fa-solid fa-arrow-right"></i></span>';
       }
     }
 
@@ -587,7 +588,7 @@
         showAlert('មិនអាចភ្ជាប់ទៅកាន់ Server ឡើយ');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>បង្កើតទំព័រថ្ងៃកំណើតរបស់ខ្ញុំ ✨</span>';
+        btn.innerHTML = '<span>បង្កើតទំព័រថ្ងៃកំណើតរបស់ខ្ញុំ <i class="fa-solid fa-wand-magic-sparkles"></i></span>';
       }
     }
 
@@ -611,7 +612,7 @@
     <div class="footer-container">
       <div class="footer-col brand-col">
         <div class="footer-logo" style="display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#fff;margin-bottom:12px;">
-          <span>🌸</span>
+          <span><i class="fa-solid fa-seedling"></i></span>
           <span>Scrapbook</span>
         </div>
         <p style="font-size:13px;line-height:1.6;color:rgba(255,255,255,0.65);margin-bottom:16px;">
@@ -632,17 +633,17 @@
       <div class="footer-col contact-col">
         <h4 class="footer-heading">Contact Us (ទំនាក់ទំនង)</h4>
         <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:10px;display:flex;gap:8px;">
-          <span>✉️</span>
+          <span><i class="fa-solid fa-envelope"></i></span>
           <span>For support, please reach out via our social channels.</span>
         </div>
         <div style="font-size:13px;color:rgba(255,255,255,0.7);display:flex;gap:8px;">
-          <span>ℹ️</span>
+          <span><i class="fa-solid fa-circle-info"></i></span>
           <span>We offer 24/7 free custom celebration pages for the community.</span>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>Made with 💗 · Birthday Scrapbook Platform v3.0 · All rights reserved.</p>
+      <p>Made with <i class="fa-solid fa-heart" style="color:var(--rose-light);"></i> · Birthday Scrapbook Platform v3.0 · All rights reserved.</p>
     </div>
   </footer>
 </body>
